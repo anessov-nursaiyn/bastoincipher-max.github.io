@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['scripts/market.py', '.github/workflows/market.yml']
+    paths: ['scripts/*.py', '.github/workflows/market.yml']
 permissions:
   contents: write
 concurrency: market-data
@@ -24,6 +24,9 @@ jobs:
       - name: ETF holdings
         continue-on-error: true
         run: python scripts/holdings.py
+      - name: Screener
+        continue-on-error: true
+        run: python scripts/screener.py
       - name: Commit data
         run: |
           git config user.name "bastion-bot"

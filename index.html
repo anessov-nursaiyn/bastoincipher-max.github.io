@@ -843,6 +843,17 @@ h2{font:600 17px/1.25 Onest,sans-serif!important;letter-spacing:-.01em}
 .focus{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:10px}
 .focus .lab{color:var(--cob)}
 .mdnote{font-size:12px;color:var(--mut);margin:10px 2px}
+.scr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.scr .hd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.scr .hd .t{font-weight:800;font-size:17px}.scr .hd .sc{margin-left:auto;font-weight:800;color:var(--cob)}
+.scr .nm{font-size:13px;color:var(--mut)}
+.scr .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 4px;font-size:11.5px;color:var(--mut)}
+.scr .kv b{display:block;font-size:14px;color:var(--ink)}
+.scr .sg{font-size:12.5px;margin:2px 0 6px}
+.scr .bt{display:flex;gap:6px}.scr .bt a,.scr .bt button{font-size:13px}
+.hb{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;color:#fff;background:var(--hc)}
+.scrtop{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+
 </style>
 <style id="brandbig">
 #vTitle,.top .word small{display:none!important}
@@ -1459,12 +1470,20 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
   <div id="moBody"></div>
 </section>
 
+<section class="view" id="v-scr">
+  <a class="back" href="#more">← Ещё</a>
+  <h1>Скринер</h1>
+  <p class="note" style="margin-top:-6px">Сильные акции США по правилам Minervini и IBD. Обновляется каждый торговый день.</p>
+  <div id="scBody"></div>
+</section>
+
 <section class="view" id="v-more">
   <h1>Ещё</h1>
   <div id="mAdvice"></div>
   <div class="menu">
     <a href="#market"><i>🧭</i><b>Рынок сегодня</b><span id="mMk"></span><i>›</i></a>
     <a href="#money"><i>🔄</i><b>Куда идут деньги</b><span id="mMo"></span><i>›</i></a>
+    <a href="#scr"><i>🔎</i><b>Скринер</b><span id="mScr"></span><i>›</i></a>
     <a href="#tasks"><i>🗂️</i><b>Задачи</b><span id="mTask"></span><i>›</i></a>
     <a href="#habits"><i>✅</i><b>Привычки</b><span id="mHab"></span><i>›</i></a>
     <a href="#learn"><i>📘</i><b>Обучение</b><span id="mLes"></span><i>›</i></a>
@@ -1813,6 +1832,42 @@ async function openEtf(t){const r0=(MD.radar||[]).concat(MD.themes||[]).find(x=>
  <p class="mdnote">${tv} · Сессия ${esc(mdDot(HD.asOf))} · ${esc(HD.source||'')}. Только топ-10 по весу.</p>`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-etf]');if(a){e.preventDefault();openEtf(a.dataset.etf);return}if(e.target===$('etfS')||e.target.closest('#etfX'))$('etfS').hidden=true});
 
+
+
+/* ---------- SCREENER (data/screener.json) ---------- */
+let SC=null,scL='best',scHal=true,scQ='';
+async function loadSC(){try{const r=await fetch('data/screener.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.leaders)return;SC=j;LS.set('sdata',j);if(cur==='scr')renderScr();if(cur==='more')renderMore()}catch(e){}}
+const SSEC={'Technology Services':'Технологические услуги','Electronic Technology':'Электроника','Health Technology':'Медтехнологии и фарма','Health Services':'Медицинские услуги','Finance':'Финансы','Retail Trade':'Розница','Consumer Durables':'Товары длительного пользования','Consumer Non-Durables':'Потребительские товары','Consumer Services':'Потребительские услуги','Producer Manufacturing':'Промышленность','Energy Minerals':'Энергоносители','Non-Energy Minerals':'Металлы и сырьё','Process Industries':'Переработка','Industrial Services':'Промышленные услуги','Transportation':'Транспорт','Utilities':'Коммунальные услуги','Communications':'Связь','Commercial Services':'Бизнес-услуги','Distribution Services':'Дистрибуция','Miscellaneous':'Разное'};
+const SSET={HI:'у 52-нед. максимума',PB:'откат к EMA21 / SMA50',TIGHT:'узкая база'};
+const HAL={OK:['Халяль','var(--up)'],NO:['Не халяль','var(--dn)'],DOUBT:['Сомнительно','#d08a1e'],'?':['Не проверено','#8a90a3']};
+const f2=v=>v==null?'—':v.toLocaleString('ru-RU',{maximumFractionDigits:2});
+const capS=v=>!v?'—':v>=1e12?(v/1e12).toFixed(1)+' трлн $':v>=1e9?(v/1e9).toFixed(1)+' млрд $':(v/1e6).toFixed(0)+' млн $';
+function scLists(){if(!SC)return {};const best=[].concat(SC.leaders.slice(0,10).map(x=>Object.assign({k:'L'},x)),SC.flags.filter(x=>x.fscore>=60&&x.toPiv<=10).map(x=>Object.assign({k:'F'},x)),SC.dips.filter(x=>(x.rr||0)>=2).map(x=>Object.assign({k:'D'},x)));
+ return {best,leaders:SC.leaders.map(x=>Object.assign({k:'L'},x)),flags:SC.flags.map(x=>Object.assign({k:'F'},x)),dips:SC.dips.map(x=>Object.assign({k:'D'},x)),rs80:SC.rs80.map(x=>Object.assign({k:'R',halal:null},x))}}
+function scCard(x){const h=x.halal&&HAL[x.halal],tv=`https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.t)}`,inW=S.watch[x.t]&&S.watch[x.t].list;
+ const K=x.k==='F'?[['Оценка флага',f2(x.fscore)],['Pivot',f2(x.pivot)],['До pivot',pct(x.toPiv)],['Риск до стопа',x.stopPct+'%']]:x.k==='D'?[['Опора',x.sup],['Стоп',f2(x.stop)],['Цель (макс.)',f2(x.target)],['Прибыль/риск',x.rr==null?'—':x.rr.toFixed(1)]]:x.k==='R'?[['RS',x.rs],['RS группы',x.grs],['Цена',f2(x.close)],['Капит.',capS(x.cap)]]:[['Оценка',f2(x.conv)],['RS',x.rs],['До макс.',x.offHi+'%'],['ADR',x.adr+'%']];
+ const tag=x.k==='F'?`Флаг: флагшток +${x.pole}% · откат ${x.depth}% за ${x.bars} дн. · у ${x.near} · объём ${x.vratio}× · стоп ${f2(x.stop)}`:x.k==='D'?`Откат к ${x.sup} · ниже максимума на ${x.offHi}% · RSI ${x.rsi} · RS ${x.rs}`:x.k==='L'?`${x.setup.split('+').map(k=>SSET[k]||k).join(' · ')}${x.rsHigh?' · RS-линия на максимуме':''} · группа RS ${x.grs}`:'';
+ return `<div class="scr"><div class="hd"><span class="t">${esc(x.t)}</span>${h?`<span class="hb" style="--hc:${h[1]}" title="${esc(x.halalWhy||'')}">${h[0]}</span>`:''}<span class="sc">${x.k==='F'?'Флаг':x.k==='D'?'Откат':x.k==='L'?'Лидер':''}</span></div>
+ <div class="nm">${esc(x.n||'')} · ${esc(SSEC[x.sec]||x.sec||'')}</div><div class="kv">${K.map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}</div>${tag?`<div class="sg">${esc(tag)}</div>`:''}
+ <div class="bt"><button class="mini" type="button" data-scadd="${esc(x.t)}" data-scbuy="${x.k==='F'?x.pivot:x.close}">${inW?'✓ В списке':'+ В список'}</button><a class="mini" href="${tv}" target="_blank" rel="noopener">TradingView ↗</a></div></div>`}
+function renderScr(){if(!SC)SC=LS.get('sdata',null);if(!SC){$('scBody').innerHTML='<div class="card"><p class="note" style="margin:0">Скринер ещё не загружен. Он обновляется каждый торговый день после закрытия США.</p></div>';return}
+ const L=scLists(),T=[['best','Лучшие'],['leaders','Лидеры'],['flags','Флаги'],['dips','Откат к поддержке'],['rs80','RS 80+']];
+ let rows=(L[scL]||[]).filter(x=>!scHal||x.k==='R'||x.halal==='OK');if(scQ)rows=rows.filter(x=>(x.t+' '+(x.n||'')).toLowerCase().includes(scQ));
+ const NOTE={best:'Лучшее из трёх стратегий: топ-10 лидеров, флаги с оценкой от 60 и pivot ближе 10%, откаты с прибылью/риском от 2.',leaders:'RS от 80, капитализация от $500 млн, цена от $10, оборот от $20 млн в день, ADR от 3%, шаблон тренда Минервини, сильная отрасль, RS-линия у максимума и есть сетап.',flags:'Лидеры после роста на 20%+ спокойно откатились к EMA10 или EMA21. Вход выше pivot, стоп под минимумом флага.',dips:'Ваш стиль: сильная компания в долгом росте откатилась к EMA50 или SMA200. Стоп под опорой, цель — прошлый максимум.',rs80:'Все акции США с RS от 80 и капитализацией от $500 млн, до остальных фильтров.'};
+ $('scBody').innerHTML=`<div class="filters">${T.map(([k,n])=>`<button type="button" class="chip" data-scl="${k}" aria-pressed="${scL===k}">${n} ${(L[k]||[]).length}</button>`).join('')}</div>
+ <div class="scrtop"><input class="search" id="scQ" type="search" placeholder="Тикер или компания" value="${esc(scQ)}" style="margin:0;flex:1"><label class="note" style="display:flex;gap:6px;align-items:center;white-space:nowrap"><input type="checkbox" id="scHal" ${scHal?'checked':''}> Только халяль</label></div>
+ <p class="note" style="margin:0 2px 10px">${NOTE[scL]}</p>${rows.length?rows.slice(0,100).map(scCard).join(''):'<div class="card"><p class="note" style="margin:0">Сегодня в этом списке пусто'+(scHal?' (с фильтром халяль)':'')+'.</p></div>'}
+ <details class="card" style="margin-top:12px"><summary><b>Как считается</b></summary><ul class="note" style="padding-left:18px;margin:8px 0 0">
+ <li><b>RS Rating 1–99</b>: доходность за 3, 6 и 12 месяцев (веса 40/30/30) сравнивается со всеми акциями США; 99 — сильнее 99% рынка. RS группы — то же для отрасли.</li>
+ <li><b>Шаблон тренда Минервини</b>: цена выше SMA150 и SMA200; SMA150 выше SMA200; SMA200 растёт месяц; SMA50 выше обеих; цена выше SMA50; на 30%+ выше 52-нед. минимума; не ниже 25% от максимума; RS от 70.</li>
+ <li><b>Оценка 0–100</b>: RS (30) + сетап (20) + RS-линия у максимума (15) + сила отрасли (15) + не слишком далеко от SMA50 (10) + ликвидность (10).</li>
+ <li><b>Халяль</b> (приблизительно, по AAOIFI): исключены банки, страхование, финансы, алкоголь, табак, азартные игры и т.п.; долг меньше 33% капитализации; кэш больше 33% — «сомнительно». Это не сертификат.</li></ul></details>
+ <p class="mdnote">Сессия ${esc(mdDot(SC.asOf))} · проверено ${SC.universe} акций · ${esc(SC.source)}. Список для изучения, не рекомендация.</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-scl]');if(b){scL=b.dataset.scl;renderScr();return}
+ const a=e.target.closest('[data-scadd]');if(a){const t=a.dataset.scadd,w=S.watch[t];const list=(w&&w.list)||(LISTS.watch?'watch':listArr()[0].id);const buy=+a.dataset.scbuy;
+  saveWatch(Object.assign({t,s:(CO[t]||{}).s||'other'},w||{},{list},w&&w.buy?{}:(buy?{buy:+buy.toFixed(2)}:{})));toast(t+' → '+LISTS[list]);renderScr()}});
+document.addEventListener('change',e=>{if(e.target.id==='scHal'){scHal=e.target.checked;renderScr()}});
+document.addEventListener('input',e=>{if(e.target.id==='scQ'){scQ=e.target.value.trim().toLowerCase();const p=e.target.selectionStart;renderScr();const q=$('scQ');q.focus();q.setSelectionRange(p,p)}});
 
 /* ---------- RADAR / WATCH ---------- */
 const SECTORS=[
@@ -2338,7 +2393,7 @@ const BCOVER=[[/питера\s+линча|peter lynch/i,(window.claude&&window.c
 const covUrl=b=>{const u=b.cov&&b.cov.url;if(u&&/^(https:|\/_blob\/)/.test(u))return u;if(u&&/^covers\//.test(u))return u;const m=BCOVER.find(([re])=>re.test(b.t||''));return m?m[1]:''};
 const coverHtml=b=>{const u=covUrl(b);return u?`<div class="cover img"><img src="${esc(u)}" alt="Обложка" loading="lazy"></div>`:`<div class="cover" style="background:${bcol(b)}">${esc(String(b.t||'?').split(' ').slice(0,3).join(' '))}</div>`};
 const bcol=b=>BCOL[[...String(b.t||'')].reduce((a,ch)=>a+ch.charCodeAt(0),0)%BCOL.length];
-function renderMore(){try{$('mMk').textContent=MD?'режим '+(RG[MD.regime.mode]||RG.neu).n:'';$('mMo').textContent=MD?MD.radar.filter(r=>r.st==='leader').length+' лидеров':''}catch(e){}try{const n=tkT().filter(t=>t.s!=='done').length;$('mTask').textContent=tkB().length?tkB().length+' доск'+(tkB().length===1?'а':tkB().length<5?'и':'')+' · открыто '+n:''}catch(e){}try{const t=today(),dd=habList().filter(x=>hDue(x,t));$('mHab').textContent='сегодня '+dd.filter(x=>hDone(x,t)).length+' из '+dd.length}catch(e){}try{$('mCalc').textContent='режим '+MODES[modeOf()].n}catch(e){}const tot=KB.reduce((a,f)=>a+f.L.length,0);$('mLes').textContent=READ.size+' из '+tot;
+function renderMore(){try{const sc=SC||LS.get('sdata',null);$('mScr').textContent=sc?sc.leaders.length+' лидеров':''}catch(e){}try{$('mMk').textContent=MD?'режим '+(RG[MD.regime.mode]||RG.neu).n:'';$('mMo').textContent=MD?MD.radar.filter(r=>r.st==='leader').length+' лидеров':''}catch(e){}try{const n=tkT().filter(t=>t.s!=='done').length;$('mTask').textContent=tkB().length?tkB().length+' доск'+(tkB().length===1?'а':tkB().length<5?'и':'')+' · открыто '+n:''}catch(e){}try{const t=today(),dd=habList().filter(x=>hDue(x,t));$('mHab').textContent='сегодня '+dd.filter(x=>hDone(x,t)).length+' из '+dd.length}catch(e){}try{$('mCalc').textContent='режим '+MODES[modeOf()].n}catch(e){}const tot=KB.reduce((a,f)=>a+f.L.length,0);$('mLes').textContent=READ.size+' из '+tot;
  const rd=S.books.filter(b=>b.st==='reading').length;$('mBooks').textContent=S.books.length?S.books.length+(rd?' · читаю '+rd:''):'';
  const tr=LS.get('train',{n:0});$('mTrain').textContent=tr.n+' из '+TRN;$('mRisk').textContent=(S.risk||1)+'% · лимит '+(S.plim||15)+'%';$('mPfs').textContent=S.pfs.length;
  renderAdvice();$('mAdvice').innerHTML=$('lAdvice').innerHTML}
@@ -3139,7 +3194,7 @@ $('nwFl').addEventListener('click',e=>{const b=e.target.closest('[data-nf]');if(
 $('nwList').addEventListener('click',e=>{const b=e.target.closest('[data-nwdel]');if(b){S.news=nwArr().filter(n=>n.id!==b.dataset.nwdel);saveMeta();renderNews()}});
 
 /* ---------- ROUTING ---------- */
-const VIEWS=['today','radar','stock','gate','fort','pos','add','learn','folder','lesson','train','settings','brand','more','books','book','mind','calc','jour','dash','strong','news','ins','habits','tasks','market','money'];
+const VIEWS=['today','radar','stock','gate','fort','pos','add','learn','folder','lesson','train','settings','brand','more','books','book','mind','calc','jour','dash','strong','news','ins','habits','tasks','market','money','scr'];
 const ALIAS={journal:['fort','log'],portfolio:['fort','map'],insights:['fort','mirror'],watch:['radar']};
 const TITLE={market:'Рынок',money:'Деньги',ins:'Книги',today:'Главная',radar:'Список',stock:'Список',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи'};
 const NAVOF={market:'market',money:'market',ins:'books',stock:'radar',pos:'fort',add:'fort',learn:'learn',folder:'learn',lesson:'learn',train:'learn',settings:'more',brand:'more',books:'books',book:'books',mind:'books',calc:'gate',jour:'fort',dash:'today',strong:'market',news:'market',tasks:'tasks'};
@@ -3155,7 +3210,7 @@ function route(){let v=location.hash.slice(1);if(ALIAS[v]){const a=ALIAS[v];if(a
  if(v==='stock'){if(S.sel)openStock(S.sel);else{location.hash='radar';return}}
  if(v==='pos'&&!renderPos()){location.hash='fort';return}
  if(v==='learn')renderLearn();if(v==='folder'&&!renderFolder()){location.hash='learn';return}if(v==='lesson'&&!renderLesson()){location.hash='learn';return}
- if(v==='ins'&&!renderIns()){location.hash='books';return}if(v==='strong')renderStrong();if(v==='habits')renderHabits();if(v==='tasks')renderTasks();if(v==='news')renderNews();if(v==='market')renderMarket();if(v==='money')renderMoney();if(v==='train')renderTrain();if(v==='settings')renderSettings();if(v==='more')renderMore();if(v==='books')renderBooks();if(v==='book'&&!renderBook()){location.hash='books';return}if(v==='mind')renderMind();if(v==='settings')renderUi();if(v==='calc')renderCalcV();if(v==='jour')renderJour();if(v==='dash')renderDash();if(v==='books'||v==='today')paintRead();
+ if(v==='ins'&&!renderIns()){location.hash='books';return}if(v==='strong')renderStrong();if(v==='habits')renderHabits();if(v==='tasks')renderTasks();if(v==='news')renderNews();if(v==='market')renderMarket();if(v==='money')renderMoney();if(v==='scr')renderScr();if(v==='train')renderTrain();if(v==='settings')renderSettings();if(v==='more')renderMore();if(v==='books')renderBooks();if(v==='book'&&!renderBook()){location.hash='books';return}if(v==='mind')renderMind();if(v==='settings')renderUi();if(v==='calc')renderCalcV();if(v==='jour')renderJour();if(v==='dash')renderDash();if(v==='books'||v==='today')paintRead();
 
  if(cur!==v)window.scrollTo(0,0);cur=v}
 function renderAll(){const v=cur;
@@ -3165,7 +3220,7 @@ function renderAll(){const v=cur;
  renderAcc();$('tValL').textContent=S.pf===ALLPF?'Все счета · стоимость':accOf(S.pf).n+' · стоимость счёта';$('sync').textContent=S.mode==='db'?(S.loaded?'Сохранено':'Загрузка…'):'На этом устройстве';document.querySelectorAll('.curs').forEach(e=>e.textContent=S.cur)}
 window.addEventListener('hashchange',route);
 
-loadLocal();MD=LS.get('mdata',null);route();renderAll();connect();loadMD();
+loadLocal();MD=LS.get('mdata',null);route();renderAll();connect();loadMD();loadSC();
 }
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&(!window.claude||window.claude.cloud)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
