@@ -14,6 +14,9 @@ import json, os, re, sys, time, hashlib, datetime as dt
 import urllib.request, urllib.parse
 import yfinance as yf
 
+sys.path.insert(0, os.path.dirname(__file__))
+from industries import IND as IND_FIXED  # noqa: E402
+
 HERE = os.path.dirname(__file__)
 DATA = os.path.join(HERE, '..', 'data')
 OUT = os.path.join(DATA, 'companies.json')
@@ -215,18 +218,22 @@ def describe(C, IND):
                         done_ai += 1
         except ImportError:
             print('anthropic package missing', file=sys.stderr)
+    # Google Translate rate-limits GitHub's servers quickly: a small, slow batch per run, ETF stocks first
     done_tr = 0
-    for t, c in C.items():
-        if c.get('ru') or not c.get('en'):
-            continue
+    rest = sorted((t for t, c in C.items() if c.get('en') and not c.get('ru')), key=lambda t: 'etf' not in C[t].get('in', []))
+    for t in rest[:int(os.environ.get('CO_TR_MAX') or 60)]:
+        c = C[t]
         try:
             src = first_sentences(c['en'])
-            c['ru'], c['kk'] = gtx(src, 'ru'), gtx(src, 'kk')
+            c['ru'] = gtx(src, 'ru')
+            time.sleep(1.5)
+            c['kk'] = gtx(src, 'kk')
             c['dsrc'], c['dh'] = 'tr', c.get('eh')
             done_tr += 1
-            time.sleep(0.3)
+            time.sleep(1.5)
         except Exception as e:  # noqa: BLE001
             print('translate fail', t, e, file=sys.stderr)
+            c.pop('ru', None)
             break
     for ind in sorted({c.get('ind') for c in C.values() if c.get('ind')} - set(IND)):
         try:
@@ -239,7 +246,7 @@ def describe(C, IND):
 
 def main():
     old = load_json(OUT, {})
-    C, IND = old.get('co') or {}, old.get('ind') or {}
+    C, IND = old.get('co') or {}, {**(old.get('ind') or {}), **IND_FIXED}
     W = wanted()
     t0, today = time.time(), iso(now())
     for t, where in W.items():
