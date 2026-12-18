@@ -3611,7 +3611,7 @@ const nfL=()=>{try{return localStorage.getItem('bc_ui_lang')==='kk'?'kk':'ru'}ca
 async function loadNF(){try{const r=await fetch('data/news.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const j=await r.json();if(!j||!j.items)return false;NF=j;LS.set('nfeed',j);if(cur==='news')renderNF();return true}catch(e){return false}}
 const NFT={pos:'Позитивно для рынка',neg:'Негативно для рынка',neu:'Нейтрально'},NFLV={high:['Высокое влияние',3],mid:['Среднее влияние',2],low:['Низкое влияние',1]};
 function nfAgo(iso){if(!iso)return '';const m=Math.round((Date.now()-Date.parse(iso))/60000);if(m<60)return m+' мин назад';const h=Math.round(m/60);return h<24?h+' ч назад':Math.round(h/24)+' дн назад'}
-function nfCard(x,i){const L=nfL(),T=(x[L]&&x[L].t)?x[L]:x.ru,lv=NFLV[x.lvl]||NFLV.mid,showOrig=x.orig&&x.orig!==T.t&&NF.mode==='ai';
+function nfCard(x,i){const L=nfL(),T=(x[L]&&x[L].t)?x[L]:x.ru,lv=NFLV[x.lvl]||NFLV.mid,showOrig=x.orig&&x.orig!==T.t&&(NF.mode==='ai'||x.mt);
  return `<div class="nfc t-${x.tone}"><div class="k"><span class="n">${String(i+1).padStart(2,'0')}</span><span>${x.tone==='pos'?'▲':x.tone==='neg'?'▼':'●'} ${NFT[x.tone]||NFT.neu}</span><span class="lv">${[1,2,3].map(k=>`<i class="${k<=lv[1]?'on':''}"></i>`).join('')} ${lv[0]}</span></div>
  <h3 data-noi18n>${esc(T.t)}</h3>${T.s?`<p data-noi18n>${esc(T.s)}</p>`:''}<div class="im"><b>Влияние:</b> <span data-noi18n>${esc(T.i)}</span></div>
  <div class="ft"><span>${esc((x.srcs||[x.src]).join(' · '))}</span><span>${esc(nfAgo(x.ts))}</span><a href="${esc(x.u)}" target="_blank" rel="noopener">Источник ↗</a></div>${showOrig?`<span class="og" data-noi18n>${esc(x.orig)}</span>`:''}</div>`}

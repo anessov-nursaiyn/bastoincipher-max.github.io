@@ -8,8 +8,8 @@
    plus a «Главное для рынка США» paragraph.
    Without the key the rules alone pick the 10 and the text stays as the outlet wrote it.
 """
-import html, json, math, os, re, sys, datetime as dt
-import urllib.request
+import html, json, math, os, re, sys, time, datetime as dt
+import urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
@@ -208,6 +208,53 @@ def rules_summary(m):
     return {'ru': ru.strip(), 'kk': ''}
 
 
+# ---------- free machine translation (no-key mode) ----------
+def gtx(text, tl, sl='en', tries=3):
+    for k in range(tries):
+        try:
+            return _gtx(text, tl, sl)
+        except Exception:
+            if k == tries - 1:
+                raise
+            time.sleep(2 + 3 * k)
+
+
+def _gtx(text, tl, sl):
+    q = urllib.parse.urlencode({'client': 'gtx', 'sl': sl, 'tl': tl, 'dt': 't', 'q': text})
+    j = json.loads(get('https://translate.googleapis.com/translate_a/single?' + q).decode())
+    return ''.join(p[0] for p in j[0] if p and p[0]).strip()
+
+
+def old_translations():
+    try:
+        old = json.load(open(OUT))
+    except Exception:
+        return {}
+    return {x['u']: x for x in old.get('items', []) if x.get('mt')}
+
+
+def translate_items(items):
+    cache, n = old_translations(), 0
+    for x in items:
+        c = cache.get(x['u'])
+        if c and c.get('orig') == x['orig']:
+            x['ru']['t'], x['ru']['s'], x['kk']['t'], x['kk']['s'] = c['ru']['t'], c['ru']['s'], c['kk']['t'], c['kk']['s']
+            x['mt'] = True
+            continue
+        src = x['orig'] + '\n' + (x['ru']['s'] or '')
+        try:
+            for L in ('ru', 'kk'):
+                tr = gtx(src, L).split('\n', 1)
+                x[L]['t'] = tr[0].strip() or x[L]['t']
+                if len(tr) > 1 and tr[1].strip():
+                    x[L]['s'] = tr[1].strip()
+                time.sleep(1.0)
+            x['mt'] = True; n += 1
+        except Exception as e:
+            print('translate fail', x['orig'][:60], e, file=sys.stderr)
+    print('translated', n)
+
+
 # ---------- AI step ----------
 SCHEMA = {
     'type': 'object',
@@ -328,6 +375,13 @@ def main():
             'ru': {'t': g['t'], 's': g['d'][:280], 'i': IMPACT_RU[g['cat']]},
             'kk': {'t': g['t'], 's': g['d'][:280], 'i': IMPACT_KK[g['cat']]},
         } for g in top], 'summary': rules_summary(m)}
+        translate_items(res['items'])
+        sm = res.get('summary')
+        if sm and sm.get('ru') and not sm.get('kk'):
+            try:
+                sm['kk'] = gtx(sm['ru'], 'kk', 'ru')
+            except Exception as e:
+                print('translate fail summary', e, file=sys.stderr)
     out = {'v': 1, 'mode': mode, 'model': MODEL if mode == 'ai' else None,
            'generatedAt': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
            'sources': sorted({s for s, _ in FEEDS}), 'count': len(items), **res}
