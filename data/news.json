@@ -2,7 +2,7 @@
  "v": 1,
  "mode": "rules",
  "model": null,
- "generatedAt": "2026-12-18T20:18:57Z",
+ "generatedAt": "2026-12-18T20:28:43Z",
  "sources": [
   "CNBC",
   "MarketWatch",
@@ -11,7 +11,7 @@
  "count": 65,
  "items": [
   {
-   "tone": "pos",
+   "tone": "neu",
    "lvl": "high",
    "src": "CNBC",
    "srcs": [
@@ -92,27 +92,6 @@
     "t": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
     "s": "Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices.",
     "i": "Бүкіл нарыққа әсер етеді: мөлшерлеме, облигация кірістілігі және өсу акцияларының бағасы."
-   }
-  },
-  {
-   "tone": "pos",
-   "lvl": "high",
-   "src": "CNBC",
-   "srcs": [
-    "CNBC"
-   ],
-   "u": "https://www.cnbc.com/investingclub/2026/12/18/another-hot-ipo-fast-tracked-into-the-ndx-micron-moves-up-ai-food-chain.html",
-   "ts": "2026-12-18T19:31:31+00:00",
-   "orig": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
-   "ru": {
-    "t": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
-    "s": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
-    "i": "Сделка меняет оценку участников; часто тянет за собой похожие компании сектора."
-   },
-   "kk": {
-    "t": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
-    "s": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
-    "i": "Мәміле қатысушылардың бағасын өзгертеді; сектордағы ұқсас компанияларға да әсер етеді."
    }
   },
   {
@@ -200,29 +179,50 @@
    }
   },
   {
-   "tone": "pos",
+   "tone": "neu",
    "lvl": "mid",
-   "src": "MarketWatch",
+   "src": "CNBC",
    "srcs": [
-    "MarketWatch"
+    "CNBC"
    ],
-   "u": "https://www.marketwatch.com/story/heres-the-setup-for-tech-stocks-to-rally-through-the-end-of-the-year-910e2cf6?mod=mw_rss_topstories",
-   "ts": "2026-12-18T17:44:00+00:00",
-   "orig": "Here’s the setup for tech stocks to rally through the end of the year",
+   "u": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
+   "ts": "2026-12-18T20:27:28+00:00",
+   "orig": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
    "ru": {
-    "t": "Here’s the setup for tech stocks to rally through the end of the year",
-    "s": "Also in Weekend Reads: IRA rules, tumbling bitcoin and gold, and advice from the Moneyist.",
-    "i": "Показывает настроение рынка в целом."
+    "t": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+    "s": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight.",
+    "i": "Крупная компания с большим весом в индексах: движение отражается на S&P 500 и Nasdaq."
    },
    "kk": {
-    "t": "Here’s the setup for tech stocks to rally through the end of the year",
-    "s": "Also in Weekend Reads: IRA rules, tumbling bitcoin and gold, and advice from the Moneyist.",
-    "i": "Жалпы нарық көңіл-күйін көрсетеді."
+    "t": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+    "s": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight.",
+    "i": "Индекстегі салмағы үлкен компания: қозғалысы S&P 500 мен Nasdaq-қа әсер етеді."
+   }
+  },
+  {
+   "tone": "pos",
+   "lvl": "mid",
+   "src": "CNBC",
+   "srcs": [
+    "CNBC"
+   ],
+   "u": "https://www.cnbc.com/2026/12/17/nvidia-lutnick-testimony-chips-tech-rebound.html",
+   "ts": "2026-12-17T12:43:19+00:00",
+   "orig": "Chip stocks rally ahead of Lutnick's Nvidia grilling",
+   "ru": {
+    "t": "Chip stocks rally ahead of Lutnick's Nvidia grilling",
+    "s": "Commerce Secretary Howard Lutnick is due to provide his public testimony on his department's enforcement of chip export controls.",
+    "i": "Крупная компания с большим весом в индексах: движение отражается на S&P 500 и Nasdaq."
+   },
+   "kk": {
+    "t": "Chip stocks rally ahead of Lutnick's Nvidia grilling",
+    "s": "Commerce Secretary Howard Lutnick is due to provide his public testimony on his department's enforcement of chip export controls.",
+    "i": "Индекстегі салмағы үлкен компания: қозғалысы S&P 500 мен Nasdaq-қа әсер етеді."
    }
   }
  ],
  "summary": {
-  "ru": "Последняя сессия: S&P 500 вырос на 0.92%, Nasdaq 100 вырос на 1.24%, Dow Jones вырос на 1.02%. Режим рынка: NEUTRAL (без явного перевеса), признаков 3 из 6. VIX 17.8.",
+  "ru": "Последняя сессия: S&P 500 вырос на 1.09%, Nasdaq 100 вырос на 1.36%, Dow Jones вырос на 1.19%. Режим рынка: NEUTRAL (без явного перевеса), признаков 3 из 6. VIX 17.7.",
   "kk": ""
  }
 }
