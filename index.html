@@ -301,6 +301,14 @@ svg text{font:13px var(--uf),sans-serif;fill:var(--mut)}
 .menu a{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .menu a:last-child{border-bottom:0}.menu a b{font-weight:600}.menu a span{margin-left:auto;color:var(--mut);font-size:14px}
 .menu a i{font-style:normal;color:var(--mut)}
+.mgh{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:18px 2px 8px}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.mg a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:104px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;color:inherit;text-decoration:none;transition:transform .12s}
+.mg a:active{transform:scale(.97)}
+.mg a i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:20px;margin-bottom:4px;color:var(--ink)}
+.mg a b{font-weight:700;font-size:15px;line-height:1.2}
+.mg a span{color:var(--mut);font-size:12.5px;line-height:1.3}
+@media(max-width:600px){.mg{grid-template-columns:1fr 1fr}.mg a:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:12px;min-height:72px;align-items:center}.mg a:last-child:nth-child(odd) i{grid-row:span 2;margin:0}}
 .bph{flex:none;width:76px;align-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--soft);border:1px dashed color-mix(in srgb,var(--cob) 35%,var(--line));border-radius:12px;padding:8px 4px;cursor:pointer;color:var(--cob);font:600 11.5px/1.2 var(--uf),sans-serif}
 .bph img{width:60px;height:60px;object-fit:cover;border-radius:8px;display:block}.bph i{font-style:normal;font-size:24px;line-height:60px;height:60px}
 .insg{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:700px){.insg{grid-template-columns:1fr 1fr}}@media(min-width:1200px){.insg{grid-template-columns:1fr 1fr 1fr}}
@@ -1684,23 +1692,33 @@ a.t[data-co]{color:inherit;text-decoration:none;border-bottom:1px dashed current
 <section class="view" id="v-more">
   <h1>Ещё</h1>
   <div id="mAdvice"></div>
-  <div class="menu">
-    <a href="#market"><i>🧭</i><b>Рынок сегодня</b><span id="mMk"></span><i>›</i></a>
-    <a href="#news"><i>📰</i><b>Новости</b><span>только проверенные</span><i>›</i></a>
-    <a href="#grow"><i>🟩</i><b>Maps</b><span></span><i>›</i></a>
-    <a href="#money"><i>🔄</i><b>Куда идут деньги</b><span id="mMo"></span><i>›</i></a>
-    <a href="#scr"><i>🔎</i><b>Скринер</b><span id="mScr"></span><i>›</i></a>
-    <a href="#ideas"><i>💡</i><b>Идеи</b><span id="mIdea"></span><i>›</i></a>
-    <a href="#strong"><i>★</i><b>Сильные компании месяца</b><span></span><i>›</i></a>
-    <a href="#tasks"><i>🗂️</i><b>Задачи</b><span id="mTask"></span><i>›</i></a>
-    <a href="#habits"><i>✅</i><b>Привычки</b><span id="mHab"></span><i>›</i></a>
-    <a href="#learn"><i>📘</i><b>Обучение</b><span id="mLes"></span><i>›</i></a>
-    <a href="#books"><i>📚</i><b>Книги</b><span id="mBooks"></span><i>›</i></a>
-    <a href="#dash"><i>◔</i><b>Дашборд</b><span></span><i>›</i></a>
-    <a href="#calc"><i>🧮</i><b>Калькулятор позиции</b><span id="mCalc"></span><i>›</i></a>
-    <a href="#train"><i>📈</i><b>Тренажёр входа</b><span id="mTrain"></span><i>›</i></a>
+  <h2 class="mgh">Рынок</h2>
+  <div class="mg">
+    <a href="#market"><i style="background:#1f3cff1f">🧭</i><b>Рынок сегодня</b><span id="mMk"></span></a>
+    <a href="#news"><i style="background:#f59e0b26">📰</i><b>Новости</b><span>только проверенные</span></a>
+    <a href="#grow"><i style="background:#12a37526">🟩</i><b>Maps</b><span>карта секторов</span></a>
+    <a href="#money"><i style="background:#0ea5e926">🔄</i><b>Куда идут деньги</b><span id="mMo"></span></a>
   </div>
-  <h2>Счёт</h2>
+  <h2 class="mgh">Поиск идей</h2>
+  <div class="mg">
+    <a href="#scr"><i style="background:#7c3aed1f">🔎</i><b>Скринер</b><span id="mScr"></span></a>
+    <a href="#ideas"><i style="background:#eab30833">💡</i><b>Идеи</b><span id="mIdea"></span></a>
+    <a href="#strong"><i style="background:#f59e0b26">⭐</i><b>Сильные компании</b><span>месяца</span></a>
+  </div>
+  <h2 class="mgh">Торговля</h2>
+  <div class="mg">
+    <a href="#calc"><i style="background:#e11d4826">🧮</i><b>Калькулятор позиции</b><span id="mCalc"></span></a>
+    <a href="#train"><i style="background:#12a37526">📈</i><b>Тренажёр входа</b><span id="mTrain"></span></a>
+    <a href="#dash"><i style="background:#1f3cff1f">📊</i><b>Дашборд</b><span>итоги и статистика</span></a>
+  </div>
+  <h2 class="mgh">Личное</h2>
+  <div class="mg">
+    <a href="#tasks"><i style="background:#a1621226">🗂️</i><b>Задачи</b><span id="mTask"></span></a>
+    <a href="#habits"><i style="background:#12a37526">✅</i><b>Привычки</b><span id="mHab"></span></a>
+    <a href="#learn"><i style="background:#1f3cff1f">📘</i><b>Обучение</b><span id="mLes"></span></a>
+    <a href="#books"><i style="background:#e11d4826">📚</i><b>Книги</b><span id="mBooks"></span></a>
+  </div>
+  <h2 class="mgh">Счёт</h2>
   <div class="menu">
     <a href="#settings"><i>⚙️</i><b>Настройки риска</b><span id="mRisk"></span><i>›</i></a>
     <a href="#settings"><i>🗂</i><b>Счета и экспорт</b><span id="mPfs"></span><i>›</i></a>
