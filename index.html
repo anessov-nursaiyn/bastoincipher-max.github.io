@@ -697,6 +697,22 @@ h1{font-weight:800}h2{font-weight:800}
 .fndl{display:flex;flex-direction:column;gap:6px}
 .fndi span{display:flex;flex-direction:column;gap:2px}.fndi span b{font-size:14px}.fndi span small{font-size:12.5px;color:var(--mut);font-weight:500}
 </style>
+<style id="goal">
+.goal{position:relative;margin:0 0 12px;padding:16px 18px;border-radius:24px;background:linear-gradient(150deg,#1C2B4A 0%,#2A3F6E 60%,#35508A 100%);color:#fff;box-shadow:0 14px 30px rgba(28,44,90,.25);overflow:hidden}
+.goal::after{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
+.goal .gtop{display:flex;align-items:center;justify-content:space-between}
+.goal .gl{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.goal .gedit{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:5px 12px;font:500 12.5px var(--uf),sans-serif;cursor:pointer}
+.goal .gamt{font:600 34px/1.1 var(--hf),sans-serif;letter-spacing:-.03em;margin:6px 0 4px}
+.goal .gmeta{font-size:13.5px;color:rgba(255,255,255,.78)}.goal .gmeta b{color:#fff;font-weight:600}.goal .gmeta i{font-style:normal;margin:0 4px;opacity:.6}.goal .gdays{color:#FFD08A;font-weight:600}
+.goal .gpbar{height:8px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin:12px 0 6px}.goal .gpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7FB2FF,#FFD08A)}
+.goal .gfoot{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.72)}.goal .gfoot b{color:#fff}
+.goal.empty{display:flex;align-items:center;justify-content:space-between}.goal .gset{border:0;background:#fff;color:#1C2B4A;border-radius:99px;padding:9px 16px;font:600 14px var(--uf),sans-serif;cursor:pointer}
+.goal.ed .gform{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin:10px 0}.goal.ed label span{display:block;font-size:12px;color:rgba(255,255,255,.75);margin-bottom:4px}
+.goal.ed .in{width:100%;box-sizing:border-box;background:rgba(255,255,255,.95)!important;color:#14202E}
+.goal .gacts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.goal .gacts .btn{min-height:42px;padding:0 18px}.goal .gacts .btn.ghost{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important}
+.goal .gdel{margin-left:auto;border:0;background:none;color:rgba(255,255,255,.65);font:500 12.5px var(--uf),sans-serif;text-decoration:underline;cursor:pointer}
+</style>
 <style id="glass">
 @import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap');
 /* ===== GLASS «Стекло» (2026-12-18): misty background, frosted cards, Onest, KPI tiles, floating tab bar ===== */
@@ -1792,7 +1808,7 @@ function renderToday(){
  const AR=RULES.concat((S.myrules||[]).map(x=>[x.t,x.src?'Из книги «'+x.src+'»':'Ваше правило','']));const r=AR[Math.floor(pd(today())/864e5)%AR.length];
  $('tRule').innerHTML=`<button class="rule" type="button" data-fold="${r[2]}"><span class="lab">Правило дня</span><b>${esc(r[0])}</b></button>`;
  const tv=totals(),c=cashOf();$('tVal').textContent=money(tv.val+(c&&c>0?c:0),0);$('tChg').innerHTML=`<span class="${cls(tv.pl)}">${money(tv.pl,0)} ${tv.inv?'('+pct(tv.pl/tv.inv*100)+')':''}</span> <span class="note">нереализованный P&L</span>`;
- $('tKpi').innerHTML=`<div><span>В позициях</span><b>${money(tv.val,0)}</b></div><div><span>Свободно</span><b>${c==null?'—':money(c,0)}</b></div><div><span>Реализовано</span><b class="${cls(tv.rl)}">${money(tv.rl,0)}</b></div>`;
+ window.__goal&&window.__goal({S,save:saveMeta,val:tv.val+(c&&c>0?c:0)});$('tKpi').innerHTML=`<div><span>В позициях</span><b>${money(tv.val,0)}</b></div><div><span>Свободно</span><b>${c==null?'—':money(c,0)}</b></div><div><span>Реализовано</span><b class="${cls(tv.rl)}">${money(tv.rl,0)}</b></div>`;
  const dow=new Date().getDay();
  if(dow===0||dow===6){const k=wkey(),done=S.sunday[k]||[];const items=[['ev','Записал события следующей недели'],['ph','Обновил фазы в Списке'],['px','Обновил цены открытых позиций'],['mi','Посмотрел аналитику и сделал один вывод']];
   $('tSunday').innerHTML=`<h2>Обзор недели <small>${done.length}/4</small></h2><div class="check">${items.map(([k2,n])=>`<label><input type="checkbox" data-sun="${k2}" ${done.includes(k2)?'checked':''}> ${n}</label>`).join('')}</div>`}
@@ -2478,7 +2494,7 @@ $('exp').onclick=async()=>{const H=['date','side','ticker','price','qty','dip','
 /* ---------- STORAGE ---------- */
 let db=null,uid=null,metaRef=null,colRef=null,wq=Promise.resolve();
 const LS={get(k,d){try{const v=localStorage.getItem('bc_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bc_'+k,JSON.stringify(v))}catch(e){}}};
-const MKEYS=['px','cur','limit','depo','risk','plim','pfs','cash','events','market','sunday','myrules','lists','acls','strong','news','habits','hlog','kbb','kbt','hdet','qplan','ideas'];
+const MKEYS=['px','cur','limit','depo','risk','plim','pfs','cash','events','market','sunday','myrules','lists','acls','strong','news','habits','hlog','kbb','kbt','hdet','qplan','ideas','goal'];
 function applyMeta(m){if(!m)return;if(m.px)S.px=Object.assign({},m.px);for(const k of MKEYS.slice(1))if(m[k]!==undefined&&m[k]!==null)S[k]=Array.isArray(m[k])?m[k].map(x=>Object.assign({},x)):typeof m[k]==='object'?Object.assign({},m[k]):m[k];
  if(!Array.isArray(S.pfs)||!S.pfs.length)S.pfs=[{id:'main',n:'Основной'}];if(S.pf!==ALLPF&&!S.pfs.some(p=>p.id===S.pf))S.pf=S.pfs[0].id;if(S.pf===ALLPF&&S.pfs.length<2)S.pf=S.pfs[0].id}
 function loadLocal(){S.trades=LS.get('trades',[]);applyMeta(LS.get('meta',{}));S.watch=LS.get('watch',{});S.pf=LS.get('pf','main');if(S.pf!==ALLPF&&!S.pfs.some(p=>p.id===S.pf))S.pf='main';S.fold=LS.get('fold',null);S.les=LS.get('les',0);READ=new Set(LS.get('read',[]));G=LS.get('gdraft',null);S.rview=LS.get('rview','table');S.books=LS.get('books',[])}
@@ -3457,6 +3473,32 @@ var prev=window.__prePaint;window.__prePaint=function(){prev&&prev();mount()};
 if(document.readyState!='loading')mount();else document.addEventListener('DOMContentLoaded',mount);
 })();
 
+</script>
+<script id="goaljs">
+(function(){
+var CTX=null,ED=false;
+function fmt(n){return '$'+Math.round(n).toLocaleString('ru-RU').replace(/\u00a0|,/g,' ')}
+function dstr(d){var p=d.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
+function daysLeft(d){var t=new Date(d+'T23:59:59'),n=new Date();return Math.max(0,Math.ceil((t-n)/864e5))}
+function dw(n){var a=n%10,b=n%100;return (a===1&&b!==11)?'день':(a>=2&&a<=4&&(b<10||b>=20))?'дня':'дней'}
+function box(){var b=document.getElementById('tGoal');if(!b){var v=document.getElementById('v-today'),s=v&&v.querySelector('.sum2');if(!s)return null;b=document.createElement('div');b.id='tGoal';s.parentNode.insertBefore(b,s);b.addEventListener('click',click)}return b}
+function paint(){var b=box();if(!b||!CTX)return;var g=CTX.S.goal||null,kk=window.BC_LANG==='kk';
+ if(ED){var amt=g&&g.amt||'',dt=g&&g.d||'';
+  b.className='goal ed';b.innerHTML='<div class="gl">Моя цель</div><div class="gform"><label><span>Сумма цели, $</span><input class="in" id="goalA" inputmode="numeric" placeholder="20 000 000" value="'+(amt?String(amt).replace(/\B(?=(\d{3})+(?!\d))/g,' '):'')+'"></label><label><span>Дата</span><input class="in" id="goalD" type="date" value="'+dt+'"></label></div><div class="gacts"><button type="button" class="btn" data-g="save">Сохранить</button><button type="button" class="btn ghost" data-g="x">Отмена</button>'+(g?'<button type="button" class="gdel" data-g="del">Удалить цель</button>':'')+'</div>';return}
+ if(!g||!g.amt){b.className='goal empty';b.innerHTML='<div class="gl">Моя цель</div><button type="button" class="gset" data-g="ed">+ Поставить цель</button>';return}
+ var n=daysLeft(g.d),val=CTX.val||0,p=Math.max(0,Math.min(100,val/g.amt*100));
+ b.className='goal';b.innerHTML='<div class="gtop"><div class="gl">Моя цель</div><button type="button" class="gedit" data-g="ed">Изменить</button></div><div class="gamt">'+fmt(g.amt)+'</div>'+
+  (g.d?'<div class="gmeta">'+(kk?'<b>'+dstr(g.d)+'</b> <span>дейін</span>':'<span>до</span> <b>'+dstr(g.d)+'</b>')+' <i>·</i> <span class="gdays">'+n+' '+dw(n)+'</span></div>':'')+
+  '<div class="gpbar"><i style="width:'+Math.max(p,p>0?1.5:0)+'%"></i></div><div class="gfoot"><span>'+fmt(val)+'</span><b>'+(p<1&&p>0?p.toFixed(2):p<10?p.toFixed(1):Math.round(p))+'%</b></div>'}
+function click(e){var t=e.target.closest('[data-g]');if(!t||!CTX)return;var a=t.dataset.g;
+ if(a==='ed'){ED=true;paint();var i=document.getElementById('goalA');i&&i.focus();return}
+ if(a==='x'){ED=false;paint();return}
+ if(a==='del'){CTX.S.goal=null;CTX.save();ED=false;paint();return}
+ if(a==='save'){var amt=+String(document.getElementById('goalA').value).replace(/[^\d.]/g,''),d=document.getElementById('goalD').value;
+  if(!(amt>0)){document.getElementById('goalA').focus();return}
+  CTX.S.goal={amt:amt,d:d||''};CTX.save();ED=false;paint()}}
+window.__goal=function(c){CTX=c;paint()};
+})();
 </script>
 </body>
 </html>
