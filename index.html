@@ -901,7 +901,6 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
     <div class="row2"><div><label class="f" for="eDate">Дата</label><input class="in" id="eDate" type="date"></div><div><label class="f" for="eImp">Важность</label><select class="in" id="eImp"><option value="high">Высокая (ФРС, CPI)</option><option value="mid">Средняя</option><option value="earn">Отчёт компании</option></select></div></div>
     <label class="f" for="eTxt">Событие</label><input class="in" id="eTxt" placeholder="Например: решение ФРС, отчёт NVDA">
     <div class="acts"><button class="btn ghost" type="button" id="eSave">Добавить</button></div>
-    <p class="note">События недели можно переписать из раздела «Что важно на неделе?» в Invest Academy.</p>
   </details>
   <div id="tRule"></div>
   <div id="tSunday"></div>
@@ -920,7 +919,6 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
     <div><label class="f" for="wSec">Сектор</label><select class="in" id="wSec"></select></div></div>
     <div class="acts"><button class="btn ghost" type="button" id="wAddBtn">Добавить в список</button></div>
   </div>
-  <p class="note" style="margin-top:16px">Полная карта секторов: <a href="https://swing-invest.app/#sectors" target="_blank" rel="noopener">Invest Academy ↗</a></p>
 </section>
 
 <section class="view" id="v-stock">
@@ -1308,8 +1306,6 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
   <label class="f">Тема</label>
   <div class="seg" id="uiTh"><button type="button" data-v="light">☀ Светлая</button><button type="button" data-v="dark">☾ Тёмная</button><button type="button" data-v="auto">◐ Авто</button></div>
   <p class="note" id="uiThN" style="margin:6px 0 0"></p>
-  <label class="f">Шрифт</label>
-  <div class="fonts" id="uiF"></div>
   <h2>Счёт</h2>
   <div class="row2">
     <div><label class="f" for="cur">Валюта</label><select class="in" id="cur"><option>USD</option><option>KZT</option><option>KGS</option><option>RUB</option><option>EUR</option></select></div>
@@ -1329,7 +1325,7 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
   <h2>Экспорт</h2>
   <div class="acts" style="margin-top:0"><button class="btn ghost" type="button" id="exp">Экспорт в CSV</button></div>
   <h2>Ссылки</h2>
-  <div class="ext"><a href="https://swing-invest.app/#digest" target="_blank" rel="noopener">Invest Academy: рынок сегодня ↗</a><a href="https://swing-invest.app/#calendar" target="_blank" rel="noopener">События недели ↗</a><a href="#brand">Бренд</a></div>
+  <div class="ext"><a href="#brand">Бренд</a></div>
 </section>
 
 <section class="view" id="v-brand">
@@ -1430,8 +1426,6 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
     <a href="#settings"><i>🗂</i><b>Счета и экспорт</b><span id="mPfs"></span><i>›</i></a>
     <a href="#brand"><i>◆</i><b>О приложении</b><span>Bastion Cipher</span><i>›</i></a>
   </div>
-  <h2>Ссылки</h2>
-  <div class="ext"><a href="https://swing-invest.app/#digest" target="_blank" rel="noopener">Invest Academy: рынок сегодня ↗</a><a href="https://swing-invest.app/#calendar" target="_blank" rel="noopener">События недели ↗</a></div>
 </section>
 
 <section class="view" id="v-books">
@@ -1900,7 +1894,7 @@ function openStock(t){S.sel=t;const co=CO[t]||{},it=S.watch[t]||{t,s:co.s||'othe
  const f=it.f||{};$('sFund').innerHTML=FUND.map(([k,n])=>`<div><label class="f" for="f_${k}">${n}</label><input class="in" id="f_${k}" type="number" inputmode="decimal" step="any" value="${esc(f[k]??'')}"></div>`).join('');
  $('sUpd').textContent=f.upd?'Обновлено: '+fdate(f.upd):'Заполните показатели по ссылкам ниже. При сохранении записывается дата.';
  const sym=encodeURIComponent(t.replace('.','-').toLowerCase()),SYM=encodeURIComponent(t.replace('.','-'));
- $('sExt').innerHTML=`<a href="https://finviz.com/quote.ashx?t=${encodeURIComponent(t)}" target="_blank" rel="noopener">Finviz ↗</a><a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(t)}" target="_blank" rel="noopener">График TradingView ↗</a><a href="https://swing-invest.app/#analysis" target="_blank" rel="noopener">Анализ Invest Academy ↗</a><a href="https://stockanalysis.com/stocks/${sym}/statistics/" target="_blank" rel="noopener">Все показатели ↗</a><a href="https://stockanalysis.com/stocks/${sym}/financials/" target="_blank" rel="noopener">Финансовая отчётность ↗</a><a href="https://finance.yahoo.com/quote/${SYM}/" target="_blank" rel="noopener">Yahoo Finance ↗</a>`;
+ $('sExt').innerHTML=`<a href="https://finviz.com/quote.ashx?t=${encodeURIComponent(t)}" target="_blank" rel="noopener">Finviz ↗</a><a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(t)}" target="_blank" rel="noopener">График TradingView ↗</a><a href="https://stockanalysis.com/stocks/${sym}/statistics/" target="_blank" rel="noopener">Все показатели ↗</a><a href="https://stockanalysis.com/stocks/${sym}/financials/" target="_blank" rel="noopener">Финансовая отчётность ↗</a><a href="https://finance.yahoo.com/quote/${SYM}/" target="_blank" rel="noopener">Yahoo Finance ↗</a>`;
  stockGap()}
 function stockGap(){const p=+$('sPx').value,b=+$('sBuy').value,h=+$('sHigh').value;const a=[];
  if(p&&h)a.push(`Ниже максимума на ${((h-p)/h*100).toFixed(1)}%.`);
@@ -2373,15 +2367,15 @@ const UIW={Manrope:'400;500;600;700;800'};
 let uiLoaded=new Set(['Inter']),uiAll=false;
 const fontHref=fs=>'https://fonts.googleapis.com/css2?'+fs.map(f=>'family='+f.replace(/ /g,'+')+':wght@'+(UIW[f]||'400;500;600;700;800')).join('&')+'&display=swap';
 function loadFont(f){if(uiLoaded.has(f))return;uiLoaded.add(f);const l=document.createElement('link');l.rel='stylesheet';l.href=fontHref([f]);document.head.appendChild(l)}
-function uiGet(){const u=LS.get('ui',{});return {th:['light','dark','auto'].includes(u.th)?u.th:'auto',f:u.fv===2&&UIF.some(x=>x[0]===u.f)?u.f:'Nunito',fv:u.fv}}
+function uiGet(){const u=LS.get('ui',{});return {th:['light','dark','auto'].includes(u.th)?u.th:'auto',f:'Nunito',fv:u.fv}}
 function applyUi(){const u=uiGet(),r=document.documentElement;if(u.th==='auto')r.removeAttribute('data-ui');else r.setAttribute('data-ui',u.th);
  loadFont(u.f);r.style.setProperty('--uf',`"${u.f}"`);
  const dark=u.th==='dark'||(u.th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#E9EDF3'}
 function renderUi(){const u=uiGet();setSeg('uiTh',u.th);$('uiThN').textContent=u.th==='auto'?'Авто: тема меняется вместе с телефоном или компьютером (днём светлая, ночью тёмная).':u.th==='dark'?'Тёмная: мягкий графитовый фон, не чисто чёрный.':'Светлая: тёплый бумажный фон вместо яркого белого.';
  if(!uiAll){uiAll=true;const need=UIF.map(x=>x[0]).filter(f=>!uiLoaded.has(f));need.forEach(f=>uiLoaded.add(f));if(need.length){const l=document.createElement('link');l.rel='stylesheet';l.href=fontHref(need);document.head.appendChild(l)}}
- $('uiF').innerHTML=UIF.map(([f,n,d],i)=>`<button type="button" data-f="${f}" aria-pressed="${u.f===f}" style="font-family:'${f}',sans-serif"><small>${i+1}. ${n}</small><b>14 738 $</b><span>${d}. Ақша, қор нарығы</span></button>`).join('')}
+if($('uiF')) $('uiF').innerHTML=UIF.map(([f,n,d],i)=>`<button type="button" data-f="${f}" aria-pressed="${u.f===f}" style="font-family:'${f}',sans-serif"><small>${i+1}. ${n}</small><b>14 738 $</b><span>${d}. Ақша, қор нарығы</span></button>`).join('')}
 $('uiTh').onclick=e=>{const b=e.target.closest('button');if(!b)return;LS.set('ui',Object.assign(uiGet(),{th:b.dataset.v}));applyUi();renderUi()};
-$('uiF').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;LS.set('ui',Object.assign(uiGet(),{f:b.dataset.f,fv:2}));applyUi();renderUi();toast('Шрифт: '+b.dataset.f)};
+if($('uiF'))$('uiF').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;LS.set('ui',Object.assign(uiGet(),{f:b.dataset.f,fv:2}));applyUi();renderUi();toast('Шрифт: '+b.dataset.f)};
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyUi)}catch(e){}
 applyUi();
 
