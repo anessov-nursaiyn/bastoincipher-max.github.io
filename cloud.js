@@ -14,7 +14,7 @@ var urlAuth=null,urlErr=null;
  history.replaceState(null,'',location.pathname+location.search+'#today')})();
 
 var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'bc_auth'}});
-var uid=null,email='',readyRes,ready=new Promise(function(r){readyRes=r});
+var uid=null,email='',meta={},readyRes,ready=new Promise(function(r){readyRes=r});
 function err(e){var x=new Error(e&&e.message||'cloud');x.code=/quota|limit|size/i.test(x.message)?'quota_exceeded':(e&&e.code)||'cloud';return x}
 
 /* ---------- данные: docs(user_id, path, data) ---------- */
@@ -66,7 +66,8 @@ window.claude={cloud:'supabase',use:function(name){
  return Promise.resolve(null)}};
 window.bcCloud={sb:sb,signOut:signOut};
 
-function start(s){if(uid)return;uid=s.user.id;email=s.user.email||'';readyRes(uid);hideGate();paintUser()}
+function start(s){if(uid)return;uid=s.user.id;email=s.user.email||'';meta=s.user.user_metadata||{};readyRes(uid);hideGate();paintUser();
+ if(!meta.full_name)setTimeout(function(){openProfile(true)},900)}
 function local(){readyRes(null);hideGate();paintUser()}
 function signOut(){sb.auth.signOut().finally(function(){
  Object.keys(localStorage).forEach(function(k){if(/^bc_/.test(k)&&k!=='bc_ui'&&k!=='bc_lang')localStorage.removeItem(k)});location.replace(location.pathname+'#today');location.reload()})}
@@ -85,6 +86,14 @@ var css='#bcGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:ce
 '#bcGate .ft{margin-top:18px;font-size:12.5px;color:#7A8494;text-align:center;line-height:1.45}'+
 '.bcU{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.7);color:#2F62E0;font:700 16px Onest,sans-serif;cursor:pointer;flex:none;box-shadow:0 4px 14px rgba(20,32,46,.06);margin-left:8px;text-transform:uppercase}.bcU.off{color:#5E6878;font-size:13px;width:auto;padding:0 14px;border-radius:999px}'+
 '#bcMenu{position:fixed;z-index:9998;top:64px;right:14px;width:270px;background:rgba(255,255,255,.95);border:1px solid #E3E8EF;border-radius:20px;box-shadow:0 18px 40px rgba(20,32,46,.16);padding:16px;font-family:Onest,sans-serif;color:#14202E}#bcMenu b{display:block;font-size:15px;word-break:break-all}#bcMenu small{display:block;color:#5E6878;font-size:13px;margin:4px 0 14px}#bcMenu button{width:100%;height:44px;border-radius:999px;border:1px solid #E3E8EF;background:#fff;font:600 14.5px Onest,sans-serif;color:#C62F3A;cursor:pointer}';
+css+='.bcU img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}.bcU.ph{padding:0;overflow:hidden}'+
+'#bcMenu .pf{display:flex;align-items:center;gap:12px;margin:0 0 10px}#bcMenu .av{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#5B7CFA,#4F46E5);color:#fff;font:700 22px Onest,sans-serif;overflow:hidden}#bcMenu .av img{width:100%;height:100%;object-fit:cover}#bcMenu .pf b{font-size:16px}#bcMenu .pf small{margin:2px 0 0;word-break:break-all}#bcMenu .ed{color:#2F62E0;margin-bottom:8px}'+
+'#bcProf{position:fixed;inset:0;z-index:9999;background:rgba(20,32,46,.35);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Onest,sans-serif;color:#14202E}#bcProf .gc{width:100%;max-width:400px;background:#fff;border-radius:26px;padding:24px 22px 18px;box-shadow:0 24px 60px rgba(20,32,46,.25)}#bcProf h2{font:700 21px/1.2 Onest,sans-serif;margin:0 0 4px}#bcProf p{margin:0 0 18px;color:#5E6878;font-size:14px;line-height:1.45}'+
+'#bcProf .avb{display:flex;align-items:center;gap:16px;margin:0 0 18px}#bcProf .av{width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#5B7CFA,#4F46E5);color:#fff;font:700 32px Onest,sans-serif;overflow:hidden}#bcProf .av img{width:100%;height:100%;object-fit:cover}'+
+'#bcProf .up{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:999px;border:1px solid #DCE3EC;background:#fff;font:600 14px Onest,sans-serif;color:#2F62E0;cursor:pointer}#bcProf .up input{display:none}#bcProf .rm{border:0;background:none;color:#5E6878;font:500 13px Onest,sans-serif;cursor:pointer;display:block;margin-top:6px;padding:0}#bcProf .rm[hidden]{display:none}'+
+'#bcProf label.l{display:block;font:600 13px Onest,sans-serif;color:#5E6878;margin:0 0 6px}#bcProf input[type=text]{width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:1px solid #DCE3EC;padding:0 16px;font:500 16px Onest,sans-serif;margin:0 0 16px;outline:none}#bcProf input[type=text]:focus{border-color:#2F62E0;box-shadow:0 0 0 3px rgba(47,98,224,.15)}'+
+'#bcProf .row{display:flex;gap:10px}#bcProf .row button{flex:1;height:50px;border-radius:999px;font:600 15px Onest,sans-serif;cursor:pointer}#bcProf .sv{border:0;background:linear-gradient(180deg,#4A7BF0,#2F62E0);color:#fff;box-shadow:0 10px 22px rgba(44,95,219,.3)}#bcProf .cx{border:1px solid #DCE3EC;background:#fff;color:#14202E}#bcProf .ms{font-size:13.5px;color:#A3212E;margin:-6px 0 12px;min-height:0}'+
+'.glhi b .bcnm{color:inherit}';
 var st=document.createElement('style');st.id='bccloud';st.textContent=css;(document.head||document.documentElement).appendChild(st);
 
 var gate=null,mode='in';
@@ -100,6 +109,7 @@ function showGate(m,msg,ok){mode=m||mode;if(!document.body){document.addEventLis
  gate.innerHTML='<form class="gc" novalidate><div class="lg">'+mark()+'<div><b>BASTION CIPHER</b><small>Дневник трейдера</small></div></div>'+
   ((mode==='in'||mode==='up')?'<div class="sg"><button type="button" data-m="in" aria-pressed="'+(mode==='in')+'">Вход</button><button type="button" data-m="up" aria-pressed="'+(mode==='up')+'">Регистрация</button></div>':'')+
   '<h1>'+T[0]+'</h1><p>'+T[1]+'</p>'+(msg?'<div class="ms '+(ok?'o':'e')+'" role="status">'+esc(msg)+'</div>':'')+
+  (mode==='up'?'<label for="bcN">Имя и фамилия</label><input id="bcN" type="text" autocomplete="name" maxlength="60" required>':'')+
   (mode!=='newpass'?'<label for="bcE">Почта</label><input id="bcE" type="email" autocomplete="email" inputmode="email" required>':'')+
   (mode!=='reset'?'<label for="bcP">Пароль</label><input id="bcP" type="password" minlength="8" autocomplete="'+(mode==='in'?'current-password':'new-password')+'" required>':'')+
   '<button class="go" type="submit">'+T[2]+'</button><div class="lk">'+
@@ -112,12 +122,13 @@ function showGate(m,msg,ok){mode=m||mode;if(!document.body){document.addEventLis
  f.onsubmit=function(ev){ev.preventDefault();submit(f)}}
 function keepEmail(){var e=gate&&gate.querySelector('#bcE');if(e)gate.dataset.em=e.value.trim()}
 function hideGate(){if(gate){gate.remove();gate=null}}
-function submit(f){var e=f.querySelector('#bcE'),p=f.querySelector('#bcP'),b=f.querySelector('.go'),em=e?e.value.trim():'',pw=p?p.value:'';keepEmail();
+function submit(f){var e=f.querySelector('#bcE'),p=f.querySelector('#bcP'),n=f.querySelector('#bcN'),b=f.querySelector('.go'),em=e?e.value.trim():'',pw=p?p.value:'',nm=n?n.value.trim().replace(/\s+/g,' '):'';keepEmail();
+ if(n&&nm.length<2)return showGate(mode,'Напишите имя и фамилию.');
  if(e&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return showGate(mode,'Проверьте почту: похоже, в адресе ошибка.');
  if(p&&pw.length<8)return showGate(mode,'Пароль должен быть не короче 8 символов.');
  b.disabled=true;b.textContent='Подождите…';var back=location.origin+location.pathname;
  var q=mode==='in'?sb.auth.signInWithPassword({email:em,password:pw})
-  :mode==='up'?sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:back}})
+  :mode==='up'?sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:back,data:{full_name:nm}}})
   :mode==='reset'?sb.auth.resetPasswordForEmail(em,{redirectTo:back})
   :sb.auth.updateUser({password:pw});
  q.then(function(r){if(r.error)throw r.error;
@@ -130,16 +141,53 @@ function submit(f){var e=f.querySelector('#bcE'),p=f.querySelector('#bcP'),b=f.q
   showGate(mode,m)})}
 function toast2(t){try{if(typeof toast==='function')toast(t)}catch(e){}}
 
-/* ---------- кнопка аккаунта в шапке ---------- */
+/* ---------- профиль: имя + аватар (user_metadata) ---------- */
+function nm(){return (meta.full_name||'').trim()}
+function initials(){var n=nm();if(n){var w=n.split(' ').filter(Boolean);return ((w[0]||'').charAt(0)+(w[1]||'').charAt(0)).toUpperCase()}return (email||'?').charAt(0).toUpperCase()}
+function avHtml(){return meta.avatar_url?'<img src="'+esc(meta.avatar_url)+'" alt="">':esc(initials())}
+function paintHi(){var b=document.querySelector('#glHi b');if(!b)return;var n=nm().split(' ')[0];var base=b.getAttribute('data-base')||b.textContent.split(',')[0];b.setAttribute('data-base',base);var want=n?base+', '+n:base;if(b.textContent!==want)b.textContent=want}
+setInterval(paintHi,1500);
 function paintUser(){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',paintUser);return}
  var top=document.querySelector('header.top .topin');if(!top)return;var b=document.getElementById('bcU');
  if(!b){b=document.createElement('button');b.type='button';b.id='bcU';b.className='bcU';top.appendChild(b)}
- if(uid){b.className='bcU';b.textContent=(email||'?').charAt(0);b.setAttribute('aria-label','Аккаунт: '+email);b.title=email}
+ if(uid){b.className='bcU'+(meta.avatar_url?' ph':'');b.innerHTML=avHtml();b.setAttribute('aria-label','Профиль: '+(nm()||email));b.title=nm()||email}
  else{b.className='bcU off';b.textContent='Войти';b.setAttribute('aria-label','Войти в аккаунт')}
+ paintHi();
  b.onclick=function(){if(!uid){showGate('in');return}var m=document.getElementById('bcMenu');if(m){m.remove();return}
-  m=document.createElement('div');m.id='bcMenu';m.innerHTML='<b>'+esc(email)+'</b><small>Данные сохраняются в облаке и видны на всех ваших устройствах.</small><button type="button">Выйти</button>';
-  document.body.appendChild(m);m.querySelector('button').onclick=signOut;
-  setTimeout(function(){document.addEventListener('click',function c(ev){if(!m.contains(ev.target)&&ev.target!==b){m.remove();document.removeEventListener('click',c)}})},0)}}
+  m=document.createElement('div');m.id='bcMenu';
+  m.innerHTML='<div class="pf"><div class="av">'+avHtml()+'</div><div style="min-width:0"><b>'+esc(nm()||'Без имени')+'</b><small>'+esc(email)+'</small></div></div><small>Данные сохраняются в облаке и видны на всех ваших устройствах.</small><button type="button" class="ed">Изменить профиль</button><button type="button" class="lo">Выйти</button>';
+  document.body.appendChild(m);m.querySelector('.lo').onclick=signOut;m.querySelector('.ed').onclick=function(){m.remove();openProfile(false)};
+  setTimeout(function(){document.addEventListener('click',function c(ev){if(!m.contains(ev.target)&&!b.contains(ev.target)){m.remove();document.removeEventListener('click',c)}})},0)}}
+function cropAvatar(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();
+ im.onload=function(){var z=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=400;
+  c.getContext('2d').drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,400,400);URL.revokeObjectURL(u);c.toBlob(function(bl){bl?res(bl):rej(new Error('img'))},'image/jpeg',.88)};
+ im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
+function openProfile(first){var old=document.getElementById('bcProf');if(old)old.remove();
+ var pend={avatar:meta.avatar||'',avatar_url:meta.avatar_url||''};
+ var w=document.createElement('div');w.id='bcProf';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Профиль');
+ w.innerHTML='<form class="gc" novalidate><h2>'+(first?'Добро пожаловать!':'Профиль')+'</h2><p>'+(first?'Напишите имя и добавьте фото, так приложение будет вашим.':'Имя и фото видны только вам, в шапке и в приветствии.')+'</p>'+
+  '<div class="avb"><div class="av" id="bcPav"></div><div><label class="up">Загрузить фото<input type="file" accept="image/*" id="bcPf"></label><button type="button" class="rm" id="bcPrm">Убрать фото</button></div></div>'+
+  '<label class="l" for="bcPn">Имя и фамилия</label><input type="text" id="bcPn" maxlength="60" autocomplete="name" placeholder="Например: Нурсайын Анесов">'+
+  '<div class="ms" id="bcPms"></div><div class="row"><button type="button" class="cx">'+(first?'Позже':'Отмена')+'</button><button type="submit" class="sv">Сохранить</button></div></form>';
+ document.body.appendChild(w);var n=w.querySelector('#bcPn');n.value=nm();
+ function pav(){var a=w.querySelector('#bcPav');a.innerHTML=pend.avatar_url?'<img src="'+esc(pend.avatar_url)+'" alt="Аватар">':esc(initials());w.querySelector('#bcPrm').hidden=!pend.avatar_url}pav();
+ w.querySelector('.cx').onclick=function(){w.remove()};
+ w.querySelector('#bcPrm').onclick=function(){pend={avatar:'',avatar_url:''};pav()};
+ w.querySelector('#bcPf').onchange=function(e){var f=e.target.files[0];e.target.value='';if(!f)return;var lab=w.querySelector('.up');lab.firstChild.textContent='Загрузка…';
+  cropAvatar(f).then(function(bl){var p=uid+'/avatar-'+Date.now().toString(36)+'.jpg';
+   return sb.storage.from(BUCKET).upload(p,bl,{contentType:'image/jpeg'}).then(function(r){if(r.error)throw r.error;return sb.storage.from(BUCKET).createSignedUrl(p,TEN_YEARS)})
+   .then(function(r){if(r.error)throw r.error;pend={avatar:p,avatar_url:r.data.signedUrl};pav()})})
+  .catch(function(){w.querySelector('#bcPms').textContent='Не удалось загрузить фото. Попробуйте другое.'})
+  .finally(function(){lab.firstChild.textContent='Загрузить фото'})};
+ w.querySelector('form').onsubmit=function(ev){ev.preventDefault();var v=n.value.trim().replace(/\s+/g,' ');
+  if(v.length<2){w.querySelector('#bcPms').textContent='Напишите имя и фамилию.';return}
+  var sv=w.querySelector('.sv');sv.disabled=true;sv.textContent='Сохраняю…';var oldAv=meta.avatar;
+  sb.auth.updateUser({data:{full_name:v,avatar:pend.avatar,avatar_url:pend.avatar_url}}).then(function(r){if(r.error)throw r.error;
+   meta=(r.data.user&&r.data.user.user_metadata)||meta;if(oldAv&&oldAv!==pend.avatar)sb.storage.from(BUCKET).remove([oldAv]).catch(function(){});
+   w.remove();paintUser();toast2('Профиль сохранён')})
+  .catch(function(){sv.disabled=false;sv.textContent='Сохранить';w.querySelector('#bcPms').textContent='Не сохранилось. Проверьте интернет.'})};
+ setTimeout(function(){if(matchMedia('(min-width:700px)').matches)n.focus()},50)}
+window.bcCloud.profile=function(){openProfile(false)};
 
 /* ---------- старт ---------- */
 (urlAuth?sb.auth.setSession({access_token:urlAuth.a,refresh_token:urlAuth.r}).then(function(r){return r.data}):sb.auth.getSession().then(function(r){return r.data}))
