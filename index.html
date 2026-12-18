@@ -910,6 +910,19 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
 @media(min-width:1000px){.tabs a[data-v=more]{display:none!important}.tabs a[data-v=market]{display:flex!important}a.back[href="#more"],a.back:has(+.subnav){display:none!important}}
 @media(max-width:999px){.tabs a[data-v=market]{display:none!important}}
 </style>
+<style id="etfh">
+#etfS .shin{max-width:820px}
+.hl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.hl th{font-size:12px;font-weight:600;color:var(--mut);text-align:right;padding:6px 6px;border-bottom:1px solid var(--line,#E3E8EF);white-space:nowrap}
+.hl th:first-child,.hl td:first-child{text-align:left}
+.hl td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line,#E3E8EF);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hl td:first-child{white-space:normal}
+.hl td b{display:block}.hl td small{color:var(--mut);font-size:12px}
+.hl a{color:inherit;text-decoration:none}
+.hl .rk{display:inline-block;width:22px;color:var(--mut);font-size:12px}
+.etf{cursor:pointer}
+@media(max-width:599px){.hl .hw,.hl .hd,.hl .hp{display:none}.hl td small{margin-left:0!important}.hl td{padding:9px 4px}}
+</style>
 </head>
 <body>
 <header class="top"><div class="topin"><a href="#today" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none" aria-label="Главная"><span id="logoTop"></span><div class="word">Bastion Cipher<small id="vTitle">Главная</small></div></a><button class="acc" type="button" id="accBtn" aria-label="Брокерский счёт"><i>🏦</i><span id="accNm">Основной</span><b>▾</b></button><span class="sync" id="sync">Загрузка…</span><a class="gear" href="#settings" aria-label="Настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></header>
@@ -1212,6 +1225,7 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
     </div>
   </div>
 </section>
+<div class="sheet" id="etfS" hidden><div class="shin" role="dialog" aria-modal="true" aria-labelledby="etfH"><div style="display:flex;align-items:center;gap:8px"><b id="etfH" style="flex:1;font-size:18px"></b><button class="rdb" type="button" id="etfX" aria-label="Закрыть">×</button></div><div id="etfB"></div></div></div>
 <div class="sheet" id="accS" hidden><div class="shin" role="dialog" aria-modal="true" aria-labelledby="accH">
   <div style="display:flex;align-items:center;gap:8px"><b id="accH" style="flex:1;font-size:18px">Брокерские счета</b><button class="rdb" type="button" id="accX" aria-label="Закрыть">×</button></div>
   <p class="note" style="margin:2px 0 0">Выберите счёт: позиции, сделки, кэш и аналитика покажутся только по нему.</p>
@@ -1764,16 +1778,16 @@ function renderMoney(){if(!MD||!MD.radar){$('moBody').innerHTML='<div class="car
  const F=[['all','Все '+rows.length],['leader','Лидеры '+cnt('leader')],['turning','Разворот '+cnt('turning')],['pullback','На откате '+cnt('pullback')],['basing','Дно '+cnt('basing')],['lagging','Отстают '+cnt('lagging')]];
  const ord=['leader','turning','pullback','basing','lagging'],vis=rows.filter(r=>moF==='all'||r.st===moF).sort((a,b)=>ord.indexOf(a.st)-ord.indexOf(b.st)||b.score-a.score);
  const exb=(v,l)=>`<div>${l}<b class="${cls(v)}">${v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+' п.п.'}</b></div>`;
- const card=r=>`<a class="etf" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(r.t)}" target="_blank" rel="noopener"><div><span class="t">${esc(r.t)}</span><span class="st" style="--sc:${EST[r.st][1]}">${EST[r.st][0]}</span><div class="nm">${esc(r.n)}</div></div><div>${spark(r.spark,r.sparkSpy,(r.ex['3M']||0)>=0)}</div><div class="ex">${exb(r.ex['3M'],'3M к SPY')}${exb(r.ex['1M'],'1M к SPY')}${exb(r.ex['5D'],'5D к SPY')}</div>${r.ext21!=null&&r.ext21>8?`<div class="nt">⚠ Цена на ${r.ext21.toFixed(1)}% выше EMA21 — не догонять, ждать отката.</div>`:''}</a>`;
+ const card=r=>`<a class="etf" href="#money" data-etf="${esc(r.t)}"><div><span class="t">${esc(r.t)}</span><span class="st" style="--sc:${EST[r.st][1]}">${EST[r.st][0]}</span><div class="nm">${esc(r.n)}</div></div><div>${spark(r.spark,r.sparkSpy,(r.ex['3M']||0)>=0)}</div><div class="ex">${exb(r.ex['3M'],'3M к SPY')}${exb(r.ex['1M'],'1M к SPY')}${exb(r.ex['5D'],'5D к SPY')}</div>${r.ext21!=null&&r.ext21>8?`<div class="nt">⚠ Цена на ${r.ext21.toFixed(1)}% выше EMA21 — не догонять, ждать отката.</div>`:''}</a>`;
  const th=(MD.themes||[]).slice().sort((a,b)=>(b.ret['1M']||0)-(a.ret['1M']||0)),tc=v=>v==null?'#8a90a3':v>=8?'#1B7F4E':v>=3?'#2E9E66':v>=0?'#6FB892':v>-3?'#D98A8A':v>-8?'#C95656':'#A82F3A';
  const foc=(MD.focus||[]).map(t=>th.find(x=>x.t===t)).filter(Boolean);
  $('moBody').innerHTML=`<div class="rg" style="--rc:#BFD0FF"><div class="k"><i></i>КУДА ИДУТ ДЕНЬГИ · ${esc(mdDate(MD.asOf))}</div><div class="h" style="margin-top:6px;font-size:19px">${L.length} ${L.length===1?'лидер':L.length<5&&L.length?'лидера':'лидеров'} и ${T.length} с разворотом со дна</div><div class="chips" style="margin-top:10px">${L.concat(T).map(r=>`<span class="${r.st==='leader'?'ok':''}">${esc(r.t)} · ${esc(r.n)}</span>`).join('')||'<span>Явных лидеров нет</span>'}</div></div>
  <div class="filters" id="moF">${F.map(([k,n])=>`<button type="button" class="chip" data-mof="${k}" aria-pressed="${moF===k}">${n}</button>`).join('')}</div>
- <p class="note" style="margin:6px 2px 10px">${moF==='all'?'Сплошная линия — ETF, пунктир — SPY, за 3 месяца. Нажмите, чтобы открыть график.':EST[moF][2]}</p>
+ <p class="note" style="margin:6px 2px 10px">${moF==='all'?'Сплошная линия — ETF, пунктир — SPY, за 3 месяца. Нажмите на ETF, чтобы увидеть его самые сильные акции.':EST[moF][2]}</p>
  ${vis.map(card).join('')}
  <h2>Темы рынка <small>за месяц</small></h2>
  ${foc.length?`<div class="focus"><div class="lab">ФОКУС НА НЕДЕЛЮ</div>${foc.map(x=>`<div style="margin-top:4px"><b>${esc(x.n)}</b> <span class="note">${esc(x.t)} · месяц ${pct(x.ret['1M'])}, неделя ${pct(x.ret['5D'])}</span></div>`).join('')}<p class="note" style="margin:6px 0 0">Растут и за месяц, и за неделю. Искать базу у лидеров темы, не догонять цену.</p></div>`:''}
- <div class="thm">${th.map(x=>`<a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.t)}" target="_blank" rel="noopener" style="background:${tc(x.ret['1M'])}"><b>${esc(x.n)}</b><small>${esc(x.t)} · нед. ${x.ret['5D']==null?'—':pct(x.ret['5D'])}</small><span>${x.ret['1M']==null?'—':pct(x.ret['1M'])}</span></a>`).join('')}</div>
+ <div class="thm">${th.map(x=>`<a href="#money" data-etf="${esc(x.t)}" style="background:${tc(x.ret['1M'])}"><b>${esc(x.n)}</b><small>${esc(x.t)} · нед. ${x.ret['5D']==null?'—':pct(x.ret['5D'])}</small><span>${x.ret['1M']==null?'—':pct(x.ret['1M'])}</span></a>`).join('')}</div>
  <details class="card" style="margin-top:12px"><summary><b>Как считается</b></summary><ul class="note" style="padding-left:18px;margin:8px 0 0">
  <li>Сравнение с SPY за 3 месяца (63 сессии), месяц (21) и 5 дней: доходность ETF минус доходность SPY, в процентных пунктах.</li>
  <li><b>Лидер</b>: сильнее SPY за 3M и 1M, линия силы (ETF/SPY) выше своей 50-дневной средней, цена выше EMA21.</li>
@@ -1782,6 +1796,17 @@ function renderMoney(){if(!MD||!MD.radar){$('moBody').innerHTML='<div class="car
  <li><b>Формирует дно</b>: 5+ сессий без нового минимума, разворот не подтверждён. <b>Отстаёт</b>: минимумы обновляются.</li></ul></details>
  <p class="mdnote">Сессия ${esc(mdDot(MD.asOf))} · ${esc(MD.source||'')}. Ориентир для поиска идей, не рекомендация.</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mof]');if(!b)return;moF=b.dataset.mof;renderMoney()});
+let HD=null;
+async function openEtf(t){const r0=(MD.radar||[]).concat(MD.themes||[]).find(x=>x.t===t)||{t,n:''};$('etfH').textContent=t+(r0.n?' · '+r0.n:'');$('etfS').hidden=false;
+ if(!HD){$('etfB').innerHTML='<p class="note">Загрузка…</p>';try{const r=await fetch('data/holdings.json?t='+Date.now(),{cache:'no-store'});if(r.ok)HD=await r.json()}catch(e){}}
+ const L=HD&&HD.etf&&HD.etf[t],f=v=>v==null?'—':`<span class="${cls(v)}">${v>0?'+':v<0?'−':''}${Math.abs(v).toFixed(1)}%</span>`;
+ const tv=`<a class="tlink" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(t)}" target="_blank" rel="noopener">График ${esc(t)} ↗</a>`;
+ if(!L||!L.length){$('etfB').innerHTML=`<p class="note">Состав этого ETF пока не загружен. Робот обновляет данные дважды в будний день.</p>${tv}`;return}
+ $('etfB').innerHTML=`<p class="note" style="margin:4px 0 0">Крупнейшие акции внутри ETF, сверху самые сильные (рост за 3 месяца, месяц и неделю).</p>
+ <table class="hl"><thead><tr><th>Акция</th><th class="hw">Доля</th><th class="hd">День</th><th>Неделя</th><th>Месяц</th><th>3 мес</th><th>От макс.</th></tr></thead><tbody>${L.map((h,i)=>`<tr><td><a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(h.t)}" target="_blank" rel="noopener"><span class="rk">${i+1}</span><b style="display:inline">${esc(h.t)}</b> <small class="hp">${h.p!=null?h.p+' $':''}</small><br><small style="margin-left:22px">${esc(h.n)}</small></a></td><td class="hw">${h.w!=null?h.w.toFixed(1)+'%':'—'}</td><td class="hd">${f(h.d1)}</td><td>${f(h.w1)}</td><td>${f(h.m1)}</td><td>${f(h.m3)}</td><td>${h.hi==null?'—':h.hi>=-0.05?'<b class="up" style="display:inline">макс.</b>':f(h.hi)}</td></tr>`).join('')}</tbody></table>
+ <p class="mdnote">${tv} · Сессия ${esc(mdDot(HD.asOf))} · ${esc(HD.source||'')}. Только топ-10 по весу.</p>`}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-etf]');if(a){e.preventDefault();openEtf(a.dataset.etf);return}if(e.target===$('etfS')||e.target.closest('#etfX'))$('etfS').hidden=true});
+
 
 /* ---------- RADAR / WATCH ---------- */
 const SECTORS=[
