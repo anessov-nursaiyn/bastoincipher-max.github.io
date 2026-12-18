@@ -26,9 +26,10 @@ def load(p, d):
 
 def tickers():
     T = set()
-    T.update((load(os.path.join(DATA, 'companies.json'), {}).get('co') or {}).keys())
+    # rows past an ETF's top 10 ('x' in holdings, only 'etfx' in company cards) get no chart file: keeps the repo small
+    T.update(t for t, c in ((load(os.path.join(DATA, 'companies.json'), {}).get('co') or {}).items()) if set(c.get('in') or []) != {'etfx'})
     for rows in (load(os.path.join(DATA, 'holdings.json'), {}).get('etf') or {}).values():
-        T.update(x['t'] for x in rows)
+        T.update(x['t'] for x in rows if not x.get('x'))
     s = load(os.path.join(DATA, 'screener.json'), {})
     for k in ('leaders', 'flags', 'dips', 'rs80'):
         T.update(x['t'] for x in s.get(k) or [])

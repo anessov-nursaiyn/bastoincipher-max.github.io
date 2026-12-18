@@ -81,7 +81,7 @@ def wanted():
     h = load_json(os.path.join(DATA, 'holdings.json'), {})
     for etf, rows in (h.get('etf') or {}).items():
         for x in rows:
-            T.setdefault(x['t'], set()).add('etf')
+            T.setdefault(x['t'], set()).add('etfx' if x.get('x') else 'etf')
     s = load_json(os.path.join(DATA, 'screener.json'), {})
     for k in ('leaders', 'flags', 'dips', 'rs80'):
         for x in s.get(k) or []:
