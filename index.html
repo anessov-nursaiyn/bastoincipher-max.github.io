@@ -638,6 +638,10 @@ h1{font-weight:800}h2{font-weight:800}
 .hqp{padding:12px;border-radius:16px;background:#E1E6F0}.hqp b{display:block;font-size:17px}.hqp span{font-size:12.5px;color:var(--mut)}
 #hSb .acts a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 #hSb .hchip.on{background:linear-gradient(135deg,#5B7CFA,#4F46E5);color:#fff;box-shadow:0 6px 14px rgba(79,70,229,.28)}
+.hruh{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:4px 0 8px}
+.hru{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:700 15px var(--uf),sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.hru i{font-style:normal;font-size:20px}.hru span{flex:1}.hru b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:transparent;border:1.5px solid var(--line)}
+.hru.on{border-color:#12a375;background:#12a3751a}.hru.on b{background:#12a375;border-color:#12a375;color:#fff}
 .hph{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hph span{position:relative}.hph img{width:84px;height:84px;object-fit:cover;border-radius:14px;display:block}.hph button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#C62F3A;color:#fff;font-weight:900;cursor:pointer}
 .hphu{display:grid;place-items:center;width:84px;height:84px;border-radius:14px;box-shadow:inset 3px 3px 7px #CCD3DE,inset -3px -3px 7px #fff;font-weight:700;font-size:13px;color:#4F46E5;cursor:pointer}
 .hdy .hdi{font-size:13.5px;margin-top:6px;color:var(--mut)}.hdy .hdi span{display:inline-block;width:18px;font-weight:900;color:#C62F3A}.hdy .hdi.on{color:var(--ink)}.hdy .hdi.on span{color:#1B7F4E}.hdy .hdi small{color:var(--mut)}
@@ -1429,7 +1433,7 @@ a.t[data-co]{color:inherit;text-decoration:none;border-bottom:1px dashed current
       <label class="f">Значок</label><div class="hics" id="heIc"></div>
       <label class="f">В какие дни</label><div class="hwd" id="heWd"></div>
       <p class="note" style="margin:0 0 8px">Ничего не выбрано — каждый день. Для поста по сунне выберите Пн и Чт.</p>
-      <label class="f" for="heK">Что записывать</label><select class="in" id="heK"><option value="gen">Только отметка и заметка</option><option value="quran">Коран: страницы, сура, Quran.kz</option><option value="book">Книга: какая книга, страницы</option><option value="sport">Спорт: вид, минуты, фото</option><option value="tahajjud">Тахаджуд: ракааты, что читал</option></select>
+      <label class="f" for="heK">Что записывать</label><select class="in" id="heK"><option value="gen">Только отметка и заметка</option><option value="quran">Коран: страницы, сура, Quran.kz</option><option value="book">Книга: какая книга, страницы</option><option value="sport">Спорт: вид, минуты, фото</option><option value="tahajjud">Тахаджуд: ракааты, что читал</option><option value="ruh">Руханият: ораза, салауат, зикр, дуа, тахаджуд</option></select>
       <label class="f" for="heG">Цель (необязательно)</label><input class="in" id="heG" maxlength="60" placeholder="Например: 1 джуз · 20 страниц · 45 минут">
       <div class="acts"><button class="btn" type="button" id="heOk">Сохранить</button><button class="btn ghost" type="button" id="heX">Отмена</button><button class="btn ghost" type="button" id="heDel" style="color:var(--dn)" hidden>Удалить</button></div>
     </div>
@@ -3140,8 +3144,8 @@ const H_IC=['📖','📚','🏋️','🌙','🍽️','🕌','🤲','💧','😴'
 const H_WD=[[1,'Пн'],[2,'Вт'],[3,'Ср'],[4,'Чт'],[5,'Пт'],[6,'Сб'],[0,'Вс']];
 const H_SUG=[['Намаз вовремя','🕌'],['Утренние азкары','🤲'],['Садака','💰'],['2 литра воды','💧'],['Сон до 23:00','😴'],['Без соцсетей до обеда','📵'],['Журнал сделок','✍️'],['Английский','🇬🇧'],['Прогулка','🏃']];
 function habStart(){let s=LS.get('habstart',null);if(!s){s=today();LS.set('habstart',s)}return s}
-function habList(){if(Array.isArray(S.habits))return S.habits;const f=habStart();
- return [{id:'quran',n:'Чтение Корана',ic:'📖',d:[],from:f},{id:'book',n:'Чтение книги',ic:'📚',d:[],from:f},{id:'sport',n:'Спорт',ic:'🏋️',d:[],from:f},{id:'tahajjud',n:'Тахаджуд',ic:'🌙',d:[],from:f},{id:'fast',n:'Пост (сунна)',ic:'🍽️',d:[1,4],from:f}]}
+function habList(){if(Array.isArray(S.habits)){for(const h of S.habits)if(h.id==='tahajjud'&&h.n==='Тахаджуд')h.n='Руханият';return S.habits}const f=habStart();
+ return [{id:'quran',n:'Чтение Корана',ic:'📖',d:[],from:f},{id:'book',n:'Чтение книги',ic:'📚',d:[],from:f},{id:'sport',n:'Спорт',ic:'🏋️',d:[],from:f},{id:'tahajjud',n:'Руханият',ic:'🌙',d:[],from:f},{id:'fast',n:'Пост (сунна)',ic:'🍽️',d:[1,4],from:f}]}
 const hlog=()=>S.hlog||{};
 const hDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const hAdd=(s,n)=>{const x=hDate(s);x.setDate(x.getDate()+n);return ymd(x)};
@@ -3210,7 +3214,9 @@ $('heDel').addEventListener('click',()=>{const b=$('heDel');if(b.textContent==='
  S.habits=habList().filter(x=>x.id!==hEd).map(x=>Object.assign({},x));saveMeta();toast('Привычка удалена');hRenderEdit();renderHabHome()});
 
 /* ---------- HABIT DETAILS ---------- */
-const HK_ID={quran:'quran',book:'book',sport:'sport',tahajjud:'tahajjud'};
+const HK_ID={quran:'quran',book:'book',sport:'sport',tahajjud:'ruh'};
+const RUH=[['fast','Ораза','🍽️'],['salawat','Салауат','🤍'],['zikr','Зикр','📿'],['dua','Дуа','🤲'],['tahajjud','Тахаджуд','🌙']];
+const ruhN=k=>(RUH.find(x=>x[0]===k)||[])[1]||k;
 const hKind=h=>h.k||HK_ID[h.id]||'gen';
 const hdet=()=>S.hdet||{};
 const hGet=(id,s)=>(hdet()[s]||{})[id]||null;
@@ -3226,14 +3232,15 @@ function hSumm(h,s){const d=hGet(h.id,s);if(!d)return '';const k=hKind(h),b=[];
  if(k==='quran'){if(d.f&&d.t)b.push('стр. '+d.f+'–'+d.t+' ('+(d.t-d.f+1)+')');if(d.su)b.push(esc(d.su))}
  if(k==='book'){if(d.bn)b.push(esc(d.bn));if(d.pp)b.push(d.pp+' стр.');if(d.to)b.push('до стр. '+d.to)}
  if(k==='sport'){if(d.ty)b.push(esc(d.ty));if(d.min)b.push(d.min+' мин')}
- if(k==='tahajjud'){if(d.rk)b.push(d.rk+' ракаатов');if(d.rd)b.push(esc(d.rd))}
+ if(k==='ruh'&&d.ru&&d.ru.length)b.push(d.ru.map(ruhN).join(', '));
+ if(k==='tahajjud'||k==='ruh'){if(d.rk)b.push(d.rk+' ракаатов');if(d.rd)b.push(esc(d.rd))}
  const cm=hCm(d);if(d.ph&&d.ph.length)b.push('📷 '+d.ph.length);if(cm.length){const t=cm[cm.length-1].t;b.push('💬 '+esc(t.length>40?t.slice(0,40)+'…':t))}return b.join(' · ')}
 const hCm=d=>d.cm?d.cm:d.nt?[{ts:0,t:d.nt}]:[];
 const hTm=ts=>{if(!ts)return '';const x=new Date(ts);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
-function hMonthX(h,ym){const k=hKind(h),D=hdet();let a=0,b=0,c=0;
+function hMonthX(h,ym){const k=hKind(h),D=hdet(),RC={};let a=0,b=0,c=0;
  for(const s in D){if(!s.startsWith(ym))continue;const d=D[s][h.id];if(!d)continue;c++;
-  if(k==='quran'&&d.f&&d.t)a+=d.t-d.f+1;if(k==='book')a+=+d.pp||0;if(k==='sport')a+=+d.min||0;if(k==='tahajjud')a+=+d.rk||0}
- const t=k==='quran'?(a?`Прочитано за месяц: <b>${a} стр.</b> · хатм: до стр. ${qp().last} из 604${qp().kh?' · завершено хатмов: '+qp().kh:''}`:''):k==='book'?(a?`Прочитано за месяц: <b>${a} стр.</b>`:''):k==='sport'?(c?`Тренировок: <b>${c}</b>${a?' · '+a+' мин':''}`:''):k==='tahajjud'?(a?`Всего за месяц: <b>${a} ракаатов</b>`:''):'';
+  if(k==='quran'&&d.f&&d.t)a+=d.t-d.f+1;if(k==='book')a+=+d.pp||0;if(k==='sport')a+=+d.min||0;if(k==='tahajjud')a+=+d.rk||0;if(k==='ruh')for(const x of d.ru||[])RC[x]=(RC[x]||0)+1}
+ const t=k==='quran'?(a?`Прочитано за месяц: <b>${a} стр.</b> · хатм: до стр. ${qp().last} из 604${qp().kh?' · завершено хатмов: '+qp().kh:''}`:''):k==='book'?(a?`Прочитано за месяц: <b>${a} стр.</b>`:''):k==='sport'?(c?`Тренировок: <b>${c}</b>${a?' · '+a+' мин':''}`:''):k==='tahajjud'?(a?`Всего за месяц: <b>${a} ракаатов</b>`:''):k==='ruh'?(Object.keys(RC).length?'За месяц: '+RUH.filter(x=>RC[x[0]]).map(x=>`${x[2]} <span>${x[1]}</span> <b>${RC[x[0]]}</b>`).join(' · '):''):'';
  return t?`<div class="m" style="margin-top:4px">${t}</div>`:''}
 function hRenderDiary(){const hs=habList(),t=today(),[y,m]=hYm.split('-').map(Number),days=new Date(y,m,0).getDate(),out=[];
  for(let d=days;d>=1;d--){const s=hYm+'-'+String(d).padStart(2,'0');if(s>t)continue;const due=hs.filter(h=>hDue(h,s));if(!due.length)continue;
@@ -3259,12 +3266,15 @@ function hSheet(id,s){const h=habList().find(x=>x.id===id);if(!h)return;const k=
  if(k==='sport'){b=`<label class="f">Что было</label><div class="chips" id="hsT">${SPORTS.map(x=>`<button type="button" class="hchip${d.ty===x?' on':''}" data-hsp="${x}">${x}</button>`).join('')}</div>
   <input class="in" id="hsO" maxlength="40" placeholder="Или впишите своё: например, тренировка спины" value="${esc(d.ty&&!SPORTS.includes(d.ty)?d.ty:'')}" style="margin-top:8px">
   <label class="f" for="hsM">Сколько минут</label><input class="in" id="hsM" type="number" inputmode="numeric" min="0" value="${d.min??''}">`}
+ if(k==='ruh'){const ru=d.ru||[];b=`<label class="f">Что сделал сегодня</label><div class="hruh" id="hrU">${RUH.map(([id,n,ic])=>`<button type="button" class="hru${ru.includes(id)?' on':''}" data-hru="${id}"><i>${ic}</i><span>${n}</span><b>✓</b></button>`).join('')}</div>
+  <div id="hrT"${ru.includes('tahajjud')?'':' hidden'}><label class="f">Тахаджуд: сколько ракаатов</label><div class="chips" id="htR">${[2,4,6,8,10,12].map(x=>`<button type="button" class="hchip${+d.rk===x?' on':''}" data-hrk="${x}">${x}</button>`).join('')}</div>
+  <label class="f" for="htD">Что читал (суры, аяты)</label><input class="in" id="htD" maxlength="80" placeholder="Например: Аль-Мульк, Аят аль-Курси" value="${esc(d.rd||'')}"></div>`}
  if(k==='tahajjud'){b=`<label class="f">Сколько ракаатов</label><div class="chips" id="htR">${[2,4,6,8,10,12].map(x=>`<button type="button" class="hchip${+d.rk===x?' on':''}" data-hrk="${x}">${x}</button>`).join('')}</div>
   <label class="f" for="htD">Что читал (суры, аяты)</label><input class="in" id="htD" maxlength="80" placeholder="Например: Аль-Мульк, Аят аль-Курси" value="${esc(d.rd||'')}">`}
  if(!d.cm&&d.nt){d.cm=[{ts:0,t:d.nt}];delete d.nt}
  b+=`<label class="f">Фото</label><div class="hph" id="hsPh"></div>
  <label class="f" for="hNt">Комментарии и мысли</label><div id="hCmL"></div>
- <textarea class="in" id="hNt" maxlength="600" placeholder="${k==='tahajjud'?'Дуа, мысль после намаза…':k==='sport'?'Мысль на тренировке, как прошло…':k==='book'?'Мысль из книги…':k==='quran'?'Аят, который запомнился, мысль…':'Заметка…'}"></textarea>
+ <textarea class="in" id="hNt" maxlength="600" placeholder="${k==='tahajjud'||k==='ruh'?'Дуа, мысль после намаза…':k==='sport'?'Мысль на тренировке, как прошло…':k==='book'?'Мысль из книги…':k==='quran'?'Аят, который запомнился, мысль…':'Заметка…'}"></textarea>
  <div class="acts" style="margin-top:6px"><button class="btn ghost" type="button" id="hCmAdd">+ Добавить комментарий</button></div>
  <p class="note" style="margin:0">Фото и комментарии сохраняются сразу, даже если привычка ещё не выполнена.</p>`;
  $('hSb').innerHTML=b;$('hS').hidden=false;hPaintPh();hPaintCm()}
@@ -3274,6 +3284,7 @@ function hPaintPh(){const ph=hS.d.ph||[];$('hsPh').innerHTML=ph.map((p,i)=>`<spa
 function hClose(){$('hS').hidden=true;hS=null}
 $('hSx').addEventListener('click',hClose);$('hS').addEventListener('click',e=>{if(e.target.id==='hS')hClose()});
 $('hSb').addEventListener('click',e=>{if(!hS)return;const sp=e.target.closest('[data-hsp]');if(sp){hS.d.ty=sp.dataset.hsp;$('hsO').value='';document.querySelectorAll('#hsT .hchip').forEach(x=>x.classList.toggle('on',x===sp))}
+ const ru=e.target.closest('[data-hru]');if(ru){const id=ru.dataset.hru,a=(hS.d.ru||[]).slice(),i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id);hS.d.ru=RUH.map(x=>x[0]).filter(x=>a.includes(x));ru.classList.toggle('on',i<0);const t=$('hrT');if(t)t.hidden=!hS.d.ru.includes('tahajjud')}
  const rk=e.target.closest('[data-hrk]');if(rk){hS.d.rk=+rk.dataset.hrk;document.querySelectorAll('#htR .hchip').forEach(x=>x.classList.toggle('on',x===rk))}
  const px=e.target.closest('[data-hphx]');if(px){hS.d.ph=(hS.d.ph||[]).filter((_,i)=>i!==+px.dataset.hphx);hPaintPh();hQuick()}
  const cx=e.target.closest('[data-hcmx]');if(cx){hS.d.cm=(hS.d.cm||[]).filter((_,i)=>i!==+cx.dataset.hcmx);hPaintCm();hQuick()}
@@ -3286,11 +3297,12 @@ function hCollect(quick){const {k}=hS,d=hS.d,o={};const v=x=>{const el=$(x);retu
  if(k==='quran'){let f=n('hqF'),t=n('hqT');if(f&&t&&t<f)[f,t]=[t,f];if(f)o.f=Math.min(604,f);if(t)o.t=Math.min(604,t);if(v('hqS'))o.su=v('hqS');const pn=n('hqN');S.qplan=Object.assign(qp(),pn?{n:Math.min(604,pn)}:{})}
  if(k==='book'){const id=v('hbB');if(id){o.bid=id;o.bn=((S.books||[]).find(x=>x.id===id)||{}).t||''}else if(v('hbO'))o.bn=v('hbO');if(n('hbP')!=null)o.pp=n('hbP');if(n('hbT')!=null)o.to=n('hbT')}
  if(k==='sport'){const ty=v('hsO')||d.ty;if(ty)o.ty=ty;if(n('hsM')!=null)o.min=n('hsM')}
- if(k==='tahajjud'){if(d.rk)o.rk=d.rk;if(v('htD'))o.rd=v('htD')}
+ if(k==='ruh'&&d.ru&&d.ru.length)o.ru=d.ru.slice();
+ if(k==='tahajjud'||(k==='ruh'&&(d.ru||[]).includes('tahajjud'))){if(d.rk)o.rk=d.rk;if(v('htD'))o.rd=v('htD')}
  if(!quick&&v('hNt')){d.cm=(d.cm||[]).concat([{ts:Date.now(),t:v('hNt').slice(0,600)}])}
  if(d.ph&&d.ph.length)o.ph=d.ph;if(d.cm&&d.cm.length)o.cm=d.cm;return o}
 function hQuranAdvance(o){if(!o.t)return;const q=qp();if(o.t>=604){q.last=0;q.kh=(q.kh||0)+1;toast('Хатм завершён! Машаллах 🎉')}else if(o.t>q.last)q.last=o.t;S.qplan=q}
-$('hSok').addEventListener('click',()=>{if(!hS)return;const {id,s,k}=hS,o=hCollect(),h=habList().find(x=>x.id===id);S.habits=habList().map(x=>Object.assign({},x));
+$('hSok').addEventListener('click',()=>{if(!hS)return;if(hS.k==='ruh'&&!(hS.d.ru||[]).length){toast('Отметьте, что сделали сегодня');return}const {id,s,k}=hS,o=hCollect(),h=habList().find(x=>x.id===id);S.habits=habList().map(x=>Object.assign({},x));
  hPut(id,s,Object.keys(o).length?o:null);if(k==='quran')hQuranAdvance(o);
  const L=Object.assign({},hlog()),a=(L[s]||[]).slice();if(!a.includes(id))a.push(id);L[s]=a;S.hlog=L;saveMeta();toast((h?h.ic+' ':'')+'Записано');hClose();renderHabits()});
 $('hSun').addEventListener('click',()=>{if(!hS)return;const {id,s}=hS;if(hDone({id},s))hToggle(id,s);hClose();renderHabits()});
