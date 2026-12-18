@@ -201,7 +201,8 @@ def main():
                and (x['rsOff'] or 99) <= 10 and x['setup']]
     leaders.sort(key=lambda x: -x['conv'])
     flags.sort(key=lambda x: -x['fscore'])
-    dips.sort(key=lambda x: (-(x['rr'] or 0)))
+    dips = [x for x in dips if x['rr'] and x['rr'] >= 1.5]
+    dips.sort(key=lambda x: -(x['rs'] + 5 * min(x['rr'], 5) + x['grs'] / 5))
     leaders, flags, dips = leaders[:40], flags[:20], dips[:25]
     cache = {}
     for x in leaders + flags + dips:
