@@ -1760,7 +1760,6 @@ function renderMoney(){if(!MD||!MD.radar){$('moBody').innerHTML='<div class="car
  const th=(MD.themes||[]).slice().sort((a,b)=>(b.ret['1M']||0)-(a.ret['1M']||0)),tc=v=>v==null?'#8a90a3':v>=8?'#1B7F4E':v>=3?'#2E9E66':v>=0?'#6FB892':v>-3?'#D98A8A':v>-8?'#C95656':'#A82F3A';
  const foc=(MD.focus||[]).map(t=>th.find(x=>x.t===t)).filter(Boolean);
  $('moBody').innerHTML=`<div class="rg" style="--rc:#BFD0FF"><div class="k"><i></i>КУДА ИДУТ ДЕНЬГИ · ${esc(mdDate(MD.asOf))}</div><div class="h" style="margin-top:6px;font-size:19px">${L.length} ${L.length===1?'лидер':L.length<5&&L.length?'лидера':'лидеров'} и ${T.length} с разворотом со дна</div><div class="chips" style="margin-top:10px">${L.concat(T).map(r=>`<span class="${r.st==='leader'?'ok':''}">${esc(r.t)} · ${esc(r.n)}</span>`).join('')||'<span>Явных лидеров нет</span>'}</div></div>
- <h2>Карта ротации <small>последние 4 недели</small></h2>${rrgSvg(rows)}
  <div class="filters" id="moF">${F.map(([k,n])=>`<button type="button" class="chip" data-mof="${k}" aria-pressed="${moF===k}">${n}</button>`).join('')}</div>
  <p class="note" style="margin:6px 2px 10px">${moF==='all'?'Сплошная линия — ETF, пунктир — SPY, за 3 месяца. Нажмите, чтобы открыть график.':EST[moF][2]}</p>
  ${vis.map(card).join('')}
@@ -1772,8 +1771,7 @@ function renderMoney(){if(!MD||!MD.radar){$('moBody').innerHTML='<div class="car
  <li><b>Лидер</b>: сильнее SPY за 3M и 1M, линия силы (ETF/SPY) выше своей 50-дневной средней, цена выше EMA21.</li>
  <li><b>Лидер на откате</b>: за 3M сильнее SPY, но за месяц отстаёт или цена ушла под EMA21.</li>
  <li><b>Разворот вверх</b>: за 3M слабее SPY, 5+ сессий без нового 3-месячного минимума, за 5 дней сильнее SPY, линия силы растёт 10 сессий, цена выше EMA10.</li>
- <li><b>Формирует дно</b>: 5+ сессий без нового минимума, разворот не подтверждён. <b>Отстаёт</b>: минимумы обновляются.</li>
- <li>Карта ротации: по горизонтали — сила к SPY относительно её 50-дневной средней, по вертикали — её ускорение за 10 дней.</li></ul></details>
+ <li><b>Формирует дно</b>: 5+ сессий без нового минимума, разворот не подтверждён. <b>Отстаёт</b>: минимумы обновляются.</li></ul></details>
  <p class="mdnote">Сессия ${esc(mdDot(MD.asOf))} · ${esc(MD.source||'')}. Ориентир для поиска идей, не рекомендация.</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mof]');if(!b)return;moF=b.dataset.mof;renderMoney()});
 
