@@ -648,6 +648,28 @@ h1{font-weight:800}h2{font-weight:800}
  .tkAdd{max-width:720px}
 }
 </style>
+<style id="prechk">
+#gPre{margin-top:14px}
+.prehd{padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);margin-bottom:8px}
+.prehd>div:first-child{display:flex;align-items:baseline;justify-content:space-between}.prehd b{font-size:16px}.prehd span{font-size:13px;color:var(--mut);font-weight:600}
+.prebar{height:8px;border-radius:99px;background:rgba(20,32,46,.08);overflow:hidden;margin:8px 0}.prebar i{display:block;height:100%;background:var(--fill);border-radius:99px;transition:width .25s}
+.prev{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px}
+.prev.ok{background:rgba(27,127,78,.12);color:#1B7F4E}.prev.mid{background:rgba(214,140,20,.14);color:#A86400}.prev.no{background:rgba(198,47,58,.1);color:#C62F3A}
+.pregr{margin:0 0 6px}.pregr summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:10px 4px;cursor:pointer}.pregr summary::-webkit-details-marker{display:none}
+.pregr summary b{font-size:14px}.pregr summary span{font-size:12px;font-weight:600;color:var(--mut);padding:2px 9px;border-radius:99px;background:rgba(20,32,46,.06)}.pregr summary span.full{background:rgba(27,127,78,.12);color:#1B7F4E}
+.prei span em{font-style:normal;font-size:12px;font-weight:600;margin-left:4px}.prei em.up{color:#1B7F4E}.prei em.dn{color:#C62F3A}
+</style>
+<style id="whychips">
+#gWhyC{margin:2px 0 10px}
+.wgr{margin:0 0 10px}.wgl{display:block;font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px 2px}
+.wch{display:flex;flex-wrap:wrap;gap:6px}
+.wc{border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.72);border-radius:999px;padding:7px 12px;font:500 13.5px/1.2 var(--uf),sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(28,44,70,.06)}
+.wc.on{background:#14202E;border-color:#14202E;color:#fff}
+.wc.wq{min-width:46px;font-weight:700}.wc.wq.on{background:var(--fill);border-color:transparent}
+.wc.wadd{background:transparent;border:1.5px dashed rgba(20,32,46,.2);box-shadow:none;color:var(--cob)}
+.wnew{display:flex;gap:8px;margin-top:4px}.wnew .in{flex:1;min-height:40px}.wnew .btn{min-height:40px;padding:0 16px}
+.wnew[hidden]{display:none}
+</style>
 <style id="glass">
 @import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap');
 /* ===== GLASS «Стекло» (2026-12-18): misty background, frosted cards, Onest, KPI tiles, floating tab bar ===== */
@@ -1623,14 +1645,18 @@ function renderMarket(){if(!MD){$('mkBody').innerHTML='<div class="card"><p clas
  <p class="mdnote">Сессия ${esc(mdDot(MD.asOf))} · ${esc(MD.source||'')}. Это ориентир, а не рекомендация.</p>`}
 const EST={leader:['Лидер','var(--up)','Сильнее SPY за 3 месяца и за месяц, линия силы выше средней.'],turning:['Разворот вверх','var(--cob)','Был слабее рынка, нашёл дно и загибается вверх.'],pullback:['Лидер на откате','#d08a1e','За 3 месяца сильнее SPY, но последний месяц остывает.'],basing:['Формирует дно','#8a90a3','Новых минимумов нет, разворот ещё не подтверждён.'],lagging:['Отстаёт','var(--dn)','Слабее SPY и обновляет минимумы — пока не трогаем.']};
 let moF='all';
-function rrgSvg(rows){const W=340,H=260,P=26,pts=rows.flatMap(r=>(r.rrg||[]).filter(p=>p[0]!=null&&p[1]!=null));if(!pts.length)return '';
+function rrgSvg(rows){const W=340,H=300,P=26,pts=rows.flatMap(r=>(r.rrg||[]).filter(p=>p[0]!=null&&p[1]!=null));if(!pts.length)return '';
  const dx=Math.max(1.5,...pts.map(p=>Math.abs(p[0]-100)))*1.1,dy=Math.max(1.5,...pts.map(p=>Math.abs(p[1]-100)))*1.1;
  const X=v=>P+(v-100+dx)/(2*dx)*(W-2*P),Y=v=>H-P-(v-100+dy)/(2*dy)*(H-2*P),cx=X(100),cy=Y(100);
  const q=(x,y,w,h,c,t,tx,ty,an)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" opacity=".09"/><text x="${tx}" y="${ty}" font-size="10" font-weight="700" fill="${c}" text-anchor="${an}">${t}</text>`;
  let s=q(cx,P,W-P-cx,cy-P,'#1B7F4E','ЛИДЕРСТВО',W-P-4,P+12,'end')+q(cx,cy,W-P-cx,H-P-cy,'#d08a1e','ОСЛАБЛЕНИЕ',W-P-4,H-P-5,'end')+q(P,cy,cx-P,H-P-cy,'#C62F3A','ОТСТАВАНИЕ',P+4,H-P-5,'start')+q(P,P,cx-P,cy-P,'#3056d3','УЛУЧШЕНИЕ',P+4,P+12,'start');
  s+=`<line x1="${cx}" y1="${P}" x2="${cx}" y2="${H-P}" stroke="var(--line)"/><line x1="${P}" y1="${cy}" x2="${W-P}" y2="${cy}" stroke="var(--line)"/>`;
- for(const r of rows){const t=(r.rrg||[]).filter(p=>p[0]!=null&&p[1]!=null).slice(-3);if(!t.length)continue;const c=EST[r.st][1],l=t[t.length-1];
-  s+=`<polyline points="${t.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="1.6" opacity=".45" stroke-linecap="round"/><circle cx="${X(l[0]).toFixed(1)}" cy="${Y(l[1]).toFixed(1)}" r="4" fill="${c}"/><text x="${(X(l[0])+6).toFixed(1)}" y="${(Y(l[1])+3.5).toFixed(1)}" font-size="10" font-weight="700" fill="var(--ink)">${esc(r.t)}</text>`}
+ const lb=[];for(const r of rows){const t=(r.rrg||[]).filter(p=>p[0]!=null&&p[1]!=null).slice(-3);if(!t.length)continue;const c=EST[r.st][1],l=t[t.length-1];
+  s+=`<polyline points="${t.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="1.6" opacity=".45" stroke-linecap="round"/><circle cx="${X(l[0]).toFixed(1)}" cy="${Y(l[1]).toFixed(1)}" r="4" fill="${c}"/>`;lb.push({x:X(l[0])+6,y:Y(l[1])+3.5,t:r.t})}
+ const placed=lb.map(q=>({x:q.x-10,y:q.y-8,w:8,h:9}));const hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+ for(const q of lb){const w=q.t.length*6.3,cx0=q.x-6,cy0=q.y-3.5,C=[[5,4],[-w-5,4],[5,-5],[5,13],[-w-5,-5],[-w-5,13],[-w/2,-7],[-w/2,16]];let ok=null;
+  for(const [dx2,dy2] of C){const bx={x:cx0+dx2,y:cy0+dy2-9,w,h:10};if(bx.x<P||bx.x+w>W-2||bx.y<P||bx.y+10>H-P)continue;if(!placed.some(o=>hit(o,bx))){ok=bx;break}}
+  if(!ok)continue;placed.push(ok);s+=`<text x="${ok.x.toFixed(1)}" y="${(ok.y+9).toFixed(1)}" font-size="10" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="3">${esc(q.t)}</text>`}
  s+=`<text x="${W/2}" y="${H-6}" font-size="9.5" fill="var(--mut)" text-anchor="middle">сила к SPY →</text><text x="10" y="${H/2}" font-size="9.5" fill="var(--mut)" text-anchor="middle" transform="rotate(-90 10 ${H/2})">ускорение →</text>`;
  return `<div class="rrg"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Карта ротации секторов">${s}</svg></div>`}
 function renderMoney(){if(!MD||!MD.radar){$('moBody').innerHTML='<div class="card"><p class="note" style="margin:0">Данные ещё не загружены.</p></div>';return}
@@ -1854,7 +1880,7 @@ function renderCalc(){const c=calc(),q=gq();
  ${c.by==='lim'?'<p class="note" style="margin:8px 0 0">Количество ограничено лимитом позиции.</p>':''}${S.limit&&cost>+S.limit?`<p class="warn">Сумма превышает лимит на сделку (${money(+S.limit,0)}).</p>`:''}`;
  if(!G.qtyT)$('gQty').value=q||''}
 const GF=[['gTk','tk'],['gDate','date'],['gIn','in'],['gStop','stop'],['gDep','dep'],['gRisk','risk'],['gLim','lim'],['gDip','dip'],['gT1','t1'],['gT2','t2'],['gT3','t3'],['gWhy','why']];
-function paintSeals(){const c=calc(),q=gq();
+function paintSeals(){window.__pg=G;window.__prePaint&&setTimeout(window.__prePaint);const c=calc(),q=gq();
  $('gSeals').innerHTML=SEALS.map(([k,n])=>`<label class="seal"><input type="checkbox" data-seal="${k}" ${G.seals.includes(k)?'checked':''}><i>✓</i><span>${k==='loss'?`Спокойно принимаю возможный убыток ${c.ok?money(q*c.per):'по стопу'} `:n}</span></label>`).join('');
  const all=G.seals.length===4;$('gSave').textContent=all?'Записать':'Записать*';
  $('gSealNote').textContent=all?'':'* Без всех галочек сделка запишется с пометкой «с нарушением».';}
@@ -1887,7 +1913,7 @@ $('v-gate').addEventListener('click',e=>{
 $('gAdv').onclick=()=>{if(!G)G=newGate();const q=gq();S.edit=null;S.prefill={side:'buy',ticker:G.tk,date:G.date||today(),price:G.in,qty:q||'',dip:G.dip,stop:G.stop,target:G.t1,t2:G.t2,t3:G.t3,mood:G.mood,conf:G.conf,why:G.why,grade:G.grade,setup:G.setup,shot:G.shot||null,chart:G.chart||null};location.hash='add'};
 $('gSave').onclick=async()=>{const c=calc(),q=gq();if(!G.tk||!/^[A-Z0-9.\-]{1,10}$/.test(G.tk)){toast('Введите тикер');$('gTk').focus();return}if(!c.ok){toast(c.msg);(+G.in>0?$('gStop'):$('gIn')).focus();return}if(!(q>0)){toast('Количество 0: приблизьте стоп или измените риск');$('gQty').focus();return}
  const miss=SEALS.filter(([k])=>!G.seals.includes(k)).map(([k,n])=>k==='loss'?'принятие убытка':n.split('.')[0].toLowerCase());
- const t={id:uid8(),ts:new Date().toISOString(),side:'buy',ticker:G.tk,date:G.date||today(),price:+G.in,qty:q,dip:num(G.dip),mood:G.mood,conf:G.conf,why:String(G.why).trim(),target:num(G.t1),t2:num(G.t2),t3:num(G.t3),stop:+G.stop,setup:G.setup,grade:G.grade,ck:G.seals.slice(),checks:G.seals.length,broke:miss.length?'Пропущено: '+miss.join(', '):'',pf:tgtPf(),risk:+(q*c.per).toFixed(2),shot:G.shot||null,chart:G.chart||null};
+ const t={id:uid8(),ts:new Date().toISOString(),side:'buy',ticker:G.tk,date:G.date||today(),price:+G.in,qty:q,dip:num(G.dip),mood:G.mood,conf:G.conf,why:String(G.why).trim(),target:num(G.t1),t2:num(G.t2),t3:num(G.t3),stop:+G.stop,setup:G.setup,grade:G.grade,ck:G.seals.slice(),wt:(G.wt||[]).slice(),pre:(G.pre||[]).slice(),prn:(G.pre||[]).length,checks:G.seals.length,broke:miss.length?'Пропущено: '+miss.join(', '):'',pf:tgtPf(),risk:+(q*c.per).toFixed(2),shot:G.shot||null,chart:G.chart||null};
  if(!S.px[t.ticker]){S.px[t.ticker]=t.price;saveMeta()}
  await saveTrade(t);LS.set('gdraft',null);G=null;toast(miss.length?'Сохранено, но не все пункты отмечены':'Сделка записана в журнал');S.pos=t.ticker;location.hash='pos'};
 
@@ -3019,6 +3045,76 @@ var d=new Date(),H=d.getHours(),t=H<5?'Доброй ночи':H<12?'Доброе
 var ds=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});ds=ds.charAt(0).toUpperCase()+ds.slice(1);
 h.innerHTML='<div class="d">'+ds+'</div><b>'+t+'</b>'}
 if(document.readyState!='loading')g();else document.addEventListener('DOMContentLoaded',g);setInterval(g,600000)})();
+</script>
+<script id="prechkjs">
+(function(){
+var PRE=[
+ ['Рынок и сектор',[['mkt','Режим рынка: балл 3+ (лучше 4–5), FOMC/CPI не против'],['dist','Мало дней распределения'],['sec','ETF сектора сильнее SPY 4+ недели'],['earn','До отчёта больше 2 недель']]],
+ ['Компания',[['cat','Есть новый катализатор: продукт, рынок, менеджмент'],['qual','ROE > 15%, FCF положительный, маржа растёт'],['acc','Выручка/EPS ускоряются 3+ квартала'],['ins','Инсайдеры покупают']]],
+ ['График',[['rs','RS 80+ и RS line ↑ (или +15% к SPY)'],['ema','EMA 9 > 21 > 50 > 200'],['pat','Паттерн: VCP / чашка / откат'],['vdu','VDU: объём −40%+ к среднему'],['pt','Точка входа ясна, ≤5% от поддержки']]],
+ ['Риск',[['stp','Стоп структурный, место определено'],['rr','R/R минимум 3:1'],['sz','Размер позиции посчитан (риск 1–2%, лимит режима)']]],
+ ['Психология',[['s3','Нет 3 стопов подряд'],['emo','Эмоция названа: не страх, не FOMO, не скука'],['obv','Нет чувства «это точно A+» без проверки']]]];
+var N=PRE.reduce(function(a,g){return a+g[1].length},0);
+function rr(){var G=window.__pg;try{var i=+G.in,s=+G.stop,t=+G.t1;if(i>0&&s>0&&s<i&&t>i)return (t-i)/(i-s)}catch(e){}return null}
+function verdict(n,miss){if(miss===0)return ['ok','Все «да» — полная позиция'];if(miss<=2)return ['mid','1–2 «нет» — половина позиции'];return ['no','3+ «нет» — сделки нет, оставить в списке']}
+function paint(){var box=document.getElementById('gPre');if(!box||!window.__pg)return;
+ var G=window.__pg;if(!Array.isArray(G.pre))G.pre=[];var p=G.pre,n=p.length,miss=N-n,v=verdict(n,miss),r=rr();
+ var open=box.dataset.open?JSON.parse(box.dataset.open):{};
+ var h='<div class="prehd"><div><b>Чек-лист A+</b><span>'+n+' из '+N+'</span></div><div class="prebar"><i style="width:'+(n/N*100)+'%"></i></div><div class="prev '+v[0]+'">'+v[1]+'</div></div>';
+ PRE.forEach(function(g,gi){var c=g[1].filter(function(x){return p.indexOf(x[0])>=0}).length;
+  h+='<details class="pregr"'+(open[gi]!==false&&(open[gi]||gi===0)?' open':'')+' data-g="'+gi+'"><summary><b>'+g[0]+'</b><span class="'+(c===g[1].length?'full':'')+'">'+c+'/'+g[1].length+'</span></summary>';
+  g[1].forEach(function(x){var hint='';if(x[0]==='rr'&&r!=null)hint=' <em class="'+(r>=3?'up':'dn')+'">сейчас '+r.toFixed(1)+'</em>';if(x[0]==='stp'&&+G.stop>0)hint=' <em class="up">стоп '+G.stop+'</em>';
+   h+='<label class="seal prei"><input type="checkbox" data-pre="'+x[0]+'"'+(p.indexOf(x[0])>=0?' checked':'')+'><i>✓</i><span>'+x[1]+hint+'</span></label>'});
+  h+='</details>'});
+ box.innerHTML=h}
+function mount(){var note=document.getElementById('gSealNote');if(!note)return;if(!document.getElementById('gPre')){var d=document.createElement('div');d.id='gPre';note.parentNode.insertBefore(d,note.nextSibling);
+  d.addEventListener('change',function(e){var k=e.target&&e.target.dataset&&e.target.dataset.pre;var G=window.__pg;if(!k||!G)return;if(!Array.isArray(G.pre))G.pre=[];var i=G.pre.indexOf(k);if(e.target.checked){if(i<0)G.pre.push(k)}else if(i>=0)G.pre.splice(i,1);paint()});
+  d.addEventListener('toggle',function(e){var g=e.target&&e.target.dataset&&e.target.dataset.g;if(g==null)return;var o=d.dataset.open?JSON.parse(d.dataset.open):{};o[g]=e.target.open;d.dataset.open=JSON.stringify(o)},true)}
+ paint()}
+window.__prePaint=mount;
+document.addEventListener('input',function(e){if(e.target&&/^g(In|Stop|T1)$/.test(e.target.id))paint()});
+if(document.readyState!='loading')mount();else document.addEventListener('DOMContentLoaded',mount);
+})();
+</script>
+<script id="whychipsjs">
+(function(){
+var WG=[
+ ['Качество',[['A+','A+'],['A','A'],['B','B'],['C','C']],'grade'],
+ ['Сетап',[['e5','Касание EMA 5/9','ema'],['e21','Откат к EMA 21','ema'],['e50','Откат к EMA 50','ema'],['e200','Откат к EMA 200','ema'],['sup','Отскок от поддержки','bounce'],['brk','Пробой уровня','brk'],['vcp','VCP (сужение)','brk'],['cup','Чашка с ручкой','brk'],['dip','Покупка на просадке','dip'],['gap','Гэп вверх на отчёте','brk']]],
+ ['Причина',[['earn','Сильный отчёт'],['news','Новости / катализатор'],['lead','Лидер сектора'],['sect','Сектор сильнее SPY'],['rs','RS 80+'],['ins','Инсайдеры покупают'],['tgt','Аналитики повысили цель'],['cheap','Дёшево по оценке']]],
+ ['Сигнал',[['ia','Сигнал Invest Academy'],['ment','Сигнал наставника'],['plan','По плану из списка'],['rsi','RSI перепродан'],['macd','MACD пересечение'],['vol','Объём вырос'],['mkt','Рынок развернулся вверх']]]];
+function LS(){try{return JSON.parse(localStorage.getItem('bc_whyc')||'[]')}catch(e){return[]}}
+var NEW=false;function G(){return window.__pg}
+function ta(){return document.getElementById('gWhy')}
+function sync(lbl,on){var t=ta();if(!t)return;var v=t.value;
+ if(on){if(v.indexOf(lbl)<0)v=v.trim()?v.replace(/[\s,.;]+$/,'')+', '+lbl:lbl}
+ else{v=v.split(lbl).join('').replace(/,\s*,/g,',').replace(/^\s*,\s*/,'').replace(/,\s*$/,'').trim()}
+ t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}))}
+function curGrade(){var b=document.querySelector('#gGrade [aria-pressed=true],#gGrade .on');return b?b.dataset.v:(G()&&G().grade)}
+function paint(){var box=document.getElementById('gWhyC');var g=G();if(!box||!g)return;if(!Array.isArray(g.wt))g.wt=[];
+ var cust=LS(),gr=curGrade(),h='';
+ WG.forEach(function(grp,gi){var items=grp[1].slice();if(grp[0]==='Сигнал')cust.forEach(function(c,i){items.push(['u'+i,c])});
+  h+='<div class="wgr"><span class="wgl">'+grp[0]+'</span><div class="wch">';
+  items.forEach(function(x){var on=grp[2]==='grade'?gr===x[0]:g.wt.indexOf(x[0])>=0;h+='<button type="button" class="wc'+(grp[2]==='grade'?' wq':'')+(on?' on':'')+'" data-w="'+x[0]+'" data-gi="'+gi+'">'+x[1]+'</button>'});
+  if(grp[0]==='Сигнал')h+='<button type="button" class="wc wadd" data-add="1">+ свой</button>';
+  h+='</div></div>'});
+ h+='<div class="wnew"'+(NEW?'':' hidden')+'><input class="in" maxlength="40" placeholder="Например: сигнал от Алмата"><button type="button" class="btn">OK</button></div>';
+ box.innerHTML=h}
+function find(gi,k){var grp=WG[gi],c=LS();if(grp[0]==='Сигнал'&&k[0]==='u')return [k,c[+k.slice(1)]];for(var i=0;i<grp[1].length;i++)if(grp[1][i][0]===k)return grp[1][i]}
+function click(e){var b=e.target.closest('button');if(!b)return;var box=document.getElementById('gWhyC'),g=G();if(!g)return;
+ if(b.dataset.add){NEW=!NEW;var w=box.querySelector('.wnew');w.hidden=!NEW;if(NEW)w.querySelector('input').focus();return}
+ if(b.closest('.wnew')){var inp=box.querySelector('.wnew input'),v=inp.value.trim();if(v){var c=LS();if(c.indexOf(v)<0){c.push(v);localStorage.setItem('bc_whyc',JSON.stringify(c))}var k='u'+LS().indexOf(v);if(g.wt.indexOf(k)<0)g.wt.push(k);sync(v,true)}NEW=false;paint();return}
+ var k=b.dataset.w,gi=+b.dataset.gi,x=find(gi,k);if(!x)return;
+ if(WG[gi][2]==='grade'){var p=document.querySelector('#gGrade [data-v="'+k+'"]');if(p)p.click();setTimeout(paint,30);return}
+ var i=g.wt.indexOf(k),on=i<0;if(on)g.wt.push(k);else g.wt.splice(i,1);sync(x[1],on);
+ if(on&&x[2]){var s=document.querySelector('#gSetup [data-v="'+x[2]+'"]');if(s&&s.getAttribute('aria-pressed')!=='true'&&!s.classList.contains('on'))s.click()}
+ paint()}
+function mount(){var t=ta();if(!t)return;if(!document.getElementById('gWhyC')){var d=document.createElement('div');d.id='gWhyC';t.parentNode.insertBefore(d,t);d.addEventListener('click',click);
+  d.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.closest('.wnew')){e.preventDefault();d.querySelector('.wnew .btn').click()}})}
+ paint()}
+var prev=window.__prePaint;window.__prePaint=function(){prev&&prev();mount()};
+if(document.readyState!='loading')mount();else document.addEventListener('DOMContentLoaded',mount);
+})();
 </script>
 </body>
 </html>
