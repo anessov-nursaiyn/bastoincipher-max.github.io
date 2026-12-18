@@ -2,13 +2,13 @@
  "v": 1,
  "mode": "rules",
  "model": null,
- "generatedAt": "2026-12-18T20:28:43Z",
+ "generatedAt": "2026-12-18T21:51:22Z",
  "sources": [
   "CNBC",
   "MarketWatch",
   "Yahoo Finance"
  ],
- "count": 65,
+ "count": 66,
  "items": [
   {
    "tone": "neu",
@@ -29,27 +29,6 @@
     "t": "Micron earnings test tech-fueled stock market rally",
     "s": "Thursday's bumper tech-led rally in U.S. stock indexes is at risk from a sharp drop in Micron shares in extended trading.",
     "i": "Компания акциясына тікелей әсер етеді, бүкіл секторға бағыт беруі мүмкін."
-   }
-  },
-  {
-   "tone": "neg",
-   "lvl": "high",
-   "src": "CNBC",
-   "srcs": [
-    "CNBC"
-   ],
-   "u": "https://www.cnbc.com/2026/12/18/bank-stocks-appear-to-be-pricing-in-a-recession-setting-up-a-potentially-lucrative-trade.html",
-   "ts": "2026-12-18T18:15:23+00:00",
-   "orig": "Bank stocks appear to be pricing in a recession, setting up a potentially lucrative trade",
-   "ru": {
-    "t": "Bank stocks appear to be pricing in a recession, setting up a potentially lucrative trade",
-    "s": "Financials have gone nowhere for a year. Pollyanna would see that glass as half full.",
-    "i": "Касается всего рынка: ставки, доходности облигаций и оценки акций роста."
-   },
-   "kk": {
-    "t": "Bank stocks appear to be pricing in a recession, setting up a potentially lucrative trade",
-    "s": "Financials have gone nowhere for a year. Pollyanna would see that glass as half full.",
-    "i": "Бүкіл нарыққа әсер етеді: мөлшерлеме, облигация кірістілігі және өсу акцияларының бағасы."
    }
   },
   {
@@ -137,6 +116,48 @@
    }
   },
   {
+   "tone": "neu",
+   "lvl": "mid",
+   "src": "CNBC",
+   "srcs": [
+    "CNBC"
+   ],
+   "u": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+   "ts": "2026-12-17T15:09:51+00:00",
+   "orig": "European Central Bank follows Fed with rate hike after surprise UK hold",
+   "ru": {
+    "t": "European Central Bank follows Fed with rate hike after surprise UK hold",
+    "s": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
+    "i": "Касается всего рынка: ставки, доходности облигаций и оценки акций роста."
+   },
+   "kk": {
+    "t": "European Central Bank follows Fed with rate hike after surprise UK hold",
+    "s": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
+    "i": "Бүкіл нарыққа әсер етеді: мөлшерлеме, облигация кірістілігі және өсу акцияларының бағасы."
+   }
+  },
+  {
+   "tone": "neg",
+   "lvl": "mid",
+   "src": "CNBC",
+   "srcs": [
+    "CNBC"
+   ],
+   "u": "https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html",
+   "ts": "2026-12-17T00:01:01+00:00",
+   "orig": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
+   "ru": {
+    "t": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
+    "s": "Markets expect quarter-point hikes from the Bank of England and ECB on Thursday, taking their key rates to 4.25% and 2.75%, respectively.",
+    "i": "Касается всего рынка: ставки, доходности облигаций и оценки акций роста."
+   },
+   "kk": {
+    "t": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
+    "s": "Markets expect quarter-point hikes from the Bank of England and ECB on Thursday, taking their key rates to 4.25% and 2.75%, respectively.",
+    "i": "Бүкіл нарыққа әсер етеді: мөлшерлеме, облигация кірістілігі және өсу акцияларының бағасы."
+   }
+  },
+  {
    "tone": "neg",
    "lvl": "mid",
    "src": "CNBC",
@@ -164,29 +185,8 @@
    "srcs": [
     "CNBC"
    ],
-   "u": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
-   "ts": "2026-12-17T15:09:51+00:00",
-   "orig": "European Central Bank follows Fed with rate hike after surprise UK hold",
-   "ru": {
-    "t": "European Central Bank follows Fed with rate hike after surprise UK hold",
-    "s": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
-    "i": "Касается всего рынка: ставки, доходности облигаций и оценки акций роста."
-   },
-   "kk": {
-    "t": "European Central Bank follows Fed with rate hike after surprise UK hold",
-    "s": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
-    "i": "Бүкіл нарыққа әсер етеді: мөлшерлеме, облигация кірістілігі және өсу акцияларының бағасы."
-   }
-  },
-  {
-   "tone": "neu",
-   "lvl": "mid",
-   "src": "CNBC",
-   "srcs": [
-    "CNBC"
-   ],
    "u": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
-   "ts": "2026-12-18T20:27:28+00:00",
+   "ts": "2026-12-18T21:27:34+00:00",
    "orig": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
    "ru": {
     "t": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
@@ -200,29 +200,29 @@
    }
   },
   {
-   "tone": "pos",
+   "tone": "neu",
    "lvl": "mid",
-   "src": "CNBC",
+   "src": "MarketWatch",
    "srcs": [
-    "CNBC"
+    "MarketWatch"
    ],
-   "u": "https://www.cnbc.com/2026/12/17/nvidia-lutnick-testimony-chips-tech-rebound.html",
-   "ts": "2026-12-17T12:43:19+00:00",
-   "orig": "Chip stocks rally ahead of Lutnick's Nvidia grilling",
+   "u": "https://www.marketwatch.com/story/how-nvidias-stock-faded-from-the-markets-hottest-ai-trade-to-one-of-its-biggest-laggards-120e2d34?mod=mw_rss_topstories",
+   "ts": "2026-12-18T21:47:00+00:00",
+   "orig": "How Nvidia’s stock faded from the market’s hottest AI trade to one of its biggest laggards",
    "ru": {
-    "t": "Chip stocks rally ahead of Lutnick's Nvidia grilling",
-    "s": "Commerce Secretary Howard Lutnick is due to provide his public testimony on his department's enforcement of chip export controls.",
+    "t": "How Nvidia’s stock faded from the market’s hottest AI trade to one of its biggest laggards",
+    "s": "Nvidia’s stock performance ranks second-to-last in a major chip index for the year.",
     "i": "Крупная компания с большим весом в индексах: движение отражается на S&P 500 и Nasdaq."
    },
    "kk": {
-    "t": "Chip stocks rally ahead of Lutnick's Nvidia grilling",
-    "s": "Commerce Secretary Howard Lutnick is due to provide his public testimony on his department's enforcement of chip export controls.",
+    "t": "How Nvidia’s stock faded from the market’s hottest AI trade to one of its biggest laggards",
+    "s": "Nvidia’s stock performance ranks second-to-last in a major chip index for the year.",
     "i": "Индекстегі салмағы үлкен компания: қозғалысы S&P 500 мен Nasdaq-қа әсер етеді."
    }
   }
  ],
  "summary": {
-  "ru": "Последняя сессия: S&P 500 вырос на 1.09%, Nasdaq 100 вырос на 1.36%, Dow Jones вырос на 1.19%. Режим рынка: NEUTRAL (без явного перевеса), признаков 3 из 6. VIX 17.7.",
+  "ru": "Последняя сессия: S&P 500 вырос на 0.98%, Nasdaq 100 вырос на 1.25%, Dow Jones вырос на 1.11%. Режим рынка: NEUTRAL (без явного перевеса), признаков 3 из 6. VIX 17.4.",
   "kk": ""
  }
 }
