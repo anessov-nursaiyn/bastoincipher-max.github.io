@@ -13,7 +13,7 @@ import json, math, os, sys, time, datetime as dt
 import numpy as np
 import pandas as pd
 import yfinance as yf
-from tradingview_screener import Query, col
+import urllib.request
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'data', 'screener.json')
 MIN_CAP, MIN_PRICE, MIN_DVOL, MIN_ADR = 5e8, 10, 20e6, 3.0
@@ -32,13 +32,24 @@ def r(x, n=2):
 
 
 def universe():
-    fields = ['name', 'description', 'close', 'market_cap_basic', 'sector', 'industry', 'average_volume_30d_calc',
-              'Perf.3M', 'Perf.6M', 'Perf.Y', 'exchange']
-    q = (Query().select(*fields)
-         .where(col('market_cap_basic') >= MIN_CAP, col('close') >= MIN_PRICE, col('type') == 'stock',
-                col('exchange').isin(['NASDAQ', 'NYSE', 'AMEX']), col('is_primary') == True)
-         .set_markets('america').limit(6000))
-    n, df = q.get_scanner_data()
+    cols = ['name', 'description', 'close', 'market_cap_basic', 'sector', 'industry', 'average_volume_30d_calc',
+            'Perf.3M', 'Perf.6M', 'Perf.Y', 'exchange']
+    body = {
+        'filter': [
+            {'left': 'market_cap_basic', 'operation': 'egreater', 'right': MIN_CAP},
+            {'left': 'close', 'operation': 'egreater', 'right': MIN_PRICE},
+            {'left': 'type', 'operation': 'equal', 'right': 'stock'},
+            {'left': 'exchange', 'operation': 'in_range', 'right': ['NASDAQ', 'NYSE', 'AMEX']},
+            {'left': 'is_primary', 'operation': 'equal', 'right': True},
+        ],
+        'options': {'lang': 'en'}, 'markets': ['america'], 'symbols': {'query': {'types': []}, 'tickers': []},
+        'columns': cols, 'sort': {'sortBy': 'market_cap_basic', 'sortOrder': 'desc'}, 'range': [0, 6000],
+    }
+    req = urllib.request.Request('https://scanner.tradingview.com/america/scan', data=json.dumps(body).encode(),
+                                 headers={'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(req, timeout=60) as f:
+        j = json.loads(f.read().decode())
+    df = pd.DataFrame([x['d'] for x in j['data']], columns=cols)
     df = df.rename(columns={'name': 't', 'description': 'n', 'market_cap_basic': 'cap', 'average_volume_30d_calc': 'vol'})
     df = df.dropna(subset=['Perf.3M', 'close'])
     df['t'] = df['t'].astype(str)
