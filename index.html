@@ -1610,17 +1610,17 @@ main .quick a{flex-direction:row!important;min-height:54px!important;gap:10px!im
   <div id="mAdvice"></div>
   <div class="menu">
     <a href="#market"><i>🧭</i><b>Рынок сегодня</b><span id="mMk"></span><i>›</i></a>
+    <a href="#news"><i>📰</i><b>Новости</b><span>только проверенные</span><i>›</i></a>
     <a href="#grow"><i>🟩</i><b>Maps</b><span></span><i>›</i></a>
     <a href="#money"><i>🔄</i><b>Куда идут деньги</b><span id="mMo"></span><i>›</i></a>
     <a href="#scr"><i>🔎</i><b>Скринер</b><span id="mScr"></span><i>›</i></a>
     <a href="#ideas"><i>💡</i><b>Идеи</b><span id="mIdea"></span><i>›</i></a>
+    <a href="#strong"><i>★</i><b>Сильные компании месяца</b><span></span><i>›</i></a>
     <a href="#tasks"><i>🗂️</i><b>Задачи</b><span id="mTask"></span><i>›</i></a>
     <a href="#habits"><i>✅</i><b>Привычки</b><span id="mHab"></span><i>›</i></a>
     <a href="#learn"><i>📘</i><b>Обучение</b><span id="mLes"></span><i>›</i></a>
-    <a href="#news"><i>📰</i><b>Новости</b><span>только проверенные</span><i>›</i></a>
     <a href="#books"><i>📚</i><b>Книги</b><span id="mBooks"></span><i>›</i></a>
     <a href="#dash"><i>◔</i><b>Дашборд</b><span></span><i>›</i></a>
-    <a href="#strong"><i>★</i><b>Сильные компании месяца</b><span></span><i>›</i></a>
     <a href="#calc"><i>🧮</i><b>Калькулятор позиции</b><span id="mCalc"></span><i>›</i></a>
     <a href="#train"><i>📈</i><b>Тренажёр входа</b><span id="mTrain"></span><i>›</i></a>
   </div>
@@ -3435,7 +3435,7 @@ const VIEWS=['grow','today','radar','stock','gate','fort','pos','add','learn','f
 const ALIAS={journal:['fort','log'],portfolio:['fort','map'],insights:['fort','mirror'],watch:['radar']};
 const TITLE={grow:'Maps',market:'Рынок',money:'Деньги',ins:'Книги',today:'Главная',radar:'План',stock:'План',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи',scr:'Скринер',ideas:'Идеи'};
 const NAVOF={grow:'market',market:'market',money:'market',ins:'books',stock:'radar',pos:'fort',add:'fort',learn:'learn',folder:'learn',lesson:'learn',train:'learn',settings:'more',brand:'more',books:'books',book:'books',mind:'books',calc:'gate',jour:'fort',dash:'today',strong:'market',news:'market',tasks:'tasks',scr:'market',ideas:'market'};
-const SUBG=[[['market','Рынок сегодня'],['grow','Maps'],['money','Куда идут деньги'],['scr','Скринер'],['ideas','Идеи'],['strong','Сильные компании'],['news','Новости']],[['gate','Сделка'],['calc','Калькулятор позиции']],[['learn','Уроки'],['train','Тренажёр входа']],[['settings','Настройки'],['brand','О приложении']]];
+const SUBG=[[['market','Рынок сегодня'],['news','Новости'],['grow','Maps'],['money','Куда идут деньги'],['scr','Скринер'],['ideas','Идеи'],['strong','Сильные компании']],[['gate','Сделка'],['calc','Калькулятор позиции']],[['learn','Уроки'],['train','Тренажёр входа']],[['settings','Настройки'],['brand','О приложении']]];
 function subnav(v){document.querySelectorAll('.subnav').forEach(e=>e.remove());const g=SUBG.find(g=>g.some(x=>x[0]===v));if(!g)return;const sec=$('v-'+v);if(!sec)return;const d=document.createElement('div');d.className='subnav';d.innerHTML=g.map(([k,n])=>`<a href="#${k}"${k===v?' aria-current="page"':''}>${n}</a>`).join('');const b=sec.querySelector(':scope > a.back');if(b)b.after(d);else sec.prepend(d)}
 let cur='';
 function route(){let v=location.hash.slice(1);if(ALIAS[v]){const a=ALIAS[v];if(a[1])S.fseg=a[1];history.replaceState(null,'','#'+a[0]);v=a[0]}if(!VIEWS.includes(v))v='today';
