@@ -26,7 +26,7 @@ FEEDS = [
     ('MarketWatch', 'https://feeds.content.dowjones.io/public/rss/mw_topstories'),
     ('MarketWatch', 'https://feeds.content.dowjones.io/public/rss/mw_marketpulse'),
     ('MarketWatch', 'https://feeds.content.dowjones.io/public/rss/mw_realtimeheadlines'),
-    ('Yahoo Finance', 'https://finance.yahoo.com/news/rssindex'),
+    ('Yahoo Finance', 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=SPY,QQQ,DIA,NVDA,AAPL,MSFT,AMZN,GOOGL,META,TSLA&region=US&lang=en-US'),
 ]
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'}
 
@@ -41,9 +41,9 @@ TOPICS = [  # (key, weight, words)
     ('reg', 1.0, r"\bsec\b|antitrust|ftc|doj|lawsuit|probe|investigation|ban|sanction|export control"),
 ]
 MOVE = r"soar|surge|plunge|tumble|jump|sink|slump|rall(y|ies)|record|crash|spike|skyrocket|plummet|sell-?off|rebound|biggest"
-NOISE = r"\bopinion\b|here's how|how to |should you|\bi'm\b|\bmy \b|retire|retirement|social security|mortgage|credit card|savings account|\bcd rates|personal finance|quiz|podcast|\bwatch\b:|video|recipe|travel|best .* to buy now|horoscope|celebrity|dear |ask an advisor|\b401\(k\)|real estate agent|wedding|divorce|inherit"
+NOISE = r"\bopinion\b|investing club|homestretch|weekend reads|here.s the setup|moneyist|here's how|how to |should you|\bi'm\b|\bmy \b|retire|retirement|social security|mortgage|credit card|savings account|\bcd rates|personal finance|quiz|podcast|\bwatch\b:|video|recipe|travel|best .* to buy now|horoscope|celebrity|dear |ask an advisor|\b401\(k\)|real estate agent|wedding|divorce|inherit"
 POS = r"beat|beats|surge|soar|jump|rall(y|ies)|rise|rises|gain|gains|record high|upgrade|raises|boost|tops|strong|rebound|cools|cooling|cut rates|rate cut|eases|approval|approved|wins"
-NEG = r"miss|misses|plunge|tumble|fall|falls|drop|drops|sink|slump|cut(s)? (guidance|forecast|jobs)|downgrade|warn|warning|layoff|lawsuit|probe|recession|hotter|sell-?off|crash|weak|slows|tariff|ban|sanction|default|bankrupt|lower guidance|loss"
+NEG = r"at risk|risk|fears?|concern|still drops|miss|misses|plunge|tumble|fall|falls|drop|drops|sink|slump|cut(s)? (guidance|forecast|jobs)|downgrade|warn|warning|layoff|lawsuit|probe|recession|hotter|sell-?off|crash|weak|slows|tariff|ban|sanction|default|bankrupt|lower guidance|loss"
 STOP = set('the a an of to in on for and or with at by from as is are be was were its it this that after over into amid new says say said will could may than more how why what who us u.s. stock stocks shares market'.split())
 
 
