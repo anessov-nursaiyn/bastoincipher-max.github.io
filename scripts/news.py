@@ -209,20 +209,40 @@ def rules_summary(m):
 
 
 # ---------- free machine translation (no-key mode) ----------
-def gtx(text, tl, sl='en', tries=3):
-    for k in range(tries):
-        try:
-            return _gtx(text, tl, sl)
-        except Exception:
-            if k == tries - 1:
-                raise
-            time.sleep(2 + 3 * k)
+def gtx(text, tl, sl='en', tries=2):
+    """Free translation, no key: three public endpoints in turn (Google rate-limits busy runner IPs)."""
+    last = None
+    for fn in (_gtx, _chrome, _mymemory):
+        for k in range(tries):
+            try:
+                out = fn(text, tl, sl)
+                if out:
+                    return out
+            except Exception as e:
+                last = e
+                time.sleep(1.5 * (k + 1))
+    raise last or RuntimeError('no translation')
 
 
 def _gtx(text, tl, sl):
     q = urllib.parse.urlencode({'client': 'gtx', 'sl': sl, 'tl': tl, 'dt': 't', 'q': text})
     j = json.loads(get('https://translate.googleapis.com/translate_a/single?' + q).decode())
     return ''.join(p[0] for p in j[0] if p and p[0]).strip()
+
+
+def _chrome(text, tl, sl):
+    q = urllib.parse.urlencode({'client': 'dict-chrome-ex', 'sl': sl, 'tl': tl, 'q': text})
+    j = json.loads(get('https://clients5.google.com/translate_a/t?' + q).decode())
+    while isinstance(j, list) and j and isinstance(j[0], list):
+        j = j[0]
+    return (j[0] if isinstance(j, list) and j else j if isinstance(j, str) else '').strip()
+
+
+def _mymemory(text, tl, sl):
+    q = urllib.parse.urlencode({'q': text[:480], 'langpair': sl + '|' + tl})
+    j = json.loads(get('https://api.mymemory.translated.net/get?' + q).decode())
+    out = (j.get('responseData') or {}).get('translatedText') or ''
+    return '' if 'MYMEMORY WARNING' in out or j.get('responseStatus') not in (200, '200') else html.unescape(out).strip()
 
 
 def old_translations():

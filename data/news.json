@@ -2,13 +2,13 @@
  "v": 1,
  "mode": "rules",
  "model": null,
- "generatedAt": "2026-12-18T21:51:22Z",
+ "generatedAt": "2026-12-18T21:58:43Z",
  "sources": [
   "CNBC",
   "MarketWatch",
   "Yahoo Finance"
  ],
- "count": 66,
+ "count": 65,
  "items": [
   {
    "tone": "neu",
@@ -21,15 +21,16 @@
    "ts": "2026-12-18T11:14:04+00:00",
    "orig": "Micron earnings test tech-fueled stock market rally",
    "ru": {
-    "t": "Micron earnings test tech-fueled stock market rally",
-    "s": "Thursday's bumper tech-led rally in U.S. stock indexes is at risk from a sharp drop in Micron shares in extended trading.",
+    "t": "Доходы Micron тестируют рост фондового рынка, вызванный технологиями",
+    "s": "Резкое падение фондовых индексов США в четверг, вызванное развитием технологий, находится под угрозой из-за резкого падения акций Micron в ходе расширенных торгов.",
     "i": "Прямо влияет на акции компании и может задать тон всему её сектору."
    },
    "kk": {
-    "t": "Micron earnings test tech-fueled stock market rally",
-    "s": "Thursday's bumper tech-led rally in U.S. stock indexes is at risk from a sharp drop in Micron shares in extended trading.",
+    "t": "Микрон табысы технологияға негізделген қор нарығының көтерілуін сынайды",
+    "s": "Бейсенбі күнгі американдық қор индекстеріндегі бамперлік технологиялық ралли кеңейтілген саудада Micron акцияларының күрт төмендеуінен қауіп төндіреді.",
     "i": "Компания акциясына тікелей әсер етеді, бүкіл секторға бағыт беруі мүмкін."
-   }
+   },
+   "mt": true
   },
   {
    "tone": "pos",
@@ -42,15 +43,16 @@
    "ts": "2026-12-18T14:32:46+00:00",
    "orig": "Copper price forecast for 2027: Can the metals market's fading AI trade rally?",
    "ru": {
-    "t": "Copper price forecast for 2027: Can the metals market's fading AI trade rally?",
-    "s": "Copper has been the metals market's artificial intelligence boom trade. The good times are over, and may not return in 2027, price forecasters say.",
+    "t": "Прогноз цен на медь на 2027 год: может ли угасающий ИИ на рынке металлов вырасти в торговле?",
+    "s": "Медь стала предметом бума искусственного интеллекта на рынке металлов. Хорошие времена прошли и, возможно, не вернутся в 2027 году, говорят прогнозисты цен.",
     "i": "Прямо влияет на акции компании и может задать тон всему её сектору."
    },
    "kk": {
-    "t": "Copper price forecast for 2027: Can the metals market's fading AI trade rally?",
-    "s": "Copper has been the metals market's artificial intelligence boom trade. The good times are over, and may not return in 2027, price forecasters say.",
+    "t": "2027 жылға арналған мыс бағасының болжамы: металдар нарығының әлсіреген AI саудасы көтерілуі мүмкін бе?",
+    "s": "Мыс металдар нарығының жасанды интеллект бум саудасы болды. Жақсы уақыт артта қалды және 2027 жылы қайтып келмеуі мүмкін, дейді синоптиктер.",
     "i": "Компания акциясына тікелей әсер етеді, бүкіл секторға бағыт беруі мүмкін."
-   }
+   },
+   "mt": true
   },
   {
    "tone": "neu",
@@ -63,15 +65,16 @@
    "ts": "2026-12-18T19:54:20+00:00",
    "orig": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
    "ru": {
-    "t": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
-    "s": "Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices.",
+    "t": "Президент ФРБ Нью-Йорка Уильямс говорит, что инфляция, вызванная искусственным интеллектом, вероятно, потребует более высоких процентных ставок",
+    "s": "Уильямс рассказал CNBC в прямом эфире интервью, что ИИ создает спрос в экономике, что приводит к росту цен.",
     "i": "Касается всего рынка: ставки, доходности облигаций и оценки акций роста."
    },
    "kk": {
-    "t": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
-    "s": "Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices.",
+    "t": "Нью-Йорк ФРЖ президенті Уильямс AI-ге негізделген инфляция жоғары пайыздық мөлшерлемелерді қажет етуі мүмкін дейді",
+    "s": "Уильямс CNBC-ге тікелей сұхбатында AI экономикада бағаны көтеретін сұранысты тудыратынын айтты.",
     "i": "Бүкіл нарыққа әсер етеді: мөлшерлеме, облигация кірістілігі және өсу акцияларының бағасы."
-   }
+   },
+   "mt": true
   },
   {
    "tone": "pos",
@@ -84,15 +87,16 @@
    "ts": "2026-12-18T10:25:10+00:00",
    "orig": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
    "ru": {
-    "t": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
-    "s": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory.",
+    "t": "Micron опережает прибыль, поскольку выручка выросла более чем в четыре раза. Акции все еще падают",
+    "s": "Micron переживает период роста из-за спроса на ИИ и роста цен на память.",
     "i": "Прямо влияет на акции компании и может задать тон всему её сектору."
    },
    "kk": {
-    "t": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
-    "s": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory.",
+    "t": "Микрон кірістен төрт есе артық. Қор әлі де төмендейді",
+    "s": "Микрон AI сұранысы мен жад бағасының өсуіне байланысты өсу қарқынының ортасында.",
     "i": "Компания акциясына тікелей әсер етеді, бүкіл секторға бағыт беруі мүмкін."
-   }
+   },
+   "mt": true
   },
   {
    "tone": "pos",
@@ -105,15 +109,16 @@
    "ts": "2026-12-18T19:25:48+00:00",
    "orig": "Amazon signs deal with rival Zipline to boost drone deliveries",
    "ru": {
-    "t": "Amazon signs deal with rival Zipline to boost drone deliveries",
-    "s": "Zipline will shuttle same-day and ultrafast Amazon deliveries in select areas beginning next year.",
+    "t": "Amazon подписывает соглашение с конкурентом Zipline, чтобы увеличить доставку дронами",
+    "s": "Начиная со следующего года Zipline будет осуществлять сверхбыструю доставку Amazon в тот же день в некоторые регионы.",
     "i": "Сделка меняет оценку участников; часто тянет за собой похожие компании сектора."
    },
    "kk": {
-    "t": "Amazon signs deal with rival Zipline to boost drone deliveries",
-    "s": "Zipline will shuttle same-day and ultrafast Amazon deliveries in select areas beginning next year.",
+    "t": "Amazon ұшқышсыз жеткізілімдерді арттыру үшін бәсекелес Zipline компаниясымен келісімге отыр",
+    "s": "Zipline келесі жылдан бастап таңдаулы аймақтарға бір күндік және өте жылдам Amazon жеткізілімдерін жібереді.",
     "i": "Мәміле қатысушылардың бағасын өзгертеді; сектордағы ұқсас компанияларға да әсер етеді."
-   }
+   },
+   "mt": true
   },
   {
    "tone": "neu",
@@ -126,15 +131,16 @@
    "ts": "2026-12-17T15:09:51+00:00",
    "orig": "European Central Bank follows Fed with rate hike after surprise UK hold",
    "ru": {
-    "t": "European Central Bank follows Fed with rate hike after surprise UK hold",
-    "s": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
+    "t": "Европейский центральный банк последовал за повышением ставок ФРС после неожиданного удержания ставки Великобританией",
+    "s": "В новых макроэкономических прогнозах персонала ЕЦБ прогнозируется, что инфляция составит в среднем 3,1% в 2026 и 2027 годах, а к целевому уровню в 2% не вернется до 2029 года.",
     "i": "Касается всего рынка: ставки, доходности облигаций и оценки акций роста."
    },
    "kk": {
-    "t": "European Central Bank follows Fed with rate hike after surprise UK hold",
-    "s": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
+    "t": "Еуропа Орталық банкі Ұлыбританияның күтпеген ұсталуынан кейін ФРЖ мөлшерлемесін көтеруді жалғастырады",
+    "s": "Жаңа қызметкерлердің макроэкономикалық болжамдарында ECB инфляцияны 2026 және 2027 жылдары орташа есеппен 3,1% құрайды, 2029 жылға дейін 2% нысанасына оралмайды.",
     "i": "Бүкіл нарыққа әсер етеді: мөлшерлеме, облигация кірістілігі және өсу акцияларының бағасы."
-   }
+   },
+   "mt": true
   },
   {
    "tone": "neg",
@@ -147,15 +153,16 @@
    "ts": "2026-12-17T00:01:01+00:00",
    "orig": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
    "ru": {
-    "t": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
-    "s": "Markets expect quarter-point hikes from the Bank of England and ECB on Thursday, taking their key rates to 4.25% and 2.75%, respectively.",
+    "t": "Крупнейшие центральные банки Европы готовы последовать примеру ФРС и повысить ставки в конце года",
+    "s": "Рынки ожидают повышения на четверть пункта со стороны Банка Англии и ЕЦБ в четверг, подняв их ключевые ставки до 4,25% и 2,75% соответственно.",
     "i": "Касается всего рынка: ставки, доходности облигаций и оценки акций роста."
    },
    "kk": {
-    "t": "Europe’s major central banks poised to follow the Fed with year-end rate hikes",
-    "s": "Markets expect quarter-point hikes from the Bank of England and ECB on Thursday, taking their key rates to 4.25% and 2.75%, respectively.",
+    "t": "Еуропаның ірі орталық банктері жыл аяғында мөлшерлеменің көтерілуімен ФРЖ-ді ұстануға дайын",
+    "s": "Бейсенбіде нарықтар Англия Банкі мен ECB-ден олардың негізгі мөлшерлемелерін тиісінше 4.25% және 2.75% дейін алып, ширек тармаққа көтерілуді күтеді.",
     "i": "Бүкіл нарыққа әсер етеді: мөлшерлеме, облигация кірістілігі және өсу акцияларының бағасы."
-   }
+   },
+   "mt": true
   },
   {
    "tone": "neg",
@@ -168,15 +175,16 @@
    "ts": "2026-12-18T17:11:02+00:00",
    "orig": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
    "ru": {
-    "t": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
-    "s": "The central bank's famous \"dot plot\" faces an uncertain future.",
+    "t": "ФРС переосмысливает то, как она сигнализирует о процентных ставках. Что может заменить «точечный график»?",
+    "s": "Знаменитому «точечному графику» центрального банка грозит неопределенное будущее.",
     "i": "Касается всего рынка: ставки, доходности облигаций и оценки акций роста."
    },
    "kk": {
-    "t": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
-    "s": "The central bank's famous \"dot plot\" faces an uncertain future.",
+    "t": "ФРЖ пайыздық мөлшерлемелерді қалай көрсететінін қайта қарастыруда. «Нүкте сызбасын» не алмастыра алады?",
+    "s": "Орталық банктің әйгілі «нүкте сюжеті» белгісіз болашаққа тап болды.",
     "i": "Бүкіл нарыққа әсер етеді: мөлшерлеме, облигация кірістілігі және өсу акцияларының бағасы."
-   }
+   },
+   "mt": true
   },
   {
    "tone": "neu",
@@ -189,15 +197,16 @@
    "ts": "2026-12-18T21:27:34+00:00",
    "orig": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
    "ru": {
-    "t": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
-    "s": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight.",
+    "t": "Micron дает заверения в отношении развития искусственного интеллекта на конец года. Но скептицизм остается",
+    "s": "Micron прогнозирует, что годовой доход в текущем квартале увеличится почти втрое, и предположил, что замедления роста не предвидится.",
     "i": "Крупная компания с большим весом в индексах: движение отражается на S&P 500 и Nasdaq."
    },
    "kk": {
-    "t": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
-    "s": "Micron predicted that year-over-year revenue will almost triple in the current quarter and suggested that there's no slowdown in sight.",
+    "t": "Micron жыл аяғында AI құру туралы сенімділікті ұсынады. Бірақ скептицизм сақталады",
+    "s": "Микрон жыл сайынғы кіріс ағымдағы тоқсанда үш есе дерлік өсетінін болжап, ешқандай баяулау байқалмайды деп болжады.",
     "i": "Индекстегі салмағы үлкен компания: қозғалысы S&P 500 мен Nasdaq-қа әсер етеді."
-   }
+   },
+   "mt": true
   },
   {
    "tone": "neu",
@@ -210,19 +219,20 @@
    "ts": "2026-12-18T21:47:00+00:00",
    "orig": "How Nvidia’s stock faded from the market’s hottest AI trade to one of its biggest laggards",
    "ru": {
-    "t": "How Nvidia’s stock faded from the market’s hottest AI trade to one of its biggest laggards",
-    "s": "Nvidia’s stock performance ranks second-to-last in a major chip index for the year.",
+    "t": "Как акции Nvidia превратились из самой горячей сделки на рынке в области ИИ в одну из самых отстающих",
+    "s": "По показателям акций Nvidia занимает предпоследнее место в главном индексе чипов за год.",
     "i": "Крупная компания с большим весом в индексах: движение отражается на S&P 500 и Nasdaq."
    },
    "kk": {
-    "t": "How Nvidia’s stock faded from the market’s hottest AI trade to one of its biggest laggards",
-    "s": "Nvidia’s stock performance ranks second-to-last in a major chip index for the year.",
+    "t": "Nvidia акциялары нарықтағы ең ыстық AI саудасынан оның ең үлкен артта қалғандарының біріне қалай түсті",
+    "s": "Nvidia акцияларының өнімділігі жылдағы негізгі чип индексінде екіншіден кейінгі орында тұр.",
     "i": "Индекстегі салмағы үлкен компания: қозғалысы S&P 500 мен Nasdaq-қа әсер етеді."
-   }
+   },
+   "mt": true
   }
  ],
  "summary": {
-  "ru": "Последняя сессия: S&P 500 вырос на 0.98%, Nasdaq 100 вырос на 1.25%, Dow Jones вырос на 1.11%. Режим рынка: NEUTRAL (без явного перевеса), признаков 3 из 6. VIX 17.4.",
-  "kk": ""
+  "ru": "Последняя сессия: S&P 500 вырос на 1.15%, Nasdaq 100 вырос на 1.57%, Dow Jones вырос на 1.04%. Режим рынка: NEUTRAL (без явного перевеса), признаков 3 из 6. VIX 17.4.",
+  "kk": "Соңғы сессия: S&P 500 1,15%, Nasdaq 100 1,57%, Dow Jones 1,04% өсті. Нарық режимі: БЕЙТРАЛДЫ (айқын артықшылығы жоқ), 6-дан 3-і. VIX 17.4."
  }
 }
