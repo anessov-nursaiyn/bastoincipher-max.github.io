@@ -949,6 +949,27 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
 .etf{cursor:pointer}
 @media(max-width:599px){.hl .hw,.hl .hd,.hl .hp{display:none}.hl td small{margin-left:0!important}.hl td{padding:9px 4px}}
 </style>
+<style id="grow">
+.hm{height:560px;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line,#E3E8EF)}
+@media(max-width:599px){.hm{height:420px}}
+.gth{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}
+.gth a{display:block;background:var(--card);border:1px solid var(--line,#E3E8EF);border-radius:14px;padding:10px;color:inherit;text-decoration:none;cursor:pointer}
+.gth a:hover{border-color:#B9C6E6}
+.gth .hd{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}.gth .hd b{flex:1;font-size:14px}.gth .hd small{color:var(--mut);font-size:11px}
+.gth .c3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.gth .c3 div{border-radius:9px;padding:6px 7px;color:#fff}.gth .c3 small{display:block;font-size:10px;font-weight:700;letter-spacing:.05em;opacity:.85}.gth .c3 b{font-size:15px;font-variant-numeric:tabular-nums}
+.gfoc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}
+.gfoc .card{margin:0}.gfoc .pr{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#E7EEFF;color:#2C4BB8}
+.gfoc .pr.p3{background:#FFF1DC;color:#9A5B00}
+.gfoc .m3{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(20,32,46,.04);border-radius:10px;padding:8px;margin:8px 0;font-size:12px;color:var(--mut)}.gfoc .m3 b{display:block;font-size:15px}
+.gtb{width:100%;border-collapse:collapse;font-size:14px}
+.gtb th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line,#E3E8EF)}
+.gtb td{padding:10px 6px;border-bottom:1px solid var(--line,#E3E8EF);text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}
+.gtb th:first-child,.gtb td:first-child,.gtb th.l,.gtb td.l{text-align:left}
+.gtb td small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.gtb a{color:inherit}
+@media(max-width:699px){.gtb .hx{display:none}}
+</style>
 </head>
 <body>
 <header class="top"><div class="topin"><a href="#today" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none" aria-label="Главная"><span id="logoTop"></span><div class="word">Bastion Cipher<small id="vTitle">Главная</small></div></a><button class="acc" type="button" id="accBtn" aria-label="Брокерский счёт"><i>🏦</i><span id="accNm">Основной</span><b>▾</b></button><span class="sync" id="sync">Загрузка…</span><a class="gear" href="#settings" aria-label="Настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></header>
@@ -1472,6 +1493,15 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
   <div id="mkBody"></div>
 </section>
 
+<section class="view" id="v-grow">
+  <a class="back" href="#market">← Рынок</a>
+  <h1>Что растёт сейчас</h1>
+  <p class="note" style="margin-top:-6px">Карта акций S&amp;P 500 и темы рынка за месяц, неделю и день.</p>
+  <h2>Карта S&amp;P 500 <small>размер — капитализация, цвет — изменение за день</small></h2>
+  <div class="hm" id="grHm"></div>
+  <div id="grBody"></div>
+</section>
+
 <section class="view" id="v-money">
   <a class="back" href="#more">← Ещё</a>
   <h1>Куда идут деньги</h1>
@@ -1506,6 +1536,7 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
   <div id="mAdvice"></div>
   <div class="menu">
     <a href="#market"><i>🧭</i><b>Рынок сегодня</b><span id="mMk"></span><i>›</i></a>
+    <a href="#grow"><i>🟩</i><b>Что растёт сейчас</b><span></span><i>›</i></a>
     <a href="#money"><i>🔄</i><b>Куда идут деньги</b><span id="mMo"></span><i>›</i></a>
     <a href="#scr"><i>🔎</i><b>Скринер</b><span id="mScr"></span><i>›</i></a>
     <a href="#ideas"><i>💡</i><b>Идеи</b><span id="mIdea"></span><i>›</i></a>
@@ -1780,7 +1811,7 @@ $('tSunday').addEventListener('change',e=>{const c=e.target.closest('[data-sun]'
 /* ---------- MARKET DATA (daily robot: data/market.json) ---------- */
 let MD=null;
 async function loadMD(){try{const r=await fetch('data/market.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.regime)return;MD=j;LS.set('mdata',j);
- if(cur==='today')renderToday();if(cur==='market')renderMarket();if(cur==='money')renderMoney();if(cur==='more')renderMore()}catch(e){}}
+ if(cur==='today')renderToday();if(cur==='market')renderMarket();if(cur==='money')renderMoney();if(cur==='grow')renderGrow();if(cur==='more')renderMore()}catch(e){}}
 const RG={on:{n:'ON',h:'Рынок растёт',c:'#5BD69A'},neu:{n:'NEUTRAL',h:'Без явного перевеса',c:'#F6C76E'},off:{n:'OFF',h:'Рынок слабый',c:'#FF8A80'}};
 const mdDate=s=>{const d=pd(s);return d.getDate()+' '+MON[d.getMonth()]};
 const mdDot=s=>{const d=pd(s);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
@@ -1846,6 +1877,35 @@ function renderMoney(){if(!MD||!MD.radar){$('moBody').innerHTML='<div class="car
  <li><b>Формирует дно</b>: 5+ сессий без нового минимума, разворот не подтверждён. <b>Отстаёт</b>: минимумы обновляются.</li></ul></details>
  <p class="mdnote">Сессия ${esc(mdDot(MD.asOf))} · ${esc(MD.source||'')}. Ориентир для поиска идей, не рекомендация.</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mof]');if(!b)return;moF=b.dataset.mof;renderMoney()});
+/* ---------- ЧТО РАСТЁТ ---------- */
+function grHeat(){const h=$('grHm');if(!h||h.dataset.ok)return;h.dataset.ok='1';const dark=document.documentElement.getAttribute('data-ui')==='dark';
+ h.innerHTML='<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>';
+ const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js';sc.async=true;
+ sc.text=JSON.stringify({exchanges:[],dataSource:'SPX500',grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',locale:'ru',symbolUrl:'',colorTheme:dark?'dark':'light',hasTopBar:true,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:'100%',height:'100%'});
+ h.firstChild.appendChild(sc)}
+function grBeh(x){const m=x.ret['1M'],w=x.ret['5D'],d=x.ret['1D'];
+ if(m>0&&w>0&&d>0)return [1,'Рост на нескольких периодах','Месяц, неделя и день в плюсе.','Искать базу без погони за ценой'];
+ if(m>0&&w>0)return [2,'Рост с паузой','Месяц и неделя в плюсе, день — откат.','Ждать отката к EMA10/21'];
+ if(w>0)return [3,'Раннее восстановление','Неделя в плюсе, месяц ещё в минусе.','Проверить продолжение и объём'];
+ if(m>0)return [4,'Откат в росте','Месяц в плюсе, неделя в минусе.','Ждать остановки отката'];
+ return [5,'Слабость','Месяц и неделя в минусе.','Не трогать'];}
+function renderGrow(){grHeat();if(!MD||!MD.themes){$('grBody').innerHTML='<div class="card"><p class="note" style="margin:0">Данные ещё не загружены.</p></div>';return}
+ const th=MD.themes.filter(x=>x.ret).map(x=>({...x,b:grBeh(x)})),f=v=>v==null?'—':pct(v);
+ const bg=v=>v==null?'#9aa3b5':v>=5?'#1B7F4E':v>=2?'#2E9E66':v>=0?'#6FB892':v>-2?'#D98A8A':v>-5?'#C95656':'#A82F3A';
+ const up=th.filter(x=>x.ret['1M']>0&&x.ret['5D']>0).length;
+ const cards=th.slice().sort((a,b)=>(b.ret['1M']||0)-(a.ret['1M']||0)).map(x=>`<a data-etf="${esc(x.t)}" href="#grow"><div class="hd"><b>${esc(x.n)}</b><small>${esc(x.t)}</small></div><div class="c3">${[['МЕСЯЦ','1M'],['НЕДЕЛЯ','5D'],['ДЕНЬ','1D']].map(([l,k])=>`<div style="background:${bg(x.ret[k])}"><small>${l}</small><b>${f(x.ret[k])}</b></div>`).join('')}</div></a>`).join('');
+ const foc=th.filter(x=>x.b[0]<=3).sort((a,b)=>a.b[0]-b.b[0]||(b.ret['5D']||0)-(a.ret['5D']||0)).slice(0,3);
+ const rows=th.slice().sort((a,b)=>a.b[0]-b.b[0]||(b.ret['5D']||0)-(a.ret['5D']||0));
+ $('grBody').innerHTML=`<h2>Темы рынка <small>месяц, неделя, день</small></h2><div class="gth">${cards}</div>
+ <p class="note" style="margin-top:8px">Изменение цены ETF: день — к прошлой сессии, неделя — 5 сессий, месяц — 21 сессия. Нажмите на тему, чтобы увидеть её самые сильные акции.</p>
+ <h2>Фокус на следующую неделю <small>${up} из ${th.length} тем растут за месяц и неделю</small></h2>
+ <p class="note" style="margin-top:-4px">Сначала устойчивый рост, затем раннее восстановление; внутри — по недельной доходности.</p>
+ ${foc.length?`<div class="gfoc">${foc.map(x=>`<div class="card"><span class="pr${x.b[0]===3?' p3':''}">${x.b[0]===3?'Второй приоритет':'Первый приоритет'}</span><div style="font-weight:700;font-size:16px;margin-top:8px">${esc(x.n)}</div><div class="m3"><div>Месяц<b class="${cls(x.ret['1M'])}">${f(x.ret['1M'])}</b></div><div>Неделя<b class="${cls(x.ret['5D'])}">${f(x.ret['5D'])}</b></div><div>День<b class="${cls(x.ret['1D'])}">${f(x.ret['1D'])}</b></div></div><p class="note" style="margin:0">${esc(x.b[2])}</p><p style="margin:6px 0 8px;font-weight:600">${esc(x.b[3])}</p><a class="tlink" href="#grow" data-etf="${esc(x.t)}">${esc(x.t)} · акции →</a></div>`).join('')}</div>`:'<div class="card"><p class="note" style="margin:0">Сейчас нет тем, растущих и за месяц, и за неделю. Лучше подождать.</p></div>'}
+ <h2>Все темы</h2>
+ <p class="note" style="margin-top:-4px">Это список для проверки, а не прогноз. Базу и объём проверяйте на графике.</p>
+ <div class="card" style="padding:6px 10px;overflow-x:auto"><table class="gtb"><thead><tr><th>Тема / ETF</th><th>Месяц</th><th>Неделя</th><th>День</th><th class="l hx">Как ведёт себя</th><th class="l">Что проверить</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.n)}</b><small><a href="#grow" data-etf="${esc(x.t)}">${esc(x.t)} · акции →</a></small></td><td class="${cls(x.ret['1M'])}">${f(x.ret['1M'])}</td><td class="${cls(x.ret['5D'])}">${f(x.ret['5D'])}</td><td class="${cls(x.ret['1D'])}">${f(x.ret['1D'])}</td><td class="l hx">${esc(x.b[1])}<small>${esc(x.b[2])}</small></td><td class="l">${esc(x.b[3])}<small><a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.t)}" target="_blank" rel="noopener">График ETF ↗</a></small></td></tr>`).join('')}</tbody></table></div>
+ <p class="mdnote">Сессия ${esc(mdDot(MD.asOf))} · ${esc(MD.source||'')} · карта: TradingView. Ориентир для поиска идей, не рекомендация.</p>`}
+
 let HD=null;
 async function openEtf(t){const r0=(MD.radar||[]).concat(MD.themes||[]).find(x=>x.t===t)||{t,n:''};$('etfH').textContent=t+(r0.n?' · '+r0.n:'');$('etfS').hidden=false;
  if(!HD){$('etfB').innerHTML='<p class="note">Загрузка…</p>';try{const r=await fetch('data/holdings.json?t='+Date.now(),{cache:'no-store'});if(r.ok)HD=await r.json()}catch(e){}}
@@ -3263,11 +3323,11 @@ $('nwFl').addEventListener('click',e=>{const b=e.target.closest('[data-nf]');if(
 $('nwList').addEventListener('click',e=>{const b=e.target.closest('[data-nwdel]');if(b){S.news=nwArr().filter(n=>n.id!==b.dataset.nwdel);saveMeta();renderNews()}});
 
 /* ---------- ROUTING ---------- */
-const VIEWS=['today','radar','stock','gate','fort','pos','add','learn','folder','lesson','train','settings','brand','more','books','book','mind','calc','jour','dash','strong','news','ins','habits','tasks','market','money','scr','ideas'];
+const VIEWS=['grow','today','radar','stock','gate','fort','pos','add','learn','folder','lesson','train','settings','brand','more','books','book','mind','calc','jour','dash','strong','news','ins','habits','tasks','market','money','scr','ideas'];
 const ALIAS={journal:['fort','log'],portfolio:['fort','map'],insights:['fort','mirror'],watch:['radar']};
-const TITLE={market:'Рынок',money:'Деньги',ins:'Книги',today:'Главная',radar:'Список',stock:'Список',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи',scr:'Скринер',ideas:'Идеи'};
-const NAVOF={market:'market',money:'market',ins:'books',stock:'radar',pos:'fort',add:'fort',learn:'learn',folder:'learn',lesson:'learn',train:'learn',settings:'more',brand:'more',books:'books',book:'books',mind:'books',calc:'gate',jour:'fort',dash:'today',strong:'market',news:'market',tasks:'tasks',scr:'market',ideas:'market'};
-const SUBG=[[['market','Рынок сегодня'],['money','Куда идут деньги'],['scr','Скринер'],['ideas','Идеи'],['strong','Сильные компании'],['news','Новости']],[['gate','Сделка'],['calc','Калькулятор позиции']],[['learn','Уроки'],['train','Тренажёр входа']],[['settings','Настройки'],['brand','О приложении']]];
+const TITLE={grow:'Что растёт',market:'Рынок',money:'Деньги',ins:'Книги',today:'Главная',radar:'Список',stock:'Список',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи',scr:'Скринер',ideas:'Идеи'};
+const NAVOF={grow:'market',market:'market',money:'market',ins:'books',stock:'radar',pos:'fort',add:'fort',learn:'learn',folder:'learn',lesson:'learn',train:'learn',settings:'more',brand:'more',books:'books',book:'books',mind:'books',calc:'gate',jour:'fort',dash:'today',strong:'market',news:'market',tasks:'tasks',scr:'market',ideas:'market'};
+const SUBG=[[['market','Рынок сегодня'],['grow','Что растёт'],['money','Куда идут деньги'],['scr','Скринер'],['ideas','Идеи'],['strong','Сильные компании'],['news','Новости']],[['gate','Сделка'],['calc','Калькулятор позиции']],[['learn','Уроки'],['train','Тренажёр входа']],[['settings','Настройки'],['brand','О приложении']]];
 function subnav(v){document.querySelectorAll('.subnav').forEach(e=>e.remove());const g=SUBG.find(g=>g.some(x=>x[0]===v));if(!g)return;const sec=$('v-'+v);if(!sec)return;const d=document.createElement('div');d.className='subnav';d.innerHTML=g.map(([k,n])=>`<a href="#${k}"${k===v?' aria-current="page"':''}>${n}</a>`).join('');const b=sec.querySelector(':scope > a.back');if(b)b.after(d);else sec.prepend(d)}
 let cur='';
 function route(){let v=location.hash.slice(1);if(ALIAS[v]){const a=ALIAS[v];if(a[1])S.fseg=a[1];history.replaceState(null,'','#'+a[0]);v=a[0]}if(!VIEWS.includes(v))v='today';
@@ -3279,7 +3339,7 @@ function route(){let v=location.hash.slice(1);if(ALIAS[v]){const a=ALIAS[v];if(a
  if(v==='stock'){if(S.sel)openStock(S.sel);else{location.hash='radar';return}}
  if(v==='pos'&&!renderPos()){location.hash='fort';return}
  if(v==='learn')renderLearn();if(v==='folder'&&!renderFolder()){location.hash='learn';return}if(v==='lesson'&&!renderLesson()){location.hash='learn';return}
- if(v==='ins'&&!renderIns()){location.hash='books';return}if(v==='strong')renderStrong();if(v==='habits')renderHabits();if(v==='tasks')renderTasks();if(v==='news')renderNews();if(v==='market')renderMarket();if(v==='money')renderMoney();if(v==='scr')renderScr();if(v==='ideas')renderIdeas();if(v==='train')renderTrain();if(v==='settings')renderSettings();if(v==='more')renderMore();if(v==='books')renderBooks();if(v==='book'&&!renderBook()){location.hash='books';return}if(v==='mind')renderMind();if(v==='settings')renderUi();if(v==='calc')renderCalcV();if(v==='jour')renderJour();if(v==='dash')renderDash();if(v==='books'||v==='today')paintRead();
+ if(v==='ins'&&!renderIns()){location.hash='books';return}if(v==='strong')renderStrong();if(v==='habits')renderHabits();if(v==='tasks')renderTasks();if(v==='news')renderNews();if(v==='market')renderMarket();if(v==='money')renderMoney();if(v==='grow')renderGrow();if(v==='scr')renderScr();if(v==='ideas')renderIdeas();if(v==='train')renderTrain();if(v==='settings')renderSettings();if(v==='more')renderMore();if(v==='books')renderBooks();if(v==='book'&&!renderBook()){location.hash='books';return}if(v==='mind')renderMind();if(v==='settings')renderUi();if(v==='calc')renderCalcV();if(v==='jour')renderJour();if(v==='dash')renderDash();if(v==='books'||v==='today')paintRead();
 
  if(cur!==v)window.scrollTo(0,0);cur=v}
 function renderAll(){const v=cur;
