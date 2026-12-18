@@ -28,7 +28,7 @@ CHARTS = [  # mini charts on the market screen
     ('CL=F', 'Нефть WTI', 'NYMEX:CL1!'), ('^TNX', 'Доходность 10Y', 'TVC:US10Y'), ('BTC-USD', 'Bitcoin', 'BITSTAMP:BTCUSD'),
 ]
 FRED = [  # id, label, kind
-    ('CPIAUCSL', 'Инфляция CPI', 'yoy'), ('DFEDTARU', 'Ставка ФРС', 'level'), ('PAYEMS', 'Рабочие места · NFP', 'diff'),
+    ('CPIAUCNS', 'Инфляция CPI', 'yoy'), ('DFEDTARU', 'Ставка ФРС', 'level'), ('PAYEMS', 'Рабочие места · NFP', 'diff'),
     ('UNRATE', 'Безработица', 'level'), ('ICSA', 'Заявки на пособие', 'k'), ('A191RL1Q225SBEA', 'ВВП США', 'level'),
 ]
 
@@ -166,7 +166,7 @@ def fred(series):
     return fallback(series)
 
 
-BLS = {'CPIAUCSL': 'CUSR0000SA0', 'CPILFESL': 'CUSR0000SA0L1E', 'PAYEMS': 'CES0000000001', 'UNRATE': 'LNS14000000'}
+BLS = {'CPIAUCNS': 'CUUR0000SA0', 'CPILFENS': 'CUUR0000SA0L1E', 'PAYEMS': 'CES0000000001', 'UNRATE': 'LNS14000000'}
 
 
 def fallback(series):
@@ -210,9 +210,9 @@ def macro():
                 unit = '%'
             item = {'id': sid, 'n': label, 'v': r(v, 2), 'prev': r(p, 2), 'unit': unit, 'date': d.date.iloc[-1],
                     'url': f'https://fred.stlouisfed.org/series/{sid}'}
-            if sid == 'CPIAUCSL':
+            if sid == 'CPIAUCNS':
                 try:
-                    cc = fred('CPILFESL')
+                    cc = fred('CPILFENS')
                     item['core'] = r((cc.v.iloc[-1] / cc.v.iloc[-13] - 1) * 100, 2)
                 except Exception:
                     pass
