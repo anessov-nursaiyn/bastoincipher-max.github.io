@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script src="i18n.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="cloud.js"></script>
 <meta charset="utf-8">
@@ -1346,7 +1347,7 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
   </div>
   <p class="note">Депозит и риск подставляются в калькулятор сделки по умолчанию.</p>
   <h2>Язык</h2>
-  <div class="row2"><div><label class="f" for="lang">Язык уроков</label><select class="in" id="lang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></div><div><label class="f">Язык интерфейса</label><div class="in" style="display:flex;align-items:center">Русский</div></div></div>
+  <div class="row2"><div><label class="f" for="lang">Язык уроков</label><select class="in" id="lang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></div><div><label class="f" for="uiLang">Язык интерфейса</label><select class="in" id="uiLang" data-noi18n><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select></div></div>
   <h2>Брокерские счета</h2><p class="note">Если у вас несколько брокерских счетов, заведите каждый отдельно. Переключайте счёт кнопкой 🏦 вверху.</p>
   <div id="pfList"></div>
   <div class="row2" style="align-items:end"><div><label class="f" for="pfNew">Новый счёт</label><input class="in" id="pfNew" placeholder="Например: Freedom · Долгосрок"></div><button class="btn ghost" type="button" id="pfAdd">Добавить</button></div>
