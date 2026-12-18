@@ -27,6 +27,14 @@ jobs:
       - name: Screener
         continue-on-error: true
         run: python scripts/screener.py
+      - name: Company cards
+        continue-on-error: true
+        run: |
+          pip install --quiet anthropic
+          python scripts/companies.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COMPANY_MODEL: ${{ vars.COMPANY_MODEL }}
       - name: Commit data
         run: |
           git config user.name "bastion-bot"
