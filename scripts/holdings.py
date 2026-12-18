@@ -12,7 +12,20 @@ sys.path.insert(0, os.path.dirname(__file__))
 from market import SECTORS, THEMES  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'data', 'holdings.json')
-SKIP = {'GLD', 'RSP'}
+SKIP = set()
+# ETFs that hold no stocks (or too many equal weights): show a related stock ETF instead, with a note
+PROXY = {
+    'GLD': ('GDX', 'GLD хранит физическое золото, а не акции. Ниже — сильнейшие золотодобытчики из ETF GDX.'),
+    'RSP': ('SPY', 'RSP держит все 500 акций S&P 500 почти поровну. Ниже — сильнейшие из крупнейших компаний S&P 500.'),
+}
+# Yahoo gives few or no holdings for these: add the theme's main US-listed companies
+FALLBACK = {
+    'COPX': ['FCX', 'SCCO', 'TECK', 'HBM', 'ERO', 'BHP', 'RIO', 'TGB', 'IE', 'CMMC'],
+    'URA': ['CCJ', 'NXE', 'UEC', 'DNN', 'UUUU', 'LEU', 'URG', 'EU', 'BWXT', 'SMR'],
+    'BOTZ': ['NVDA', 'ISRG', 'ABBNY', 'FANUY', 'TER', 'CGNX', 'ROK', 'PATH', 'DT', 'KEYS'],
+    'TAN': ['FSLR', 'ENPH', 'NXT', 'RUN', 'SEDG', 'ARRY', 'SHLS', 'CSIQ', 'JKS', 'MAXN'],
+    'GDX': ['NEM', 'AEM', 'WPM', 'B', 'FNV', 'KGC', 'AU', 'GFI', 'RGLD', 'AGI'],
+}
 
 
 def r(x, n=1):
@@ -45,7 +58,16 @@ def holdings(t):
 
 def main():
     etfs = {t: n for t, n in {**SECTORS, **THEMES}.items() if t not in SKIP}
-    H = {t: holdings(t) for t in etfs}
+    H, NOTE = {}, {}
+    for t in etfs:
+        src = PROXY[t][0] if t in PROXY else t
+        lst = holdings(src)
+        if src in FALLBACK:
+            have = {h['t'] for h in lst}
+            lst += [{'t': x, 'n': x, 'w': None, 'fb': 1} for x in FALLBACK[src] if x not in have]
+        H[t] = lst
+        if t in PROXY:
+            NOTE[t] = PROXY[t][1]
     syms = sorted({h['t'] for v in H.values() for h in v} | {'SPY'})
     px = yf.download(syms, period='1y', interval='1d', auto_adjust=True, progress=False, threads=False)['Close']
     if isinstance(px, pd.Series):
@@ -66,13 +88,27 @@ def main():
                     'sc': r(0.5 * (m3 or 0) + 0.3 * (m1 or 0) + 0.2 * (w1 or 0))}
     out = {}
     for t, lst in H.items():
-        rows = [{**h, **stats[h['t']]} for h in lst if h['t'] in stats]
+        rows = [{**h, **stats[h['t']]} for h in lst if h['t'] in stats and not h.get('fb')]
+        if len(rows) < 8:
+            extra = [{**h, **stats[h['t']]} for h in lst if h['t'] in stats and h.get('fb')]
+            rows += extra[:10 - len(rows)]
+            if extra and t not in NOTE:
+                NOTE[t] = 'Yahoo даёт неполный состав этого ETF, поэтому список дополнен главными компаниями темы (без доли).'
+        for x in rows:
+            x.pop('fb', None)
         rows.sort(key=lambda x: -(x['sc'] or -999))
         if rows:
             out[t] = rows
+    for rows in out.values():
+        for h in rows:
+            if h['n'] == h['t']:
+                try:
+                    h['n'] = yf.Ticker(h['t']).info.get('shortName') or h['t']
+                except Exception:  # noqa: BLE001
+                    pass
     data = {'v': 1, 'asOf': str(spy.index[-1].date()),
             'generatedAt': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-            'source': 'Yahoo Finance · расчёт Bastion Cipher', 'etf': out}
+            'source': 'Yahoo Finance · расчёт Bastion Cipher', 'etf': out, 'note': NOTE}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
