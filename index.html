@@ -916,6 +916,12 @@ h2{font:600 17px/1.25 Onest,sans-serif!important;letter-spacing:-.01em}
 body.homepf #v-fort .pfh{display:block;margin:22px 2px 10px}
 body.homepf #fValL,body.homepf #fVal,body.homepf #fChg,body.homepf #pk{display:none!important}
 body.homepf #v-fort{margin-top:0}
+#gRow{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 12px}
+#gRow>*{margin:0!important;min-width:0}
+#gRow #tRule .rule{height:100%;margin:0!important;width:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+@media(min-width:700px){#gRow{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+@media(min-width:700px){#gRow #tRule .rule b{font-size:16px}}
+@media(max-width:999px){.tabs nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 </style>
 <style id="topnav">
 /* ===== TOP NAV + mobile tidy (2026-12-18) ===== */
@@ -1875,7 +1881,7 @@ function renderToday(){
  const AR=RULES.concat((S.myrules||[]).map(x=>[x.t,x.src?'Из книги «'+x.src+'»':'Ваше правило','']));const r=AR[Math.floor(pd(today())/864e5)%AR.length];
  $('tRule').innerHTML=`<button class="rule" type="button" data-fold="${r[2]}"><span class="lab">Правило дня</span><b>${esc(r[0])}</b></button>`;
  const tv=totals(),c=cashOf();$('tVal').textContent=money(tv.val+(c&&c>0?c:0),0);$('tChg').innerHTML=`<span class="${cls(tv.pl)}">${money(tv.pl,0)} ${tv.inv?'('+pct(tv.pl/tv.inv*100)+')':''}</span> <span class="note">нереализованный P&L</span>`;
- window.__goal&&window.__goal({S,save:saveMeta,val:tv.val+(c&&c>0?c:0)});$('tKpi').innerHTML=`<div><span>В позициях</span><b>${money(tv.val,0)}</b></div><div><span>Свободно</span><b>${c==null?'—':money(c,0)}</b></div><div><span>Реализовано</span><b class="${cls(tv.rl)}">${money(tv.rl,0)}</b></div>`;
+ window.__goal&&window.__goal({S,save:saveMeta,val:tv.val+(c&&c>0?c:0)});{const g=$('tGoal'),r=$('tRule');if(g&&r&&r.parentNode.id!=='gRow'){let w=$('gRow');if(!w){w=document.createElement('div');w.id='gRow'}g.parentNode.insertBefore(w,g);w.append(g,r)}}$('tKpi').innerHTML=`<div><span>В позициях</span><b>${money(tv.val,0)}</b></div><div><span>Свободно</span><b>${c==null?'—':money(c,0)}</b></div><div><span>Реализовано</span><b class="${cls(tv.rl)}">${money(tv.rl,0)}</b></div>`;
  const dow=new Date().getDay();
  if(dow===0||dow===6){const k=wkey(),done=S.sunday[k]||[];const items=[['ev','Записал события следующей недели'],['ph','Обновил фазы в Списке'],['px','Обновил цены открытых позиций'],['mi','Посмотрел аналитику и сделал один вывод']];
   $('tSunday').innerHTML=`<h2>Обзор недели <small>${done.length}/4</small></h2><div class="check">${items.map(([k2,n])=>`<label><input type="checkbox" data-sun="${k2}" ${done.includes(k2)?'checked':''}> ${n}</label>`).join('')}</div>`}
