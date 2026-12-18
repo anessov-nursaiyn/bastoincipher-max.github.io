@@ -42,6 +42,9 @@ a{color:var(--cob)}
 @media(max-width:430px){.acc b{display:none}.acc{padding:6px 10px;gap:5px}.acc i{font-size:14px}}
 #accSet{text-decoration:none;width:100%;justify-content:center;display:flex;align-items:center}
 .accl{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.accw{display:flex;gap:6px;align-items:stretch}.accw .acci{flex:1;min-width:0}
+.acced{flex:none;width:46px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font-size:17px;cursor:pointer}
+.accf{border:1px solid #3056D3;border-radius:14px;padding:12px;background:var(--card)}
 .acci{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;cursor:pointer;font:inherit}
 .acci.on{border-color:#3056D3;box-shadow:0 0 0 2px color-mix(in srgb,#3056D3 22%,transparent)}
 .acci .ab{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font:700 14px/1 var(--uf),sans-serif}
@@ -830,6 +833,16 @@ h2{font:600 17px/1.25 Onest,sans-serif!important;letter-spacing:-.01em}
 .scrtop{display:flex;gap:8px;align-items:center;margin:0 0 8px}
 
 </style>
+<style id="brandbig">
+#vTitle,.top .word small{display:none!important}
+.top .topin{min-height:52px}
+.top #logoTop svg{width:40px!important;height:40px!important;filter:drop-shadow(0 4px 10px rgba(67,56,202,.28))}
+.top .word{font-family:Manrope,Onest,sans-serif!important;font-weight:800!important;font-size:21px!important;letter-spacing:.07em!important;line-height:1!important;background:linear-gradient(90deg,#16161A 0%,#2B2A6B 60%,#4338CA 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+@media(min-width:1000px){.top .topin{min-height:60px}.top #logoTop svg{width:50px!important;height:50px!important}.top .word{font-size:27px!important;letter-spacing:.08em!important}}
+@media(max-width:999px){.top .word{font-size:18px!important;letter-spacing:.04em!important;overflow:visible!important}.top #logoTop svg{width:36px!important;height:36px!important}.top .acc span{max-width:64px;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:380px){.top #logoTop svg{width:30px!important;height:30px!important}.top .word{font-size:15.5px!important}}
+</style>
+
 <style id="topnav">
 /* ===== TOP NAV + mobile tidy (2026-12-18) ===== */
 .quick a{font-size:12px!important;letter-spacing:0!important;padding:0 4px!important}
@@ -866,7 +879,20 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
 }
 @media(min-width:1700px){main{zoom:1.25}}
 @media(min-width:1000px){main [id^="v-"]{max-width:none!important}}
+/* with big brand logo (brandbig) */
+@media(min-width:1000px){.tabs{left:400px!important;right:300px!important}.tabs nav{gap:0!important}.tabs a,.tabs a.dsk{padding:0 11px!important}}
+@media(min-width:1000px) and (max-width:1499px){.top .word{font-size:19px!important;letter-spacing:.06em!important}.top #logoTop svg{width:40px!important;height:40px!important}.tabs{left:300px!important;right:210px!important}.topin .acc span,.topin .acc b{display:none!important}.tabs a,.tabs a.dsk{padding:0 8px!important;font-size:14px!important}}
+@media(min-width:1000px) and (max-width:1499px){.top .word{font-size:22px!important}.tabs{left:340px!important}}
+@media(min-width:1000px) and (max-width:1279px){.top .word{display:none!important}.tabs{left:90px!important;right:200px!important}}
 
+</style>
+<style id="navgroups">
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.subnav a{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid var(--line,#E3E8EF);color:var(--mut);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.subnav a:hover{color:var(--ink)}
+.subnav a[aria-current=page]{background:var(--fill,#3056D3);border-color:transparent;color:#fff}
+@media(min-width:1000px){.tabs a[data-v=more]{display:none!important}.tabs a[data-v=market]{display:flex!important}a.back[href="#more"],a.back:has(+.subnav){display:none!important}}
+@media(max-width:999px){.tabs a[data-v=market]{display:none!important}}
 </style>
 </head>
 <body>
@@ -894,7 +920,6 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
     <div class="row2"><div><label class="f" for="eDate">Дата</label><input class="in" id="eDate" type="date"></div><div><label class="f" for="eImp">Важность</label><select class="in" id="eImp"><option value="high">Высокая (ФРС, CPI)</option><option value="mid">Средняя</option><option value="earn">Отчёт компании</option></select></div></div>
     <label class="f" for="eTxt">Событие</label><input class="in" id="eTxt" placeholder="Например: решение ФРС, отчёт NVDA">
     <div class="acts"><button class="btn ghost" type="button" id="eSave">Добавить</button></div>
-    <p class="note">События недели можно переписать из раздела «Что важно на неделе?» в Invest Academy.</p>
   </details>
   <div id="tRule"></div>
   <div id="tSunday"></div>
@@ -913,7 +938,6 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
     <div><label class="f" for="wSec">Сектор</label><select class="in" id="wSec"></select></div></div>
     <div class="acts"><button class="btn ghost" type="button" id="wAddBtn">Добавить в список</button></div>
   </div>
-  <p class="note" style="margin-top:16px">Полная карта секторов: <a href="https://swing-invest.app/#sectors" target="_blank" rel="noopener">Invest Academy ↗</a></p>
 </section>
 
 <section class="view" id="v-stock">
@@ -1301,8 +1325,6 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
   <label class="f">Тема</label>
   <div class="seg" id="uiTh"><button type="button" data-v="light">☀ Светлая</button><button type="button" data-v="dark">☾ Тёмная</button><button type="button" data-v="auto">◐ Авто</button></div>
   <p class="note" id="uiThN" style="margin:6px 0 0"></p>
-  <label class="f">Шрифт</label>
-  <div class="fonts" id="uiF"></div>
   <h2>Счёт</h2>
   <div class="row2">
     <div><label class="f" for="cur">Валюта</label><select class="in" id="cur"><option>USD</option><option>KZT</option><option>KGS</option><option>RUB</option><option>EUR</option></select></div>
@@ -1322,7 +1344,7 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
   <h2>Экспорт</h2>
   <div class="acts" style="margin-top:0"><button class="btn ghost" type="button" id="exp">Экспорт в CSV</button></div>
   <h2>Ссылки</h2>
-  <div class="ext"><a href="https://swing-invest.app/#digest" target="_blank" rel="noopener">Invest Academy: рынок сегодня ↗</a><a href="https://swing-invest.app/#calendar" target="_blank" rel="noopener">События недели ↗</a><a href="#brand">Бренд</a></div>
+  <div class="ext"><a href="#brand">Бренд</a></div>
 </section>
 
 <section class="view" id="v-brand">
@@ -1431,8 +1453,6 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
     <a href="#settings"><i>🗂</i><b>Счета и экспорт</b><span id="mPfs"></span><i>›</i></a>
     <a href="#brand"><i>◆</i><b>О приложении</b><span>Bastion Cipher</span><i>›</i></a>
   </div>
-  <h2>Ссылки</h2>
-  <div class="ext"><a href="https://swing-invest.app/#digest" target="_blank" rel="noopener">Invest Academy: рынок сегодня ↗</a><a href="https://swing-invest.app/#calendar" target="_blank" rel="noopener">События недели ↗</a></div>
 </section>
 
 <section class="view" id="v-books">
@@ -1492,6 +1512,7 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
 <div class="tabs"><nav id="nav">
   <a href="#today" data-v="today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Главная</a>
   <a href="#radar" data-v="radar"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Список</a>
+  <a href="#market" data-v="market" class="dsk"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-9"/></svg>Рынок</a>
   <a href="#gate" data-v="gate" class="gatebtn" aria-label="Новая сделка"><span><svg viewBox="0 0 24 24"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg></span>Сделка</a>
   <a href="#fort" data-v="fort"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg>Портфель</a>
   <a href="#tasks" data-v="tasks" class="dsk"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>Задачи</a>
@@ -1621,12 +1642,18 @@ function renderAcc(){const a=S.pf===ALLPF?{n:'Все счета'}:accOf(S.pf);$(
  document.querySelectorAll('.accsel').forEach(sel=>{const v=sel.value||tgtPf();sel.innerHTML=S.pfs.map(p=>`<option value="${esc(p.id)}">${esc(p.n)}${p.b?' — '+esc(p.b):''}</option>`).join('');sel.value=S.pfs.some(p=>p.id===v)?v:tgtPf()});
  const many=S.pfs.length>1;['fAccW','cAccW'].forEach(i=>{const w=$(i);if(w)w.hidden=!many});
  if($('accS').hidden)return;
- const row=(id,n,sub,col,ini)=>{const st=accStats(id);return `<button class="acci${S.pf===id?' on':''}" type="button" data-acc="${esc(id)}"><span class="ab" style="background:${col}">${ini}</span><span class="am"><b>${esc(n)}</b><small>${esc(sub)}${sub?' · ':''}${st.n} ${plN(st.n)}</small></span><span class="av">${money(st.val,0)}<small class="${cls(st.pl)}">${st.inv?pct(st.pl/st.inv*100):'—'}</small></span></button>`};
+ const row=(id,n,sub,col,ini)=>{const st=accStats(id);if(id!==ALLPF&&S.accEd===id){const p=accOf(id),nt=S.trades.filter(t=>pfOf(t)===id).length,canDel=S.pfs.length>1&&!nt;return `<div class="accf"><div class="row2"><div><label class="f" for="aeN">Название счёта</label><input class="in" id="aeN" value="${esc(p.n)}" placeholder="Например: Freedom · Долгосрок"></div><div><label class="f" for="aeB">Брокер</label><input class="in" id="aeB" list="brkL" value="${esc(p.b||'')}" placeholder="Freedom"></div></div><div class="row2"><div><label class="f" for="aeNo">Номер счёта</label><input class="in" id="aeNo" value="${esc(p.no||'')}" placeholder="4 цифры"></div><div></div></div><div class="acts" style="margin-top:6px"><button class="btn" type="button" data-aesave="${esc(id)}">Сохранить</button><button class="btn ghost" type="button" data-aecancel="1">Отмена</button>${canDel?`<button class="btn ghost" type="button" data-aedel="${esc(id)}">Удалить</button>`:''}</div></div>`}
+ return (id===ALLPF?'':'<div class="accw">')+`<button class="acci${S.pf===id?' on':''}" type="button" data-acc="${esc(id)}"><span class="ab" style="background:${col}">${ini}</span><span class="am"><b>${esc(n)}</b><small>${esc(sub)}${sub?' · ':''}${st.n} ${plN(st.n)}</small></span><span class="av">${money(st.val,0)}<small class="${cls(st.pl)}">${st.inv?pct(st.pl/st.inv*100):'—'}</small></span></button>`+(id===ALLPF?'':`<button class="acced" type="button" data-acced="${esc(id)}" aria-label="Переименовать счёт" title="Переименовать">✎</button></div>`)};
  $('accL').innerHTML=(many?row(ALLPF,'Все счета','сводно по '+S.pfs.length+' счетам','#1A2233','∑'):'')+S.pfs.map(p=>row(p.id,p.n,accSub(p),accCol(p.id),esc(String(p.b||p.n||'?').trim().slice(0,1).toUpperCase()))).join('')}
-$('accBtn').onclick=()=>{$('accS').hidden=false;renderAcc()};
+$('accBtn').onclick=()=>{S.accEd=null;$('accS').hidden=false;renderAcc()};
 $('accX').onclick=()=>{$('accS').hidden=true};
-$('accS').addEventListener('click',e=>{if(e.target===$('accS')){$('accS').hidden=true;return}const b=e.target.closest('[data-acc]');if(b){setAcc(b.dataset.acc);$('accS').hidden=true;toast('Счёт: '+(b.dataset.acc===ALLPF?'Все счета':accOf(b.dataset.acc).n))}});
+$('accS').addEventListener('click',e=>{if(e.target===$('accS')){$('accS').hidden=true;return}
+ const ed=e.target.closest('[data-acced]');if(ed){S.accEd=ed.dataset.acced;renderAcc();const i=$('aeN');if(i){i.focus();i.select()}return}
+ if(e.target.closest('[data-aecancel]')){S.accEd=null;renderAcc();return}
+ const sv=e.target.closest('[data-aesave]');if(sv){const p=S.pfs.find(x=>x.id===sv.dataset.aesave);const n=$('aeN').value.trim();if(!n){toast('Введите название счёта');return}if(p){p.n=n;p.b=$('aeB').value.trim();p.no=$('aeNo').value.trim()}S.accEd=null;saveMeta();renderAll();renderAcc();if(location.hash==='#settings')renderSettings();toast('Счёт сохранён');return}
+ const dl=e.target.closest('[data-aedel]');if(dl){const id=dl.dataset.aedel;S.pfs=S.pfs.filter(p=>p.id!==id);S.accEd=null;saveMeta();if(S.pf===id)setAcc(S.pfs[0].id);else renderAcc();toast('Счёт удалён');return}const b=e.target.closest('[data-acc]');if(b){setAcc(b.dataset.acc);$('accS').hidden=true;toast('Счёт: '+(b.dataset.acc===ALLPF?'Все счета':accOf(b.dataset.acc).n))}});
 $('accSet').onclick=()=>{$('accS').hidden=true};
+$('accS').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.accf')){e.preventDefault();const b=document.querySelector('[data-aesave]');if(b)b.click()}});
 $('anAdd').onclick=()=>{const b=$('anB').value.trim(),no=$('anNo').value.trim();let n=$('anN').value.trim()||b;if(!n){toast('Введите название или брокера');return}const id='p'+Date.now().toString(36);S.pfs.push({id,n,b,no});saveMeta();['anN','anB','anNo'].forEach(i=>$(i).value='');$('accNew').open=false;setAcc(id);toast('Счёт добавлен')};
 const PX=()=>S.px;
 const byDate=a=>a.slice().sort((x,y)=>(y.date+(y.ts||'')).localeCompare(x.date+(x.ts||'')));
@@ -1931,7 +1958,7 @@ function openStock(t){S.sel=t;const co=CO[t]||{},it=S.watch[t]||{t,s:co.s||'othe
  const f=it.f||{};$('sFund').innerHTML=FUND.map(([k,n])=>`<div><label class="f" for="f_${k}">${n}</label><input class="in" id="f_${k}" type="number" inputmode="decimal" step="any" value="${esc(f[k]??'')}"></div>`).join('');
  $('sUpd').textContent=f.upd?'Обновлено: '+fdate(f.upd):'Заполните показатели по ссылкам ниже. При сохранении записывается дата.';
  const sym=encodeURIComponent(t.replace('.','-').toLowerCase()),SYM=encodeURIComponent(t.replace('.','-'));
- $('sExt').innerHTML=`<a href="https://finviz.com/quote.ashx?t=${encodeURIComponent(t)}" target="_blank" rel="noopener">Finviz ↗</a><a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(t)}" target="_blank" rel="noopener">График TradingView ↗</a><a href="https://swing-invest.app/#analysis" target="_blank" rel="noopener">Анализ Invest Academy ↗</a><a href="https://stockanalysis.com/stocks/${sym}/statistics/" target="_blank" rel="noopener">Все показатели ↗</a><a href="https://stockanalysis.com/stocks/${sym}/financials/" target="_blank" rel="noopener">Финансовая отчётность ↗</a><a href="https://finance.yahoo.com/quote/${SYM}/" target="_blank" rel="noopener">Yahoo Finance ↗</a>`;
+ $('sExt').innerHTML=`<a href="https://finviz.com/quote.ashx?t=${encodeURIComponent(t)}" target="_blank" rel="noopener">Finviz ↗</a><a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(t)}" target="_blank" rel="noopener">График TradingView ↗</a><a href="https://stockanalysis.com/stocks/${sym}/statistics/" target="_blank" rel="noopener">Все показатели ↗</a><a href="https://stockanalysis.com/stocks/${sym}/financials/" target="_blank" rel="noopener">Финансовая отчётность ↗</a><a href="https://finance.yahoo.com/quote/${SYM}/" target="_blank" rel="noopener">Yahoo Finance ↗</a>`;
  stockGap()}
 function stockGap(){const p=+$('sPx').value,b=+$('sBuy').value,h=+$('sHigh').value;const a=[];
  if(p&&h)a.push(`Ниже максимума на ${((h-p)/h*100).toFixed(1)}%.`);
@@ -2248,7 +2275,7 @@ const tro=new ResizeObserver(()=>{if(TR&&location.hash==='#train')drawTrain()});
 
 /* ---------- SETTINGS ---------- */
 function renderSettings(){$('lang').value=LANG;$('cur').value=S.cur;$('limit').value=S.limit;$('setDep').value=S.depo;$('setRisk').value=S.risk;$('setLim').value=S.plim;
- $('pfList').innerHTML=S.pfs.map(p=>{const n=(real()?S.trades:[]).filter(t=>pfOf(t)===p.id).length;return `<div class="wi" style="cursor:default"><div><b>${esc(p.n)}</b><div class="nm">${p.b||p.no?esc(accSub(p))+' · ':''}${n} записей${p.id===S.pf?' · открыт':''}</div></div><div class="lv">${p.id!==S.pf?`<button class="mini" type="button" data-pfo="${esc(p.id)}">Открыть</button>`:''} ${p.id!=='main'&&!n?`<button class="mini" type="button" data-pfd="${esc(p.id)}">Удалить</button>`:''}</div></div>`}).join('')}
+ $('pfList').innerHTML=S.pfs.map(p=>{const n=(real()?S.trades:[]).filter(t=>pfOf(t)===p.id).length;return `<div class="wi" style="cursor:default"><div><b>${esc(p.n)}</b><div class="nm">${p.b||p.no?esc(accSub(p))+' · ':''}${n} записей${p.id===S.pf?' · открыт':''}</div></div><div class="lv"><button class="mini" type="button" data-pfe="${esc(p.id)}">✎ Изменить</button> ${p.id!==S.pf?`<button class="mini" type="button" data-pfo="${esc(p.id)}">Открыть</button>`:''} ${p.id!=='main'&&!n?`<button class="mini" type="button" data-pfd="${esc(p.id)}">Удалить</button>`:''}</div></div>`}).join('')}
 $('lang').onchange=e=>{try{localStorage.setItem('bc_lang',JSON.stringify(e.target.value))}catch(x){}location.reload()};
 $('cur').onchange=e=>{S.cur=e.target.value;saveMeta();renderAll()};
 $('limit').onchange=e=>{S.limit=e.target.value;saveMeta()};
@@ -2256,7 +2283,7 @@ $('setDep').onchange=e=>{S.depo=num(e.target.value);saveMeta()};
 $('setRisk').onchange=e=>{S.risk=num(e.target.value)||1;saveMeta()};
 $('setLim').onchange=e=>{S.plim=num(e.target.value)||15;saveMeta()};
 $('pfAdd').onclick=()=>{const n=$('pfNew').value.trim();if(!n){toast('Введите название счёта');return}const id='p'+Date.now().toString(36);S.pfs.push({id,n});saveMeta();$('pfNew').value='';toast('Счёт добавлен');setAcc(id);renderSettings()};
-$('pfList').addEventListener('click',e=>{const o=e.target.closest('[data-pfo]');if(o){setAcc(o.dataset.pfo);renderSettings();toast('Счёт переключён');return}
+$('pfList').addEventListener('click',e=>{const pe=e.target.closest('[data-pfe]');if(pe){S.accEd=pe.dataset.pfe;$('accS').hidden=false;renderAcc();const i=$('aeN');if(i){i.focus();i.select()}return}const o=e.target.closest('[data-pfo]');if(o){setAcc(o.dataset.pfo);renderSettings();toast('Счёт переключён');return}
  const d=e.target.closest('[data-pfd]');if(d){S.pfs=S.pfs.filter(p=>p.id!==d.dataset.pfd);saveMeta();if(S.pf===d.dataset.pfd)setAcc(S.pfs[0].id);renderSettings();renderAcc()}});
 $('exp').onclick=async()=>{const H=['date','side','ticker','price','qty','dip','mood','conf','grade','setup','stop','target','t2','t3','broke','pf','why'];
  const csv=[H.join(',')].concat(byDate(ALL()).map(t=>H.map(k=>{const v=k==='mood'?(MM[t.mood]||{}).n||'':k==='setup'?SETN[t.setup]||'':k==='pf'?(S.pfs.find(p=>p.id===pfOf(t))||{}).n||'':t[k]??'';return /[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v}).join(','))).join('\n');
@@ -2404,15 +2431,15 @@ const UIW={Manrope:'400;500;600;700;800'};
 let uiLoaded=new Set(['Inter']),uiAll=false;
 const fontHref=fs=>'https://fonts.googleapis.com/css2?'+fs.map(f=>'family='+f.replace(/ /g,'+')+':wght@'+(UIW[f]||'400;500;600;700;800')).join('&')+'&display=swap';
 function loadFont(f){if(uiLoaded.has(f))return;uiLoaded.add(f);const l=document.createElement('link');l.rel='stylesheet';l.href=fontHref([f]);document.head.appendChild(l)}
-function uiGet(){const u=LS.get('ui',{});return {th:['light','dark','auto'].includes(u.th)?u.th:'auto',f:u.fv===2&&UIF.some(x=>x[0]===u.f)?u.f:'Nunito',fv:u.fv}}
+function uiGet(){const u=LS.get('ui',{});return {th:['light','dark','auto'].includes(u.th)?u.th:'auto',f:'Nunito',fv:u.fv}}
 function applyUi(){const u=uiGet(),r=document.documentElement;if(u.th==='auto')r.removeAttribute('data-ui');else r.setAttribute('data-ui',u.th);
  loadFont(u.f);r.style.setProperty('--uf',`"${u.f}"`);
  const dark=u.th==='dark'||(u.th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#E9EDF3'}
 function renderUi(){const u=uiGet();setSeg('uiTh',u.th);$('uiThN').textContent=u.th==='auto'?'Авто: тема меняется вместе с телефоном или компьютером (днём светлая, ночью тёмная).':u.th==='dark'?'Тёмная: мягкий графитовый фон, не чисто чёрный.':'Светлая: тёплый бумажный фон вместо яркого белого.';
  if(!uiAll){uiAll=true;const need=UIF.map(x=>x[0]).filter(f=>!uiLoaded.has(f));need.forEach(f=>uiLoaded.add(f));if(need.length){const l=document.createElement('link');l.rel='stylesheet';l.href=fontHref(need);document.head.appendChild(l)}}
- $('uiF').innerHTML=UIF.map(([f,n,d],i)=>`<button type="button" data-f="${f}" aria-pressed="${u.f===f}" style="font-family:'${f}',sans-serif"><small>${i+1}. ${n}</small><b>14 738 $</b><span>${d}. Ақша, қор нарығы</span></button>`).join('')}
+if($('uiF')) $('uiF').innerHTML=UIF.map(([f,n,d],i)=>`<button type="button" data-f="${f}" aria-pressed="${u.f===f}" style="font-family:'${f}',sans-serif"><small>${i+1}. ${n}</small><b>14 738 $</b><span>${d}. Ақша, қор нарығы</span></button>`).join('')}
 $('uiTh').onclick=e=>{const b=e.target.closest('button');if(!b)return;LS.set('ui',Object.assign(uiGet(),{th:b.dataset.v}));applyUi();renderUi()};
-$('uiF').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;LS.set('ui',Object.assign(uiGet(),{f:b.dataset.f,fv:2}));applyUi();renderUi();toast('Шрифт: '+b.dataset.f)};
+if($('uiF'))$('uiF').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;LS.set('ui',Object.assign(uiGet(),{f:b.dataset.f,fv:2}));applyUi();renderUi();toast('Шрифт: '+b.dataset.f)};
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyUi)}catch(e){}
 applyUi();
 
@@ -3113,11 +3140,13 @@ $('nwList').addEventListener('click',e=>{const b=e.target.closest('[data-nwdel]'
 /* ---------- ROUTING ---------- */
 const VIEWS=['today','radar','stock','gate','fort','pos','add','learn','folder','lesson','train','settings','brand','more','books','book','mind','calc','jour','dash','strong','news','ins','habits','tasks','market','money','scr'];
 const ALIAS={journal:['fort','log'],portfolio:['fort','map'],insights:['fort','mirror'],watch:['radar']};
-const TITLE={scr:'Скринер',market:'Рынок',money:'Деньги',ins:'Книги',today:'Главная',radar:'Список',stock:'Список',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи'};
-const NAVOF={scr:'more',market:'today',money:'more',ins:'more',stock:'radar',pos:'fort',add:'fort',learn:'more',folder:'more',lesson:'more',train:'more',settings:'more',brand:'more',books:'more',book:'more',mind:'more',calc:'more',jour:'fort',dash:'today',strong:'radar',news:'more',tasks:'more'};
+const TITLE={market:'Рынок',money:'Деньги',ins:'Книги',today:'Главная',radar:'Список',stock:'Список',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи'};
+const NAVOF={market:'market',money:'market',ins:'books',stock:'radar',pos:'fort',add:'fort',learn:'learn',folder:'learn',lesson:'learn',train:'learn',settings:'more',brand:'more',books:'books',book:'books',mind:'books',calc:'gate',jour:'fort',dash:'today',strong:'market',news:'market',tasks:'tasks'};
+const SUBG=[[['market','Рынок сегодня'],['money','Куда идут деньги'],['strong','Сильные компании'],['news','Новости']],[['gate','Сделка'],['calc','Калькулятор позиции']],[['learn','Уроки'],['train','Тренажёр входа']],[['settings','Настройки'],['brand','О приложении']]];
+function subnav(v){document.querySelectorAll('.subnav').forEach(e=>e.remove());const g=SUBG.find(g=>g.some(x=>x[0]===v));if(!g)return;const sec=$('v-'+v);if(!sec)return;const d=document.createElement('div');d.className='subnav';d.innerHTML=g.map(([k,n])=>`<a href="#${k}"${k===v?' aria-current="page"':''}>${n}</a>`).join('');const b=sec.querySelector(':scope > a.back');if(b)b.after(d);else sec.prepend(d)}
 let cur='';
 function route(){let v=location.hash.slice(1);if(ALIAS[v]){const a=ALIAS[v];if(a[1])S.fseg=a[1];history.replaceState(null,'','#'+a[0]);v=a[0]}if(!VIEWS.includes(v))v='today';
- VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));$('vTitle').textContent=TITLE[v];
+ VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));$('vTitle').textContent=TITLE[v];subnav(v);
  const DNAV={ins:'books',book:'books',mind:'books',folder:'learn',lesson:'learn'};document.querySelectorAll('#nav a').forEach(a=>(a.dataset.v===(NAVOF[v]||v)||a.dataset.v===v||a.dataset.v===DNAV[v])?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v!=='add'){S.edit=null;S.prefill=null}
  if(v==='add')openForm();
