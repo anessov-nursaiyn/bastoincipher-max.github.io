@@ -23,3 +23,6 @@ revoke all on public.tg_links from anon, authenticated;
 grant select, delete on public.tg_links to authenticated;
 grant insert (code, prefs, updated_at) on public.tg_links to authenticated;
 grant update (code, prefs, updated_at) on public.tg_links to authenticated;
+-- new Supabase projects don't auto-grant new tables to service_role (the bot uses it)
+grant select, insert, update, delete on public.tg_links to service_role;
+grant select on public.docs to service_role;

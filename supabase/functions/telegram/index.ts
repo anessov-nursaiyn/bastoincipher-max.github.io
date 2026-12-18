@@ -73,11 +73,12 @@ async function onUpdate(u: any) {
   if (text.startsWith("/start")) {
     const code = text.split(/\s+/)[1] ?? "";
     if (!/^[a-zA-Z0-9_-]{12,64}$/.test(code)) {
-      await send(chat, `👋 Это бот <b>BASTION CIPHER</b>.\nЧтобы подключить уведомления, откройте сайт → Настройки → <b>Telegram</b> → «Подключить».\n${SITE}/#settings`);
+      await send(chat, `👋 Это бот <b>BASTION CIPHER</b>.\n\nЧтобы получать уведомления:\n1. Откройте сайт → Настройки → <b>Telegram</b>\n2. Нажмите «Подключить Telegram»\n3. Здесь откроется бот, нажмите «Start»\n\nПросто написать /start недостаточно: сайт передаёт боту ваш личный код.\n${SITE}/#settings`);
       return;
     }
-    const { data: row } = await admin.from("tg_links").select("user_id").eq("code", code).maybeSingle();
-    if (!row) { await send(chat, "Ссылка устарела. Нажмите «Подключить» на сайте ещё раз."); return; }
+    const { data: row, error } = await admin.from("tg_links").select("user_id").eq("code", code).maybeSingle();
+    if (error) { console.error("tg_links lookup", error); await send(chat, "⚠️ Ошибка сервера, попробуйте через минуту."); return; }
+    if (!row) { await send(chat, `Ссылка устарела. Откройте сайт → Настройки → Telegram и нажмите «Подключить Telegram» ещё раз (не пишите /start вручную).\n${SITE}/#settings`); return; }
     await admin.from("tg_links").update({ chat_id: chat, tg_name: name, code: null, linked_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("user_id", row.user_id);
     await send(chat, `✅ <b>Подключено${name ? ": " + esc(name) : ""}</b>\nУведомления BASTION CIPHER будут приходить сюда. Что присылать, выбирается на сайте: Настройки → Telegram.`);
     return;
