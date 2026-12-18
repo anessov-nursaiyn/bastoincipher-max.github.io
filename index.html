@@ -691,6 +691,12 @@ h1{font-weight:800}h2{font-weight:800}
 .wddl .wnew{padding:4px 8px 0}
 
 </style>
+<style id="fndchk">
+#gFnd{margin-top:14px}
+.fndf{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.35}
+.fndl{display:flex;flex-direction:column;gap:6px}
+.fndi span{display:flex;flex-direction:column;gap:2px}.fndi span b{font-size:14px}.fndi span small{font-size:12.5px;color:var(--mut);font-weight:500}
+</style>
 <style id="glass">
 @import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap');
 /* ===== GLASS «Стекло» (2026-12-18): misty background, frosted cards, Onest, KPI tiles, floating tab bar ===== */
@@ -2036,7 +2042,7 @@ $('v-gate').addEventListener('click',e=>{
 $('gAdv').onclick=()=>{if(!G)G=newGate();const q=gq();S.edit=null;S.prefill={side:'buy',ticker:G.tk,date:G.date||today(),price:G.in,qty:q||'',dip:G.dip,stop:G.stop,target:G.t1,t2:G.t2,t3:G.t3,mood:G.mood,conf:G.conf,why:G.why,grade:G.grade,setup:G.setup,shot:G.shot||null,chart:G.chart||null};location.hash='add'};
 $('gSave').onclick=async()=>{const c=calc(),q=gq();if(!G.tk||!/^[A-Z0-9.\-]{1,10}$/.test(G.tk)){toast('Введите тикер');$('gTk').focus();return}if(!c.ok){toast(c.msg);(+G.in>0?$('gStop'):$('gIn')).focus();return}if(!(q>0)){toast('Количество 0: приблизьте стоп или измените риск');$('gQty').focus();return}
  const miss=SEALS.filter(([k])=>!G.seals.includes(k)).map(([k,n])=>k==='loss'?'принятие убытка':n.split('.')[0].toLowerCase());
- const t={id:uid8(),ts:new Date().toISOString(),side:'buy',ticker:G.tk,date:G.date||today(),price:+G.in,qty:q,dip:num(G.dip),mood:G.mood,conf:G.conf,why:String(G.why).trim(),target:num(G.t1),t2:num(G.t2),t3:num(G.t3),stop:+G.stop,setup:G.setup,grade:G.grade,ck:G.seals.slice(),wt:(G.wt||[]).slice(),pre:(G.pre||[]).slice(),prn:(G.pre||[]).length,checks:G.seals.length,broke:miss.length?'Пропущено: '+miss.join(', '):'',pf:tgtPf(),risk:+(q*c.per).toFixed(2),shot:G.shot||null,chart:G.chart||null};
+ const t={id:uid8(),ts:new Date().toISOString(),side:'buy',ticker:G.tk,date:G.date||today(),price:+G.in,qty:q,dip:num(G.dip),mood:G.mood,conf:G.conf,why:String(G.why).trim(),target:num(G.t1),t2:num(G.t2),t3:num(G.t3),stop:+G.stop,setup:G.setup,grade:G.grade,ck:G.seals.slice(),wt:(G.wt||[]).slice(),pre:(G.pre||[]).slice(),prn:(G.pre||[]).length,fnd:(G.fnd||[]).slice(),fndn:(G.fnd||[]).length,checks:G.seals.length,broke:miss.length?'Пропущено: '+miss.join(', '):'',pf:tgtPf(),risk:+(q*c.per).toFixed(2),shot:G.shot||null,chart:G.chart||null};
  if(!S.px[t.ticker]){S.px[t.ticker]=t.price;saveMeta()}
  await saveTrade(t);LS.set('gdraft',null);G=null;toast(miss.length?'Сохранено, но не все пункты отмечены':'Сделка записана в журнал');S.pos=t.ticker;location.hash='pos'};
 
@@ -3198,6 +3204,27 @@ function mount(){var note=document.getElementById('gSealNote');if(!note)return;i
  paint()}
 window.__prePaint=mount;
 document.addEventListener('input',function(e){if(e.target&&/^g(In|Stop|T1)$/.test(e.target.id))paint()});
+if(document.readyState!='loading')mount();else document.addEventListener('DOMContentLoaded',mount);
+})();
+</script>
+<script id="fndchkjs">
+(function(){
+var F=[['beat','Отчёт лучше ожиданий','EPS и выручка выше прогноза аналитиков (beat)'],
+ ['grow','Выручка растёт быстро','+20% и больше г/г, рост ускоряется'],
+ ['guid','Прогноз повышен','Компания подняла guidance на год/квартал'],
+ ['cash','Сильные деньги','FCF плюс, долг низкий, buyback или дивиденд'],
+ ['val','Купить дёшево','Просадка от хая / P/E ниже обычного / таргет выше цены'],
+ ['cat','Большая тема или катализатор','AI, новый продукт, крупный контракт, лидер сектора']];
+var N=F.length;
+function verdict(n){if(n>=5)return ['ok','Сильная компания — можно покупать'];if(n>=3)return ['mid','Средне — уменьшить размер'];return ['no','Слабо — не покупать, ждать']}
+function paint(){var box=document.getElementById('gFnd'),G=window.__pg;if(!box||!G)return;if(!Array.isArray(G.fnd))G.fnd=[];var p=G.fnd,n=p.length,v=verdict(n);
+ var h='<div class="prehd"><div><b>Фундаментал проверка</b><span>'+n+' из '+N+'</span></div><div class="prebar"><i style="width:'+(n/N*100)+'%"></i></div><div class="prev '+v[0]+'">'+v[1]+'</div><div class="fndf">Формула: отчёт хороший, рост есть, прогноз поднят, деньги сильные, а акция подешевела.</div></div><div class="fndl">';
+ F.forEach(function(x,i){h+='<label class="seal prei fndi"><input type="checkbox" data-fnd="'+x[0]+'"'+(p.indexOf(x[0])>=0?' checked':'')+'><i>✓</i><span><b>'+(i+1)+'. '+x[1]+'</b><small>'+x[2]+'</small></span></label>'});
+ box.innerHTML=h+'</div>'}
+function mount(){var note=document.getElementById('gSealNote');if(!note)return;if(!document.getElementById('gFnd')){var d=document.createElement('div');d.id='gFnd';note.parentNode.insertBefore(d,note.nextSibling);
+  d.addEventListener('change',function(e){var k=e.target&&e.target.dataset&&e.target.dataset.fnd,G=window.__pg;if(!k||!G)return;if(!Array.isArray(G.fnd))G.fnd=[];var i=G.fnd.indexOf(k);if(e.target.checked){if(i<0)G.fnd.push(k)}else if(i>=0)G.fnd.splice(i,1);paint()})}
+ paint()}
+var prev=window.__prePaint;window.__prePaint=function(){prev&&prev();mount()};
 if(document.readyState!='loading')mount();else document.addEventListener('DOMContentLoaded',mount);
 })();
 </script>
