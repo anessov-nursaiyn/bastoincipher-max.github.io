@@ -1,0 +1,38 @@
+name: Telegram notifications
+on:
+  workflow_run:
+    workflows: ['Market data']
+    types: [completed]
+  schedule:
+    - cron: '0 14 * * 0'   # Sunday 19:00 Almaty: week ahead
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'morning | close | week (empty = by time)'
+        required: false
+permissions:
+  contents: write
+concurrency: notify
+jobs:
+  notify:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet yfinance pandas
+      - run: python scripts/notify.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          NOTIFY_KIND: ${{ github.event.inputs.kind }}
+      - name: Save state
+        run: |
+          git config user.name "bastion-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/notify-state.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Notify state $(date -u +%F)"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main
