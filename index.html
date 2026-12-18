@@ -665,6 +665,18 @@ h1{font-weight:800}h2{font-weight:800}
 .tkCh{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800;color:var(--mut);padding:2px 4px 8px;border:0;background:none;width:100%;font-family:inherit;text-align:left}
 .tkCh b{color:var(--ink)}.tkChT{display:flex;align-items:center;gap:4px;min-width:0}.tkChT b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tkRn{border:0;background:none;color:var(--mut);font:inherit;font-size:13px;padding:2px 6px;border-radius:8px;cursor:pointer;opacity:.55}.tkRn:hover,.tkRn:focus-visible{opacity:1;background:rgba(48,86,211,.08);color:#3056D3}.tkChIn{font:inherit;font-size:14px;font-weight:800;color:var(--ink);border:1.5px solid #3056D3;border-radius:10px;padding:4px 8px;width:100%;min-width:0;background:#fff;outline:0}.tkCN{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:4px}.tkCN .in{margin:0}@media(min-width:1000px){.tkCN{grid-template-columns:repeat(4,minmax(0,1fr))}}.tkCh .w{color:#B45309}
 .tkList{display:grid;gap:10px;min-height:8px}
+#tkCols .tkCol{border-top:5px solid var(--cc,#4F46E5)!important;background:color-mix(in srgb,var(--cc,#4F46E5) 13%,rgba(255,255,255,.4))!important;padding:10px 10px 8px!important;margin-bottom:4px}
+.tkCh b{color:var(--cc,var(--ink))!important}
+.tkCc{flex:none;width:14px;height:14px;border-radius:50%;background:var(--cc);border:2px solid #fff;box-shadow:0 0 0 1px var(--cc);padding:0;margin-right:4px;cursor:pointer;display:inline-block}
+#tkCols .tkc{border-left:4px solid var(--cc)!important}
+.tkDt{position:relative;display:inline-flex;align-items:center;gap:3px;cursor:pointer;border-radius:8px;padding:0 4px;margin:0 -4px}.tkDt:hover{background:rgba(79,70,229,.08)}
+.tkDtIn{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;border:0;padding:0}
+.tkDtIn::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.tkAddD{flex:none;width:170px;border-radius:999px}
+@media(max-width:600px){.tkAdd{flex-wrap:wrap}.tkAdd #tkAdd{flex:1 1 100%}.tkAddD{flex:1}}
+.tkColAdd{border:2px dashed #B9C1D6;background:rgba(255,255,255,.3);border-radius:20px;color:#4F46E5;font:800 14px var(--uf),sans-serif;cursor:pointer;min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px}
+.tkColAdd b{font-size:24px;line-height:1}
+@media(min-width:1000px){.tkCols{overflow-x:auto;padding-bottom:6px}.tkColAdd{min-height:300px;flex-direction:column}.tkColAdd span{writing-mode:vertical-rl;font-size:12px}}
 .tkc{display:flex;align-items:flex-start;gap:10px;background:#E9EDF3;border-radius:16px;padding:11px 12px;box-shadow:5px 5px 12px #C9D0DB,-5px -5px 12px #fff;cursor:pointer}
 .tkc.drag{opacity:.4}.tkc:focus-visible{outline:2px solid #4F46E5;outline-offset:2px}
 .tkDn{flex:none;width:26px;height:26px;margin-top:1px;border:0;border-radius:50%;background:#E9EDF3;box-shadow:inset 2px 2px 4px #C2C9D5,inset -2px -2px 4px #fff;cursor:pointer;color:transparent;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center}
@@ -1460,7 +1472,7 @@ a.t[data-co]{color:inherit;text-decoration:none;border-bottom:1px dashed current
   </div>
   <div id="tkMain" hidden>
     <div id="tkHead"></div>
-    <form class="tkAdd" id="tkAddF"><label for="tkAdd" class="sr">Новая задача</label><input class="in" id="tkAdd" maxlength="140" autocomplete="off" placeholder="Новая задача: ответить на отзывы завтра"><button class="tkPlus" type="submit" aria-label="Добавить задачу">+</button></form>
+    <form class="tkAdd" id="tkAddF"><label for="tkAdd" class="sr">Новая задача</label><input class="in" id="tkAdd" maxlength="140" autocomplete="off" placeholder="Новая задача: ответить на отзывы завтра"><label class="sr" for="tkAddD">Дата</label><input class="in tkAddD" type="date" id="tkAddD" title="Дата задачи"><button class="tkPlus" type="submit" aria-label="Добавить задачу">+</button></form>
     <p class="note tkHint" id="tkHint">Можно сразу написать срок: «сегодня», «завтра», «пт», «20.12». «!» — важно. «каждый пн» — повтор.</p>
     <div class="tkCols" id="tkCols"></div>
     <button class="btn ghost tkArchB" type="button" id="tkArchB"></button>
@@ -3292,9 +3304,15 @@ const TK_WD={пн:1,понедельник:1,вт:2,вторник:2,ср:3,ср
 const MONS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],WDS=['вс','пн','вт','ср','чт','пт','сб'];
 const tkB=()=>Array.isArray(S.kbb)?S.kbb:[];
 const TK_DEF=Object.fromEntries(TK_ST);
-function tkCN(k,bid){const b=bid&&bid!=='all'?tkBoard(bid):null,g=S.kbc&&typeof S.kbc==='object'?S.kbc:{};return (b&&b.cn&&b.cn[k])||g[k]||TK_DEF[k]}
+function tkXC(bid){if(bid&&bid!=='all'){const b=tkBoard(bid);return (b&&Array.isArray(b.xc)?b.xc:[])}const o=[],seen=new Set();for(const b of tkB())for(const c of (b.xc||[]))if(!seen.has(c.k)){seen.add(c.k);o.push(c)}return o}
+function tkColsOf(bid){return [...TK_ST.slice(0,3),...tkXC(bid).map(c=>[c.k,c.n]),TK_ST[3]]}
+const TK_CC={todo:'#4F46E5',doing:'#0F8B8D',wait:'#B7791F',done:'#1B7F4E'};
+function tkColC(k,bid){const b=bid&&bid!=='all'?tkBoard(bid):null;if(b&&b.cc&&b.cc[k])return b.cc[k];const x=tkXC(bid).find(c=>c.k===k);if(x&&x.c)return x.c;return TK_CC[k]||'#8E1A9B'}
+function tkCN(k,bid){if(!TK_DEF[k]){const x=tkXC(bid).find(c=>c.k===k)||tkXC('all').find(c=>c.k===k);return x?x.n:'Колонка'}const b=bid&&bid!=='all'?tkBoard(bid):null,g=S.kbc&&typeof S.kbc==='object'?S.kbc:{};return (b&&b.cn&&b.cn[k])||g[k]||TK_DEF[k]}
 const tkCNh=(k,bid)=>{const n=tkCN(k,bid);return n===TK_DEF[k]?esc(n):`<span data-noi18n>${esc(n)}</span>`};
+function tkBoardMut(bid,fn){S.kbb=tkB().map(x=>{const y=Object.assign({},x);if(x.id===bid)fn(y);return y});tkSave()}
 function tkSetCN(bid,k,v){v=String(v||'').replace(/\s+/g,' ').trim().slice(0,24);
+ if(!TK_DEF[k]){if(v)tkBoardMut(bid,y=>{y.xc=(y.xc||[]).map(c=>c.k===k?Object.assign({},c,{n:v}):c)});return}
  if(bid&&bid!=='all'){S.kbb=tkB().map(x=>{if(x.id!==bid)return Object.assign({},x);const cn=Object.assign({},x.cn||{});if(v&&v!==TK_DEF[k])cn[k]=v;else delete cn[k];const y=Object.assign({},x,{cn});if(!Object.keys(cn).length)delete y.cn;return y})}
  else{const g=Object.assign({},S.kbc||{});if(v&&v!==TK_DEF[k])g[k]=v;else delete g[k];S.kbc=g}
  tkSave()}
@@ -3337,7 +3355,7 @@ function tkDue(t){if(!t.due)return '';const td=today(),d=hDate(t.due),n=Math.rou
 const tkRepTx={d:'каждый день',w:'каждую неделю',m:'каждый месяц'};
 function tkCard(t,showB){const b=tkBoard(t.b),ck=t.ck||[],cd=ck.filter(c=>c.d).length;
  const wd=t.s==='wait'&&t.sa?Math.round((hDate(today())-hDate(t.sa))/864e5):0;
- return `<div class="tkc${t.s==='done'?' dn':''}" tabindex="0" draggable="true" data-tk="${esc(t.id)}"><button type="button" class="tkDn" data-tdn="${esc(t.id)}" aria-label="${t.s==='done'?'Вернуть в работу':'Готово'}">✓</button><div class="tkB"><b>${t.imp?'<span class="tkImp">! </span>':''}${esc(t.t)}</b><div class="tkM">${showB&&b?`<span class="tkTag" style="color:${b.c};background:color-mix(in srgb,${b.c} 14%,#fff)">${esc(b.n)}</span>`:''}${tkDue(t)}${t.s==='wait'?`<span class="${wd>=3?'w':''}">жду ${wd} д${wd>=3?' — напомнить':''}</span>`:''}${t.rep?`<span>↻ ${tkRepTx[t.rep]}</span>`:''}${ck.length?`<span>☑ ${cd}/${ck.length}</span>`:''}${t.n?'<span>✎</span>':''}</div></div></div>`}
+ return `<div class="tkc${t.s==='done'?' dn':''}" tabindex="0" draggable="true" data-tk="${esc(t.id)}"><button type="button" class="tkDn" data-tdn="${esc(t.id)}" aria-label="${t.s==='done'?'Вернуть в работу':'Готово'}">✓</button><div class="tkB"><b>${t.imp?'<span class="tkImp">! </span>':''}${esc(t.t)}</b><div class="tkM">${showB&&b?`<span class="tkTag" style="color:${b.c};background:color-mix(in srgb,${b.c} 14%,#fff)">${esc(b.n)}</span>`:''}<span class="tkDt">📅 ${tkDue(t)||(()=>{const d=hDate((t.ca||'').slice(0,10)||today());return `<span>${d.getDate()} ${MONS[d.getMonth()]}</span>`})()}<input type="date" class="tkDtIn" data-dti="${esc(t.id)}" value="${esc(t.due||'')}" aria-label="Дата"></span>${t.s==='wait'?`<span class="${wd>=3?'w':''}">жду ${wd} д${wd>=3?' — напомнить':''}</span>`:''}${t.rep?`<span>↻ ${tkRepTx[t.rep]}</span>`:''}${ck.length?`<span>☑ ${cd}/${ck.length}</span>`:''}${t.n?'<span>✎</span>':''}</div></div></div>`}
 function tkSort(a,b){return (b.imp|0)-(a.imp|0)||((a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:0)||(a.ca||'').localeCompare(b.ca||'')}
 function renderTasks(){const bs=tkB();if(tkSel!=='all'&&!tkBoard(tkSel))tkSel=bs[0]?bs[0].id:'all';if(tkSel==='all'&&bs.length===1)tkSel=bs[0].id;
  const open=id=>tkT().filter(t=>(id==='all'||t.b===id)&&t.s!=='done').length;
@@ -3350,13 +3368,15 @@ function renderTasks(){const bs=tkB();if(tkSel!=='all'&&!tkBoard(tkSel))tkSel=bs
  $('tkHead').innerHTML=`<div class="tkHead"><div class="tx"><b style="color:${esc(c)}">${all?'Все доски':esc(b.n)}</b><div class="note">Закрыто за неделю ${wkDone} из ${tot}${late?` · <span style="color:#C62F3A;font-weight:800">просрочено ${late}</span>`:''}</div><div class="tkBar"><i style="width:${tot?wkDone/tot*100:0}%;background:${esc(c)}"></i></div></div>${all?'':`<button type="button" class="mini" id="tkEditB">Изменить</button>`}</div>`;
  $('tkAdd').placeholder=all?'Новая задача: '+(tkKey(bs[0].n)==='wildberries'?'wb':bs[0].n.toLowerCase())+' ответить на отзывы завтра':'Новая задача: ответить на отзывы завтра';
  const desk=matchMedia('(min-width:1000px)').matches;
- $('tkCols').innerHTML=TK_ST.map(([k,n])=>{let L=live.filter(t=>t.s===k);
+ const COLS=tkColsOf(tkSel);$('tkCols').style.gridTemplateColumns=desk?`repeat(${COLS.length},minmax(230px,1fr))${all?'':' 54px'}`:'';
+ $('tkCols').innerHTML=COLS.map(([k,n])=>{let L=live.filter(t=>t.s===k);
   if(k==='done')L.sort((a,b)=>(b.da||'').localeCompare(a.da||''));else L.sort(tkSort);
   const hide=k==='done'&&!desk&&!tkShowDone,cnt=k==='doing'&&!all?`${L.length}${L.length>3?' <span class="w">· больше 3</span>':' / 3'}`:L.length;
   const nm=tkCNh(k,tkSel),pen=`<button type="button" class="tkRn" data-rn="${k}" aria-label="Переименовать колонку" title="Переименовать колонку">✎</button>`;
-  const head=tkRen===k?`<div class="tkCh"><input class="tkChIn" id="tkRnIn" data-rk="${k}" maxlength="24" value="${esc(tkCN(k,tkSel))}" placeholder="${esc(TK_DEF[k])}" aria-label="Название колонки"></div>`
-   :k==='done'&&!desk?`<div class="tkCh"><span class="tkChT"><b>${nm}</b>${pen}</span><button type="button" class="tkCh" id="tkDoneT" aria-expanded="${!hide}" style="width:auto;padding:0"><span>${L.length} ${hide?'· показать ›':'· скрыть'}</span></button></div>`:`<div class="tkCh"><span class="tkChT"><b>${nm}</b>${pen}</span><span>${cnt}</span></div>`;
-  return `<div class="tkCol" data-col="${k}">${head}<div class="tkList">${hide?'':L.map(t=>tkCard(t,all)).join('')}</div>${k==='done'&&!hide&&L.length?'<p class="note" style="margin:8px 4px 0">В понедельник уйдут в архив</p>':''}${!L.length&&desk?`<p class="note" style="margin:6px 4px">${k==='todo'?'Пусто — добавьте задачу сверху':k==='doing'?'Перетащите сюда то, чем заняты':k==='wait'?'Ждёте ответа? Перетащите сюда':'Закройте задачу кружком ✓'}</p>`:''}</div>`}).join('');
+  const dot=all?`<i class="tkCc"></i>`:`<button type="button" class="tkCc" data-cc="${k}" aria-label="Цвет колонки" title="Сменить цвет"></button>`;
+  const head=tkRen===k?`<div class="tkCh"><input class="tkChIn" id="tkRnIn" data-rk="${k}" maxlength="24" value="${esc(tkCN(k,tkSel))}" placeholder="${esc(TK_DEF[k]||'Название')}" aria-label="Название колонки">${TK_DEF[k]?'':`<button type="button" class="mini" data-cdel="${k}" style="color:var(--dn);margin-left:6px">Удалить</button>`}</div>`
+   :k==='done'&&!desk?`<div class="tkCh"><span class="tkChT">${dot}<b>${nm}</b>${pen}</span><button type="button" class="tkCh" id="tkDoneT" aria-expanded="${!hide}" style="width:auto;padding:0"><span>${L.length} ${hide?'· показать ›':'· скрыть'}</span></button></div>`:`<div class="tkCh"><span class="tkChT">${dot}<b>${nm}</b>${pen}</span><span>${cnt}</span></div>`;
+  return `<div class="tkCol" data-col="${k}" style="--cc:${esc(tkColC(k,tkSel))}">${head}<div class="tkList">${hide?'':L.map(t=>tkCard(t,all)).join('')}</div>${k==='done'&&!hide&&L.length?'<p class="note" style="margin:8px 4px 0">В понедельник уйдут в архив</p>':''}${!L.length&&desk?`<p class="note" style="margin:6px 4px">${k==='todo'?'Пусто — добавьте задачу сверху':k==='doing'?'Перетащите сюда то, чем заняты':k==='wait'?'Ждёте ответа? Перетащите сюда':k==='done'?'Закройте задачу кружком ✓':'Перетащите сюда задачу'}</p>`:''}</div>`}).join('')+(all?'':`<button type="button" class="tkColAdd" id="tkColAdd" title="Новая колонка"><b>+</b><span>Колонка</span></button>`);
  const ar=mine.filter(tkArchived);$('tkArchB').textContent=`Архив · ${ar.length}`;$('tkArchB').hidden=!ar.length;$('tkArch').hidden=!tkArchOpen||!ar.length;
  if(tkArchOpen)$('tkArch').innerHTML=ar.sort((a,b)=>(b.da||'').localeCompare(a.da||'')).slice(0,150).map(t=>{const bb=tkBoard(t.b),d=hDate(t.da||today());return `<div class="tkAr"><span><b>${esc(t.t)}</b><small>${bb?esc(bb.n)+' · ':''}закрыто ${d.getDate()} ${MONS[d.getMonth()]}</small></span><button class="mini" type="button" data-tre="${esc(t.id)}">Вернуть</button></div>`}).join('')}
 function tkNextDue(t){const base=t.due||today(),td=today();let d=base;const step=x=>t.rep==='d'?hAdd(x,1):t.rep==='w'?hAdd(x,7):(()=>{const q=hDate(x),day=q.getDate();q.setDate(1);q.setMonth(q.getMonth()+1);q.setDate(Math.min(day,new Date(q.getFullYear(),q.getMonth()+1,0).getDate()));return ymd(q)})();
@@ -3369,13 +3389,14 @@ function tkSetS(id,s){const arr=tkT().map(x=>Object.assign({},x));const t=arr.fi
  else t.da='';
  S.kbt=arr;tkSave();renderTasks();renderTkHome()}
 function tkAddTask(){const v=$('tkAdd').value.trim();if(!v)return;const bs=tkB();const p=tkParse(v,tkSel==='all'?bs[0].id:tkSel);if(!p.t){toast('Впишите, что нужно сделать');return}
- const t={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),b:p.b,t:p.t.slice(0,140),s:'todo',due:p.due,imp:p.imp,rep:p.rep,ck:[],n:'',ca:new Date().toISOString(),sa:today(),da:''};
- S.kbt=[...tkT(),t];tkSave();$('tkAdd').value='';renderTasks();renderTkHome();
+ const t={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),b:p.b,t:p.t.slice(0,140),s:'todo',due:p.due||$('tkAddD').value||today(),imp:p.imp,rep:p.rep,ck:[],n:'',ca:new Date().toISOString(),sa:today(),da:''};
+ S.kbt=[...tkT(),t];tkSave();$('tkAdd').value='';$('tkAddD').value=today();renderTasks();renderTkHome();
  const bb=tkBoard(t.b);toast(tkSel!=='all'&&t.b!==tkSel&&bb?'Добавлено в «'+bb.n+'»':'Добавлено'+(t.due?' · срок '+hDate(t.due).getDate()+' '+MONS[hDate(t.due).getMonth()]:''))}
 let tkCk=[];
 function tkOpen(id){const t=tkT().find(x=>x.id===id);if(!t)return;tkEd=id;tkCk=(t.ck||[]).map(c=>Object.assign({},c));const b=tkBoard(t.b);
  $('tkEB').textContent=b?b.n:'';$('tkET').value=t.t;$('tkED').value=t.due||'';$('tkER').value=t.rep||'';$('tkEI').value=String(t.imp|0);$('tkEN').value=t.n||'';
  $('tkEBd').innerHTML=tkB().map(x=>`<option value="${esc(x.id)}"${x.id===t.b?' selected':''}>${esc(x.n)}</option>`).join('');
+ $('tkES').innerHTML=tkColsOf(t.b).map(([k])=>`<button type="button" data-s="${esc(k)}"></button>`).join('');
  document.querySelectorAll('#tkES button').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.s===t.s);const nn=tkCN(x.dataset.s,t.b);x.innerHTML=x.dataset.s==='todo'&&nn===TK_DEF.todo?'Нужно':tkCNh(x.dataset.s,t.b)});$('tkEDel').textContent='Удалить';tkPaintCk();$('tkSh').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('tkET').focus(),30)}
 function tkPaintCk(){$('tkECk').innerHTML=tkCk.map((c,i)=>`<div class="tkCk${c.d?' on':''}"><input type="checkbox" id="tkck${i}" data-cki="${i}"${c.d?' checked':''}><span><label for="tkck${i}">${esc(c.t)}</label></span><button type="button" data-ckx="${i}" aria-label="Удалить пункт">×</button></div>`).join('');$('tkECn').textContent=tkCk.length?tkCk.filter(c=>c.d).length+' / '+tkCk.length:''}
 function tkClose(){$('tkSh').hidden=true;document.body.style.overflow='';tkEd=null}
@@ -3403,12 +3424,18 @@ $('tkBOk').addEventListener('click',()=>{const n=$('tkBN').value.trim().slice(0,
 $('tkBDel').addEventListener('click',()=>{const b=$('tkBDel'),n=tkT().filter(t=>t.b===tkBEd).length;if(b.textContent==='Удалить доску'){b.textContent=n?`Удалить вместе с ${n} задачами? Нажмите ещё раз`:'Точно удалить? Нажмите ещё раз';return}
  S.kbb=tkB().filter(x=>x.id!==tkBEd);S.kbt=tkT().filter(t=>t.b!==tkBEd);tkSave();$('tkBF').hidden=true;tkSel='all';LS.set('tkb','all');toast('Доска удалена');renderTasks();renderTkHome()});
 $('tkAddF').addEventListener('submit',e=>{e.preventDefault();tkAddTask()});
-function tkCardClick(e){const d=e.target.closest('[data-tdn]');if(d){e.stopPropagation();const t=tkT().find(x=>x.id===d.dataset.tdn);if(t)tkSetS(t.id,t.s==='done'?'todo':'done');return}
+function tkCardClick(e){const di=e.target.closest('.tkDtIn');if(di){e.stopPropagation();try{di.showPicker()}catch(x){}return}
+ const d=e.target.closest('[data-tdn]');if(d){e.stopPropagation();const t=tkT().find(x=>x.id===d.dataset.tdn);if(t)tkSetS(t.id,t.s==='done'?'todo':'done');return}
  const c=e.target.closest('[data-tk]');if(c)tkOpen(c.dataset.tk)}
 function tkRnDone(save){const i=$('tkRnIn');if(!i||i.dataset.done)return;i.dataset.done='1';const k=i.dataset.rk;if(save){const v=i.value.trim();tkSetCN(tkSel,k,v);toast(v&&v!==TK_DEF[k]?'Колонка переименована':'Название по умолчанию')}tkRen=null;renderTasks()}
 $('tkCols').addEventListener('keydown',e=>{if(e.target.id!=='tkRnIn')return;if(e.key==='Enter'){e.preventDefault();tkRnDone(true)}else if(e.key==='Escape'){e.preventDefault();tkRnDone(false)}});
 $('tkCols').addEventListener('focusout',e=>{if(e.target.id==='tkRnIn')tkRnDone(true)});
-$('tkCols').addEventListener('click',e=>{const rn=e.target.closest('[data-rn]');if(rn){e.stopPropagation();tkRen=rn.dataset.rn;renderTasks();const i=$('tkRnIn');if(i){i.focus();i.select()}return}if(e.target.closest('#tkRnIn'))return;if(e.target.closest('#tkDoneT')){tkShowDone=!tkShowDone;renderTasks();return}tkCardClick(e)});
+$('tkCols').addEventListener('change',e=>{const di=e.target.closest('.tkDtIn');if(!di)return;const id=di.dataset.dti;S.kbt=tkT().map(x=>x.id===id?Object.assign({},x,{due:di.value||''}):Object.assign({},x));tkSave();renderTasks();renderTkHome();if(di.value){const d=hDate(di.value);toast('Дата: '+d.getDate()+' '+MONS[d.getMonth()])}});
+$('tkCols').addEventListener('pointerdown',e=>{if(e.target.closest('[data-cdel]'))e.preventDefault()});
+$('tkCols').addEventListener('click',e=>{const cd=e.target.closest('[data-cdel]');if(cd){const k=cd.dataset.cdel;const n=tkT().filter(t=>t.b===tkSel&&t.s===k).length;tkBoardMut(tkSel,y=>{y.xc=(y.xc||[]).filter(c=>c.k!==k);if(y.cc){y.cc=Object.assign({},y.cc);delete y.cc[k]}});if(n){S.kbt=tkT().map(t=>t.b===tkSel&&t.s===k?Object.assign({},t,{s:'todo'}):Object.assign({},t));tkSave()}tkRen=null;renderTasks();toast(n?'Колонка удалена, задачи перенесены в первую':'Колонка удалена');return}
+ const cc=e.target.closest('[data-cc]');if(cc){const k=cc.dataset.cc,curC=tkColC(k,tkSel),i=TK_CL.indexOf(curC),nx=TK_CL[(i+1)%TK_CL.length];tkBoardMut(tkSel,y=>{y.cc=Object.assign({},y.cc||{},{[k]:nx})});renderTasks();return}
+ if(e.target.closest('#tkColAdd')){const k='c'+Date.now().toString(36);const used=tkColsOf(tkSel).map(([q])=>tkColC(q,tkSel));tkBoardMut(tkSel,y=>{y.xc=[...(y.xc||[]),{k,n:'Новая колонка',c:TK_CL.find(c=>!used.includes(c))||TK_CL[0]}]});tkRen=k;renderTasks();const i=$('tkRnIn');if(i){i.focus();i.select()}return}
+ const rn=e.target.closest('[data-rn]');if(rn){e.stopPropagation();tkRen=rn.dataset.rn;renderTasks();const i=$('tkRnIn');if(i){i.focus();i.select()}return}if(e.target.closest('#tkRnIn'))return;if(e.target.closest('#tkDoneT')){tkShowDone=!tkShowDone;renderTasks();return}tkCardClick(e)});
 $('tTask').addEventListener('click',e=>{if(e.target.closest('[data-tdn],[data-tk]')){e.preventDefault();tkCardClick(e)}});
 for(const id of ['tkCols','tTask'])$(id).addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.closest('button'))return;const c=e.target.closest('[data-tk]');if(c){e.preventDefault();tkOpen(c.dataset.tk)}});
 $('tkCols').addEventListener('dragstart',e=>{const c=e.target.closest('[data-tk]');if(!c)return;tkDrag=c.dataset.tk;c.classList.add('drag');try{e.dataTransfer.setData('text/plain',tkDrag);e.dataTransfer.effectAllowed='move'}catch(x){}});
