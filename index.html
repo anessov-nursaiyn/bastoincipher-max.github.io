@@ -139,6 +139,13 @@ textarea.in{min-height:84px;resize:vertical}
 .coh .tk{font-size:16px}.coh .nm{font-weight:700;font-size:14px}
 .co p{margin:4px 0 8px;font-size:14px;color:var(--mut)}
 .addr{display:flex;gap:6px;flex-wrap:wrap}
+.co1{border-color:#12a375;box-shadow:0 0 0 1px #12a37533}
+.rk{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;margin-right:6px;padding:0 5px}
+.chip .dot{display:inline-block;width:8px;height:8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.cop{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}.cop b{font-size:18px}.cop .note{margin:0 0 0 auto}
+.kvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:2px 18px;margin:0 0 10px;font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:3px 0}.kv span{color:var(--mut)}.kv b{white-space:nowrap;text-align:right}.kvw{grid-column:span 2}
+@media(max-width:600px){.kvs{grid-template-columns:1fr 1fr;gap:0 12px;font-size:12px}.co .coh{flex-wrap:wrap}.co .coh .mini{margin-left:0!important}.kv{min-width:0}.kvw{grid-column:1/-1}}
 .fund{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
 .ext{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:10px}
 .ext a{font-weight:700;font-size:14px}
@@ -1954,7 +1961,7 @@ $('tSunday').addEventListener('change',e=>{const c=e.target.closest('[data-sun]'
 /* ---------- MARKET DATA (daily robot: data/market.json) ---------- */
 let MD=null;
 async function loadMD(){try{const r=await fetch('data/market.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.regime)return;MD=j;LS.set('mdata',j);
- if(cur==='today')renderToday();if(cur==='market')renderMarket();if(cur==='money')renderMoney();if(cur==='grow')renderGrow();if(cur==='more')renderMore()}catch(e){}}
+ if(cur==='today')renderToday();if(cur==='market')renderMarket();if(cur==='money')renderMoney();if(cur==='grow')renderGrow();if(cur==='more')renderMore();if(cur==='radar'&&S.rf==='cat')renderCat()}catch(e){}}
 const RG={on:{n:'ON',h:'Рынок растёт',c:'#5BD69A'},neu:{n:'NEUTRAL',h:'Без явного перевеса',c:'#F6C76E'},off:{n:'OFF',h:'Рынок слабый',c:'#FF8A80'}};
 const mdDate=s=>{const d=pd(s);return d.getDate()+' '+MON[d.getMonth()]};
 const mdDot=s=>{const d=pd(s);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
@@ -2302,17 +2309,55 @@ function radarSvg(items){const W=320,H=320,Q={lead:[160,0],rest:[160,160],turn:[
   g+=`<g data-open="${esc(i.t)}" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="9" fill="${PH[i.phase].c}"/><text x="${cx}" y="${cy+22}" text-anchor="middle" style="font:700 11px var(--uf),sans-serif;fill:var(--ink)">${esc(i.t)}</text></g>`}
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Радар фаз секторов">${g}</svg>`}
 function wRow(i){const g=gapOf(i),p=PX()[i.t];return `<div class="wi" tabindex="0" data-open="${esc(i.t)}"><div><span class="tk" style="font-size:17px">${esc(i.t)}</span> ${i.phase&&PH[i.phase]?`<span class="ph" style="background:${PH[i.phase].c}">${PH[i.phase].n}</span>`:''} ${i.halal?'<span class="tag">Халяль</span>':''}<div class="nm">${esc((CO[i.t]||{}).n||i.note||'')}${i.list&&LISTS[i.list]?' · '+esc(LISTS[i.list]):''}</div></div><div class="lv">${p?`<b>${money(p)}</b>`:''}${i.buy?(g!==null&&g<=0?'<span class="hit">На уровне!</span>':g!==null?`до уровня ${g.toFixed(1)}%`:`уровень ${money(i.buy)}`):''}</div></div>`}
+/* catalog: sectors ranked by leadership (market.json radar), stocks ranked by strength vs SPY (data/px) + full data (companies.json) */
+const SEC_ETF={cyber:['CIBR'],defense:['ITA'],semi:['SMH'],cloud:['SKYY','IGV'],internet:['XLC','XLY'],consumer:['XLY','XLP'],fin:['XLF'],health:['XLV','XBI'],energy:['XLE','XLU','URA']};
+const ST2PH={leader:'lead',pullback:'rest',turning:'turn',basing:'base'};
+let catPick=false,catLoad=false;
+function secRank(){const R=(MD&&MD.radar)||[],by=Object.fromEntries(R.map(r=>[r.t,r]));
+ return SECTORS.map((s,i)=>{const rs=(SEC_ETF[s.k]||[]).map(t=>by[t]).filter(Boolean),m=rs[0];
+  const avg=k=>rs.length?rs.reduce((a,r)=>a+((k==='score'?r.score:(r.ex||{})[k])||0),0)/rs.length:null;
+  return {s,i,etf:rs.map(r=>r.t),ph:m?ST2PH[m.st]:'',score:avg('score'),m1:avg('1M'),m3:avg('3M')}})
+  .sort((a,b)=>(b.score??-999)-(a.score??-999)||a.i-b.i)}
+const pxKey=t=>t.replace('.','-');
+function retN(c,n){if(!c||c.length<=n)return null;const a=c[c.length-1-n][4],b=c[c.length-1][4];return a?(b/a-1)*100:null}
+function coStr(t){const h=PXH[pxKey(t)],sp=PXH.SPY;if(!h)return null;const c=h.c,sc=sp&&sp.c;
+ const r={p:c[c.length-1][4],d1:retN(c,1),w:retN(c,5),m1:retN(c,21),m3:retN(c,63),y:retN(c,Math.min(252,c.length-1))};
+ const ex=(k,n)=>r[k]!=null&&sc?r[k]-(retN(sc,n)||0):r[k];
+ r.score=r.m3==null?null:0.5*(ex('m3',63)||0)+0.3*(ex('m1',21)||0)+0.2*(ex('w',5)||0);
+ r.hi=Math.max(...c.slice(-252).map(x=>x[2]));r.off=r.hi?(r.p/r.hi-1)*100:null;return r}
+function catEnsure(sec){const need=['SPY',...sec.c.map(([t])=>pxKey(t))].filter(t=>!(t in PXH));
+ const go=[];if(!CODB)go.push(coLoad());for(const t of need)go.push(pxHist(t));
+ if(!go.length||catLoad)return;catLoad=true;Promise.all(go).then(()=>{catLoad=false;if(S.rf==='cat'&&cur==='radar')renderCat()})}
+const sg=(v,d=1)=>v==null||isNaN(v)?'—':(v>0?'+':'')+v.toFixed(d)+'%';
+const sgc=v=>v==null||isNaN(v)?'':v>=0?'color:var(--up)':'color:var(--dn)';
+const bn=v=>v==null?'—':v>=1e12?(v/1e12).toFixed(2)+' трлн':v>=1e9?(v/1e9).toFixed(1)+' млрд':(v/1e6).toFixed(0)+' млн';
+const REC={strong_buy:'Активно покупать',buy:'Покупать',hold:'Держать',underperform:'Хуже рынка',sell:'Продавать'};
+function catCard(x,rank){const [t,n,d]=x.row,w=S.watch[t],c=x.c||{},r=x.r||{},p=r.p||c.px;
+ const kv=(l,v,st,w)=>`<div class="kv${w?' kvw':''}"><span>${l}</span><b style="${st||''}">${v}</b></div>`;
+ const n1=v=>v==null?'—':(+v).toFixed(1);
+ return `<div class="co${rank===1?' co1':''}"><div class="coh"><span class="rk">${rank}</span><a class="tk t" href="#" data-co="${t}">${t}</a><span class="nm">${esc(n)}</span>${rank===1?'<span class="ph" style="background:#12a375">Лидер</span>':''}${c.halal==='OK'?'<span class="tag" title="'+esc(c.halalWhy||'')+'">Халяль</span>':''}<button class="mini" type="button" data-open="${t}" style="margin-left:auto">Подробнее</button></div>
+ <p>${esc(d)}</p>
+ <div class="cop"><b>${p?'$'+(+p).toFixed(2):'—'}</b><span style="${sgc(r.d1)}">${sg(r.d1,2)}</span><span class="note">Сила к рынку</span><b style="${sgc(r.score)}">${r.score==null?'—':(r.score>0?'+':'')+r.score.toFixed(1)}</b></div>
+ <div class="kvs">${kv('Неделя',sg(r.w),sgc(r.w))}${kv('1 месяц',sg(r.m1),sgc(r.m1))}${kv('3 месяца',sg(r.m3),sgc(r.m3))}${kv('1 год',sg(r.y),sgc(r.y))}${kv('От максимума',sg(r.off),sgc(r.off))}
+ ${kv('Капитализация',bn(c.cap))}${kv('P/E',n1(c.pe))}${kv('P/E след. года',n1(c.fpe))}${kv('Рост выручки',sg(c.revG),sgc(c.revG))}${kv('Рост прибыли',sg(c.epsG),sgc(c.epsG))}${kv('Чистая маржа',c.pm==null?'—':n1(c.pm)+'%')}${kv('ROE',c.roe==null?'—':n1(c.roe)+'%')}${kv('Долг / капитал',c.de==null?'—':n1(c.de)+'%')}${kv('Своб. ден. поток',bn(c.fcf))}${kv('Дивиденд',c.div?n1(c.div)+'%':'—')}${kv('Бета',c.beta==null?'—':(+c.beta).toFixed(2))}
+ ${kv('Таргет',c.tgt?'$'+(+c.tgt).toFixed(0):'—')}${kv('Потенциал',sg(c.up),sgc(c.up))}${kv('Аналитики',c.rec?(REC[c.rec]||c.rec)+(c.nAn?' ('+c.nAn+')':''):'—','',1)}${kv('Отчёт',c.ern?c.ern.split('-').reverse().join('.'):'—')}</div>
+ <div class="addr">${Object.entries(LISTS).map(([k,v])=>`<button class="mini" type="button" data-add="${t}" data-l="${esc(k)}" aria-pressed="${!!w&&w.list===k}">${esc(v)}</button>`).join('')}</div></div>`}
+function renderCat(){const SR=secRank();if(!catPick&&MD&&MD.radar){S.wsec=SR[0].s.k;catPick=true}
+ const sec=SEC[S.wsec]||SR[0].s,me=SR.find(x=>x.s.k===sec.k);catEnsure(sec);
+ const db=(CODB&&CODB.co)||{};
+ const rows=sec.c.map((row,i)=>({row,i,c:db[pxKey(row[0])]||db[row[0]],r:coStr(row[0])})).sort((a,b)=>(b.r&&b.r.score!=null?b.r.score:-999)-(a.r&&a.r.score!=null?a.r.score:-999)||a.i-b.i);
+ const ph=me&&PH[me.ph];
+ $('rBody').innerHTML=`<div class="filters">${SR.map((x,i)=>`<button class="chip" type="button" data-s="${x.s.k}" aria-pressed="${x.s.k===sec.k}"><span class="rk">${i+1}</span>${x.s.n}${x.ph&&PH[x.ph]?`<span class="dot" style="background:${PH[x.ph].c}"></span>`:''}</button>`).join('')}</div>`+
+  (me&&me.score!=null?`<div class="sechead"><span class="dot" style="background:${ph?ph.c:'var(--line)'}"></span>${ph?ph.n:''}<span>${me.etf.join(', ')} · <span>1 месяц</span> <b style="${sgc(me.m1)}">${sg(me.m1)}</b> · <span>3 месяца</span> <b style="${sgc(me.m3)}">${sg(me.m3)}</b> <span>к SPY</span></span></div>`:'')+
+  (catLoad&&!Object.keys(db).length?'<p class="note">Загрузка…</p>':'')+
+  rows.map((x,k)=>catCard(x,k+1)).join('')+
+  '<p class="note">Секторы идут от лидера к отстающему (сила сектора к SPY за 3М, 1М и 5Д). Внутри сектора акции идут от сильной к слабой по той же формуле. Каталог неполон: свой тикер добавьте ниже.</p>'}
 function renderWatch(){
  syncLists();if(S.rf!=='all'&&S.rf!=='halal'&&S.rf!=='cat'&&!LISTS[S.rf])S.rf='all';
  $('rFilt').innerHTML=rfList().map(([k,n])=>`<button class="chip" type="button" data-rf="${esc(k)}" aria-pressed="${S.rf===k}">${esc(n)}</button>`).join('')+`<button class="chip" type="button" data-rf="+new" style="border-style:dashed">+ Список</button>`;
  const isL=!!LISTS[S.rf];$('rLm').hidden=!isL;if(isL){const n=Object.values(S.watch).filter(i=>i.list===S.rf).length;$('rLmN').textContent=`«${LISTS[S.rf]}»: ${n} ${n===1?'акция':n>=2&&n<=4?'акции':'акций'}. Добавляйте тикеры ниже или из карточки акции.`}
  $('wAdd').hidden=false;
- if(S.rf==='cat'){
-  const sec=SEC[S.wsec]||SECTORS[0];
-  $('rBody').innerHTML=`<div class="filters">${SECTORS.map(s=>`<button class="chip" type="button" data-s="${s.k}" aria-pressed="${s.k===sec.k}">${s.n}</button>`).join('')}</div>`+
-   sec.c.map(([t,n,d])=>{const w=S.watch[t];return `<div class="co"><div class="coh"><span class="tk">${t}</span><span class="nm">${esc(n)}</span><button class="mini" type="button" data-open="${t}" style="margin-left:auto">Подробнее</button></div><p>${esc(d)}</p><div class="addr">${Object.entries(LISTS).map(([k,v])=>`<button class="mini" type="button" data-add="${t}" data-l="${esc(k)}" aria-pressed="${!!w&&w.list===k}">${esc(v)}</button>`).join('')}</div></div>`}).join('')+
-   '<p class="note">Каталог составлен из крупных компаний бирж США и неполон. Свой тикер добавьте ниже.</p>';
-  return}
+ if(S.rf==='cat'){renderCat();return}
  const items=Object.values(S.watch).filter(i=>S.rf==='all'?!!i.list:S.rf==='halal'?(i.halal&&i.list):i.list===S.rf);
  if(!items.length){$('rBody').innerHTML=`<div class="empty">Список пуст. Выберите компанию в «Каталоге» или добавьте свой тикер.</div>`;return}
  setSeg('rView',S.rview);
