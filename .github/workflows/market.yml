@@ -1,0 +1,30 @@
+name: Market data
+on:
+  schedule:
+    - cron: '30 21 * * 1-5'   # after the US close (02:30 Almaty)
+    - cron: '0 12 * * 1-5'    # before the US open (17:00 Almaty)
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/market.py', '.github/workflows/market.yml']
+permissions:
+  contents: write
+concurrency: market-data
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet yfinance pandas
+      - run: python scripts/market.py
+      - name: Commit data
+        run: |
+          git config user.name "bastion-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Market data $(date -u +%F)"
+          git pull --rebase --quiet origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
