@@ -922,6 +922,19 @@ body.homepf #v-fort{margin-top:0}
 @media(min-width:700px){#gRow{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
 @media(min-width:700px){#gRow #tRule .rule b{font-size:16px}}
 @media(max-width:999px){.tabs nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+/* Правило дня card */
+#v-today .rule.rule2{position:relative;overflow:hidden;background:linear-gradient(145deg,#FFF6E3 0%,#FFE7BE 55%,#FFD99A 100%)!important;border:1px solid #F3CF8C!important;border-radius:24px!important;box-shadow:0 14px 30px rgba(196,132,30,.18)!important;padding:16px 18px!important;color:#3A2A10;gap:6px}
+#v-today .rule.rule2::after{content:"";position:absolute;right:-50px;bottom:-70px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 70%);pointer-events:none}
+.rule2 .rtop{display:flex;align-items:center;gap:8px}
+.rule2 .ric{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#F6B544,#E8892B);display:grid;place-items:center;flex:none;box-shadow:0 4px 10px rgba(232,137,43,.35)}
+.rule2 .ric svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rule2 .lab{font-size:11.5px!important;font-weight:700!important;letter-spacing:.12em;text-transform:uppercase;color:#9A6514!important;margin:0!important}
+.rule2 .rn{margin-left:auto;font-size:11.5px;font-weight:600;color:#9A6514;background:rgba(255,255,255,.6);border-radius:99px;padding:3px 9px}
+#v-today .rule2 b{font:700 17px/1.3 var(--hf),sans-serif!important;color:#2B1E08;margin:4px 0 0!important}
+.rule2 .rd{font-size:12.5px;line-height:1.4;color:#6B4E1E;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rule2 .rgo{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#B5650F;margin-top:2px;position:relative;z-index:1}
+.rule2 .rgo svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#gRow #tRule .rule.rule2{justify-content:space-between}
 </style>
 <style id="topnav">
 /* ===== TOP NAV + mobile tidy (2026-12-18) ===== */
@@ -1879,7 +1892,7 @@ function renderToday(){
  const near=Object.values(S.watch).filter(i=>i.list&&i.buy&&px[i.t]).map(i=>Object.assign({g:(px[i.t]-i.buy)/i.buy*100},i)).filter(i=>i.g<=5).sort((a,b)=>a.g-b.g).slice(0,6);
  $('tNearW').hidden=!near.length;$('tNear').innerHTML=near.length?near.map(i=>`<div class="wi" tabindex="0" data-open="${esc(i.t)}"><div><span class="tk" style="font-size:17px">${esc(i.t)}</span> ${i.phase&&PH[i.phase]?`<span class="ph" style="background:${PH[i.phase].c}">${PH[i.phase].n}</span>`:''} ${i.halal?'<span class="tag">Халяль</span>':''}<div class="nm">${esc((CO[i.t]||{}).n||'')}</div></div><div class="lv"><b>${money(px[i.t])}</b>${i.g<=0?'<span class="hit">На уровне!</span>':`до уровня ${i.g.toFixed(1)}%`}</div></div>`).join(''):'<p class="note">Пока нет акций у уровня покупки. Задайте уровень покупки в Списке.</p>';
  const AR=RULES.concat((S.myrules||[]).map(x=>[x.t,x.src?'Из книги «'+x.src+'»':'Ваше правило','']));const r=AR[Math.floor(pd(today())/864e5)%AR.length];
- $('tRule').innerHTML=`<button class="rule" type="button" data-fold="${r[2]}"><span class="lab">Правило дня</span><b>${esc(r[0])}</b></button>`;
+ $('tRule').innerHTML=`<button class="rule rule2" type="button" data-fold="${r[2]}"><span class="rtop"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><span class="lab">Правило дня</span><span class="rn">${AR.indexOf(r)+1} / ${AR.length}</span></span><b>${esc(r[0])}</b>${r[1]?`<span class="rd">${esc(r[1])}</span>`:''}<span class="rgo">Подробнее <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`;
  const tv=totals(),c=cashOf();$('tVal').textContent=money(tv.val+(c&&c>0?c:0),0);$('tChg').innerHTML=`<span class="${cls(tv.pl)}">${money(tv.pl,0)} ${tv.inv?'('+pct(tv.pl/tv.inv*100)+')':''}</span> <span class="note">нереализованный P&L</span>`;
  window.__goal&&window.__goal({S,save:saveMeta,val:tv.val+(c&&c>0?c:0)});{const g=$('tGoal'),r=$('tRule');if(g&&r&&r.parentNode.id!=='gRow'){let w=$('gRow');if(!w){w=document.createElement('div');w.id='gRow'}g.parentNode.insertBefore(w,g);w.append(g,r)}}$('tKpi').innerHTML=`<div><span>В позициях</span><b>${money(tv.val,0)}</b></div><div><span>Свободно</span><b>${c==null?'—':money(c,0)}</b></div><div><span>Реализовано</span><b class="${cls(tv.rl)}">${money(tv.rl,0)}</b></div>`;
  const dow=new Date().getDay();
