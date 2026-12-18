@@ -1,0 +1,228 @@
+{
+ "v": 1,
+ "mode": "rules",
+ "model": null,
+ "generatedAt": "2026-12-18T20:18:57Z",
+ "sources": [
+  "CNBC",
+  "MarketWatch",
+  "Yahoo Finance"
+ ],
+ "count": 65,
+ "items": [
+  {
+   "tone": "pos",
+   "lvl": "high",
+   "src": "CNBC",
+   "srcs": [
+    "CNBC"
+   ],
+   "u": "https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html",
+   "ts": "2026-12-18T11:14:04+00:00",
+   "orig": "Micron earnings test tech-fueled stock market rally",
+   "ru": {
+    "t": "Micron earnings test tech-fueled stock market rally",
+    "s": "Thursday's bumper tech-led rally in U.S. stock indexes is at risk from a sharp drop in Micron shares in extended trading.",
+    "i": "Прямо влияет на акции компании и может задать тон всему её сектору."
+   },
+   "kk": {
+    "t": "Micron earnings test tech-fueled stock market rally",
+    "s": "Thursday's bumper tech-led rally in U.S. stock indexes is at risk from a sharp drop in Micron shares in extended trading.",
+    "i": "Компания акциясына тікелей әсер етеді, бүкіл секторға бағыт беруі мүмкін."
+   }
+  },
+  {
+   "tone": "neg",
+   "lvl": "high",
+   "src": "CNBC",
+   "srcs": [
+    "CNBC"
+   ],
+   "u": "https://www.cnbc.com/2026/12/18/bank-stocks-appear-to-be-pricing-in-a-recession-setting-up-a-potentially-lucrative-trade.html",
+   "ts": "2026-12-18T18:15:23+00:00",
+   "orig": "Bank stocks appear to be pricing in a recession, setting up a potentially lucrative trade",
+   "ru": {
+    "t": "Bank stocks appear to be pricing in a recession, setting up a potentially lucrative trade",
+    "s": "Financials have gone nowhere for a year. Pollyanna would see that glass as half full.",
+    "i": "Касается всего рынка: ставки, доходности облигаций и оценки акций роста."
+   },
+   "kk": {
+    "t": "Bank stocks appear to be pricing in a recession, setting up a potentially lucrative trade",
+    "s": "Financials have gone nowhere for a year. Pollyanna would see that glass as half full.",
+    "i": "Бүкіл нарыққа әсер етеді: мөлшерлеме, облигация кірістілігі және өсу акцияларының бағасы."
+   }
+  },
+  {
+   "tone": "pos",
+   "lvl": "high",
+   "src": "CNBC",
+   "srcs": [
+    "CNBC"
+   ],
+   "u": "https://www.cnbc.com/2026/12/18/copper-price-forecast.html",
+   "ts": "2026-12-18T14:32:46+00:00",
+   "orig": "Copper price forecast for 2027: Can the metals market's fading AI trade rally?",
+   "ru": {
+    "t": "Copper price forecast for 2027: Can the metals market's fading AI trade rally?",
+    "s": "Copper has been the metals market's artificial intelligence boom trade. The good times are over, and may not return in 2027, price forecasters say.",
+    "i": "Прямо влияет на акции компании и может задать тон всему её сектору."
+   },
+   "kk": {
+    "t": "Copper price forecast for 2027: Can the metals market's fading AI trade rally?",
+    "s": "Copper has been the metals market's artificial intelligence boom trade. The good times are over, and may not return in 2027, price forecasters say.",
+    "i": "Компания акциясына тікелей әсер етеді, бүкіл секторға бағыт беруі мүмкін."
+   }
+  },
+  {
+   "tone": "neu",
+   "lvl": "high",
+   "src": "CNBC",
+   "srcs": [
+    "CNBC"
+   ],
+   "u": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
+   "ts": "2026-12-18T19:54:20+00:00",
+   "orig": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+   "ru": {
+    "t": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+    "s": "Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices.",
+    "i": "Касается всего рынка: ставки, доходности облигаций и оценки акций роста."
+   },
+   "kk": {
+    "t": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+    "s": "Williams told CNBC in a live interview that AI is creating demand in the economy that is driving up prices.",
+    "i": "Бүкіл нарыққа әсер етеді: мөлшерлеме, облигация кірістілігі және өсу акцияларының бағасы."
+   }
+  },
+  {
+   "tone": "pos",
+   "lvl": "high",
+   "src": "CNBC",
+   "srcs": [
+    "CNBC"
+   ],
+   "u": "https://www.cnbc.com/investingclub/2026/12/18/another-hot-ipo-fast-tracked-into-the-ndx-micron-moves-up-ai-food-chain.html",
+   "ts": "2026-12-18T19:31:31+00:00",
+   "orig": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+   "ru": {
+    "t": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+    "s": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+    "i": "Сделка меняет оценку участников; часто тянет за собой похожие компании сектора."
+   },
+   "kk": {
+    "t": "Another hot IPO is fast-tracked into the Nasdaq 100 — plus, Micron moves up the AI food chain",
+    "s": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading.",
+    "i": "Мәміле қатысушылардың бағасын өзгертеді; сектордағы ұқсас компанияларға да әсер етеді."
+   }
+  },
+  {
+   "tone": "pos",
+   "lvl": "mid",
+   "src": "CNBC",
+   "srcs": [
+    "CNBC"
+   ],
+   "u": "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
+   "ts": "2026-12-18T10:25:10+00:00",
+   "orig": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+   "ru": {
+    "t": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+    "s": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory.",
+    "i": "Прямо влияет на акции компании и может задать тон всему её сектору."
+   },
+   "kk": {
+    "t": "Micron beats on earnings as revenue more than quadruples. Stock still drops",
+    "s": "Micron is in the midst of a growth surge due to AI demand and price hikes for memory.",
+    "i": "Компания акциясына тікелей әсер етеді, бүкіл секторға бағыт беруі мүмкін."
+   }
+  },
+  {
+   "tone": "pos",
+   "lvl": "mid",
+   "src": "CNBC",
+   "srcs": [
+    "CNBC"
+   ],
+   "u": "https://www.cnbc.com/2026/12/18/amazon-signs-deal-with-rival-zipline-to-boost-drone-deliveries.html",
+   "ts": "2026-12-18T19:25:48+00:00",
+   "orig": "Amazon signs deal with rival Zipline to boost drone deliveries",
+   "ru": {
+    "t": "Amazon signs deal with rival Zipline to boost drone deliveries",
+    "s": "Zipline will shuttle same-day and ultrafast Amazon deliveries in select areas beginning next year.",
+    "i": "Сделка меняет оценку участников; часто тянет за собой похожие компании сектора."
+   },
+   "kk": {
+    "t": "Amazon signs deal with rival Zipline to boost drone deliveries",
+    "s": "Zipline will shuttle same-day and ultrafast Amazon deliveries in select areas beginning next year.",
+    "i": "Мәміле қатысушылардың бағасын өзгертеді; сектордағы ұқсас компанияларға да әсер етеді."
+   }
+  },
+  {
+   "tone": "neg",
+   "lvl": "mid",
+   "src": "CNBC",
+   "srcs": [
+    "CNBC"
+   ],
+   "u": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html",
+   "ts": "2026-12-18T17:11:02+00:00",
+   "orig": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+   "ru": {
+    "t": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+    "s": "The central bank's famous \"dot plot\" faces an uncertain future.",
+    "i": "Касается всего рынка: ставки, доходности облигаций и оценки акций роста."
+   },
+   "kk": {
+    "t": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+    "s": "The central bank's famous \"dot plot\" faces an uncertain future.",
+    "i": "Бүкіл нарыққа әсер етеді: мөлшерлеме, облигация кірістілігі және өсу акцияларының бағасы."
+   }
+  },
+  {
+   "tone": "neu",
+   "lvl": "mid",
+   "src": "CNBC",
+   "srcs": [
+    "CNBC"
+   ],
+   "u": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html",
+   "ts": "2026-12-17T15:09:51+00:00",
+   "orig": "European Central Bank follows Fed with rate hike after surprise UK hold",
+   "ru": {
+    "t": "European Central Bank follows Fed with rate hike after surprise UK hold",
+    "s": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
+    "i": "Касается всего рынка: ставки, доходности облигаций и оценки акций роста."
+   },
+   "kk": {
+    "t": "European Central Bank follows Fed with rate hike after surprise UK hold",
+    "s": "In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
+    "i": "Бүкіл нарыққа әсер етеді: мөлшерлеме, облигация кірістілігі және өсу акцияларының бағасы."
+   }
+  },
+  {
+   "tone": "pos",
+   "lvl": "mid",
+   "src": "MarketWatch",
+   "srcs": [
+    "MarketWatch"
+   ],
+   "u": "https://www.marketwatch.com/story/heres-the-setup-for-tech-stocks-to-rally-through-the-end-of-the-year-910e2cf6?mod=mw_rss_topstories",
+   "ts": "2026-12-18T17:44:00+00:00",
+   "orig": "Here’s the setup for tech stocks to rally through the end of the year",
+   "ru": {
+    "t": "Here’s the setup for tech stocks to rally through the end of the year",
+    "s": "Also in Weekend Reads: IRA rules, tumbling bitcoin and gold, and advice from the Moneyist.",
+    "i": "Показывает настроение рынка в целом."
+   },
+   "kk": {
+    "t": "Here’s the setup for tech stocks to rally through the end of the year",
+    "s": "Also in Weekend Reads: IRA rules, tumbling bitcoin and gold, and advice from the Moneyist.",
+    "i": "Жалпы нарық көңіл-күйін көрсетеді."
+   }
+  }
+ ],
+ "summary": {
+  "ru": "Последняя сессия: S&P 500 вырос на 0.92%, Nasdaq 100 вырос на 1.24%, Dow Jones вырос на 1.02%. Режим рынка: NEUTRAL (без явного перевеса), признаков 3 из 6. VIX 17.8.",
+  "kk": ""
+ }
+}

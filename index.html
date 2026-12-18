@@ -418,6 +418,24 @@ svg text{font:13px var(--uf),sans-serif;fill:var(--mut)}
 .nwext{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .nwck{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:15px}.nwck input{width:20px;height:20px}
+.nfhd{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}@media(max-width:600px){.nfhd .btn{padding:8px 12px;font-size:14px;white-space:nowrap}}.nfhd h1{margin-bottom:8px}
+.nfbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 12px}.nfbar .seg{max-width:260px}.nfbar .note{margin:0;font-size:12.5px}
+.nfc{position:relative;border-radius:22px;padding:22px 24px 18px;color:#EEF2FA;background:#141B2D;overflow:hidden;box-shadow:0 14px 34px rgba(16,24,45,.18)}
+.nfc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tc)}
+.nfc.t-pos{--tc:#3FCF8E}.nfc.t-neg{--tc:#FF7B72}.nfc.t-neu{--tc:#8AA2F5}
+.nfc .k{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--tc)}
+.nfc .k .n{color:#fff;opacity:.55}.nfc .k .lv{color:#C9D3F5;font-weight:700}.nfc .k .lv i{display:inline-block;width:6px;height:10px;border-radius:2px;background:rgba(255,255,255,.2);margin-right:2px}.nfc .k .lv i.on{background:var(--tc)}
+.nfc h3{margin:10px 0 8px;font-size:22px;line-height:1.25;color:#fff}
+.nfc p{margin:0;font-size:15.5px;line-height:1.5;color:#C9D1E2}
+.nfc .im{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.06);border-left:3px solid var(--tc);font-size:14.5px;line-height:1.45;color:#E4E9F4}.nfc .im b{color:var(--tc)}
+.nfc .ft{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:#93A0B8}.nfc .ft a{margin-left:auto;color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.22);padding:7px 12px;border-radius:10px}
+.nfc .og{display:block;margin-top:8px;font-size:12px;color:#7F8BA3;font-style:italic}
+.nfnav{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 4px}.nfnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.nfdots{display:flex;gap:5px}.nfdots i{width:7px;height:7px;border-radius:9px;background:var(--track);cursor:pointer}.nfdots i.on{width:22px;background:var(--cob)}
+.nfnav .c{font-size:13px;color:var(--mut);min-width:44px;text-align:center}
+.nflist{display:grid;gap:12px}@media(min-width:1000px){.nflist{grid-template-columns:1fr 1fr}}.nflist .nfc{padding:18px 20px 14px}.nflist .nfc h3{font-size:18px}.nflist .nfc p{font-size:14.5px}
+.nfsum{margin-top:16px}.nfsum h2{margin:0 0 8px}.nfsum p{margin:0;font-size:15.5px;line-height:1.55}
+.nwsrc{margin-top:16px}.nwsrc summary{cursor:pointer}.nwsrc .nwrules{border:0;padding:0;background:none;box-shadow:none}.nwsub{font-size:15px;margin:16px 0 6px}
 .nwi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
 .nwi.nw-pos{border-left-color:var(--up)}.nwi.nw-neg{border-left-color:var(--dn)}
 .nwi .nwtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mut)}.nwi .nwtop .tk{font-size:15px;color:var(--ink);font-weight:700}
@@ -1482,19 +1500,23 @@ main .quick a{flex-direction:row!important;min-height:54px!important;gap:10px!im
 </section>
 
 <section class="view" id="v-news">
-  <a class="back" href="#more">← Ещё</a>
-  <h1>Новости</h1>
-  <p class="note" style="margin-top:-6px">Только проверенные источники. В журнал попадает новость из белого списка, и пока нет первоисточника или второго источника, она помечена «Не подтверждено».</p>
+  <a class="back" href="#market">← Рынок</a>
+  <div class="nfhd"><div><h1>Новости рынка</h1><p class="note" style="margin:-6px 0 0">Десять важных событий: факт, влияние и первоисточник.</p></div>
+  <button class="btn ghost" type="button" id="nfRe">Обновить</button></div>
+  <div class="nfbar"><div class="seg" id="nfMode"><button type="button" data-v="one">По одной</button><button type="button" data-v="all">Списком</button></div><span class="note" id="nfMeta"></span></div>
+  <div id="nfBody"></div>
+  <div id="nfSum"></div>
+  <details class="card nwsrc"><summary><b>Первоисточники и правила проверки</b></summary>
   <details class="card nwrules"><summary><b>5 правил фильтра</b></summary><ol>
     <li>Увидели заголовок, тогда найдите первоисточник: SEC EDGAR, сайт компании (IR), Fed, BLS. Нет первоисточника, значит это ещё не факт.</li>
     <li>«Источники сообщают» засчитываем только от Reuters или Bloomberg, и всё равно с пометкой «Не подтверждено».</li>
     <li>Сделку по новости делаем только после двух независимых источников.</li>
     <li>Факт отдельно от мнения: «аналитики ожидают», «возможно» это шум.</li>
     <li>Оставляем только то, что касается моих компаний: отчётность, прогноз, инсайдеры, рейтинг, суд, ставка.</li></ol></details>
-  <h2>Мои компании: первоисточники</h2>
+  <h3 class="nwsub">Мои компании</h3>
   <p class="note" style="margin-top:-4px">Тикеры из портфеля и списков. Кнопки открывают проверенные источники по каждой компании.</p>
   <div id="nwTk"></div>
-  <h2>Макро: цифры, которые двигают рынок</h2>
+  <h3 class="nwsub">Макро: цифры, которые двигают рынок</h3>
   <div class="ext nwext">
     <a href="https://www.federalreserve.gov/newsevents/pressreleases.htm" target="_blank" rel="noopener">ФРС: решения по ставке ↗</a>
     <a href="https://www.bls.gov/schedule/news_release/" target="_blank" rel="noopener">BLS: CPI и занятость, график ↗</a>
@@ -1503,7 +1525,8 @@ main .quick a{flex-direction:row!important;min-height:54px!important;gap:10px!im
     <a href="https://www.reuters.com/markets/" target="_blank" rel="noopener">Reuters: рынки ↗</a>
     <a href="https://apnews.com/hub/financial-markets" target="_blank" rel="noopener">AP: рынки ↗</a>
   </div>
-  <div style="display:flex;align-items:center;gap:10px;margin-top:18px"><h2 style="margin:0 auto 0 0">Журнал новостей</h2><button class="btn" type="button" id="nwAdd">+ Новость</button></div>
+  </details>
+  <div style="display:flex;align-items:center;gap:10px;margin-top:18px"><h2 style="margin:0 auto 0 0">Мой журнал новостей</h2><button class="btn" type="button" id="nwAdd">+ Новость</button></div>
   <div class="card" id="nwF" hidden>
     <b>Новая новость</b>
     <div class="row2"><div><label class="f" for="nwT">Тикер или «Рынок»</label><input class="in" id="nwT" autocomplete="off" autocapitalize="characters" placeholder="NVDA"></div><div><label class="f" for="nwSrc">Источник</label><select class="in" id="nwSrc"></select></div></div>
@@ -3317,6 +3340,32 @@ function seedBooks(list,remote){if(LS.get('bseed1',false))return;const now=new D
  LS.set('bseed1',true)}
 setTimeout(()=>{if(!bRef&&!LS.get('bseed1',false)){seedBooks(S.books,null);saveBooks();if(cur==='books')renderBooks();if(cur==='more')renderMore()}},9000);
 
+/* ---------- MARKET NEWS (robot: data/news.json) ---------- */
+let NF=LS.get('nfeed',null),nfI=0,nfMode=LS.get('nfmode','one');
+const nfL=()=>{try{return localStorage.getItem('bc_ui_lang')==='kk'?'kk':'ru'}catch(e){return 'ru'}};
+async function loadNF(){try{const r=await fetch('data/news.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const j=await r.json();if(!j||!j.items)return false;NF=j;LS.set('nfeed',j);if(cur==='news')renderNF();return true}catch(e){return false}}
+const NFT={pos:'Позитивно для рынка',neg:'Негативно для рынка',neu:'Нейтрально'},NFLV={high:['Высокое влияние',3],mid:['Среднее влияние',2],low:['Низкое влияние',1]};
+function nfAgo(iso){if(!iso)return '';const m=Math.round((Date.now()-Date.parse(iso))/60000);if(m<60)return m+' мин назад';const h=Math.round(m/60);return h<24?h+' ч назад':Math.round(h/24)+' дн назад'}
+function nfCard(x,i){const L=nfL(),T=(x[L]&&x[L].t)?x[L]:x.ru,lv=NFLV[x.lvl]||NFLV.mid,showOrig=x.orig&&x.orig!==T.t&&NF.mode==='ai';
+ return `<div class="nfc t-${x.tone}"><div class="k"><span class="n">${String(i+1).padStart(2,'0')}</span><span>${x.tone==='pos'?'▲':x.tone==='neg'?'▼':'●'} ${NFT[x.tone]||NFT.neu}</span><span class="lv">${[1,2,3].map(k=>`<i class="${k<=lv[1]?'on':''}"></i>`).join('')} ${lv[0]}</span></div>
+ <h3 data-noi18n>${esc(T.t)}</h3>${T.s?`<p data-noi18n>${esc(T.s)}</p>`:''}<div class="im"><b>Влияние:</b> <span data-noi18n>${esc(T.i)}</span></div>
+ <div class="ft"><span>${esc((x.srcs||[x.src]).join(' · '))}</span><span>${esc(nfAgo(x.ts))}</span><a href="${esc(x.u)}" target="_blank" rel="noopener">Источник ↗</a></div>${showOrig?`<span class="og" data-noi18n>${esc(x.orig)}</span>`:''}</div>`}
+function renderNF(){document.querySelectorAll('#nfMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===nfMode));
+ if(!NF||!NF.items||!NF.items.length){$('nfBody').innerHTML='<div class="card"><p class="note" style="margin:0">Новости ещё не загружены. Робот собирает их автоматически несколько раз в день.</p></div>';$('nfSum').innerHTML='';$('nfMeta').textContent='';return}
+ const it=NF.items;nfI=Math.max(0,Math.min(nfI,it.length-1));
+ $('nfMeta').textContent=`${it.length} событий · обновлено ${nfAgo(NF.generatedAt)} · ${(NF.sources||[]).join(', ')}`;
+ $('nfBody').innerHTML=nfMode==='all'?`<div class="nflist">${it.map(nfCard).join('')}</div>`
+  :nfCard(it[nfI],nfI)+`<div class="nfnav"><button type="button" data-nfm="-1" aria-label="Назад">‹</button><div class="nfdots">${it.map((_,k)=>`<i class="${k===nfI?'on':''}" data-nfg="${k}"></i>`).join('')}</div><span class="c">${nfI+1} / ${it.length}</span><button type="button" data-nfm="1" aria-label="Вперёд">›</button></div>`;
+ const L=nfL(),sm=NF.summary&&(NF.summary[L]||NF.summary.ru);
+ $('nfSum').innerHTML=sm?`<div class="card nfsum"><h2>Главное для рынка США</h2><p data-noi18n>${esc(sm)}</p></div>`:''}
+$('nfBody').addEventListener('click',e=>{const m=e.target.closest('[data-nfm]'),g=e.target.closest('[data-nfg]');if(!NF)return;const n=NF.items.length;
+ if(m){nfI=(nfI+ +m.dataset.nfm+n)%n;renderNF()}else if(g){nfI=+g.dataset.nfg;renderNF()}});
+let nfX=null;$('nfBody').addEventListener('touchstart',e=>{nfX=e.touches[0].clientX},{passive:true});
+$('nfBody').addEventListener('touchend',e=>{if(nfX==null||nfMode!=='one'||!NF)return;const d=e.changedTouches[0].clientX-nfX;nfX=null;if(Math.abs(d)>50){const n=NF.items.length;nfI=(nfI+(d<0?1:-1)+n)%n;renderNF()}});
+document.addEventListener('keydown',e=>{if(cur!=='news'||nfMode!=='one'||!NF||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const n=NF.items.length;if(e.key==='ArrowRight'){nfI=(nfI+1)%n;renderNF()}if(e.key==='ArrowLeft'){nfI=(nfI-1+n)%n;renderNF()}});
+$('nfMode').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){nfMode=b.dataset.v;LS.set('nfmode',nfMode);renderNF()}});
+$('nfRe').addEventListener('click',async()=>{const ok=await loadNF();toast(ok?'Новости обновлены':'Не удалось загрузить новости')});
+
 /* ---------- NEWS (verified only) ---------- */
 const NWSRC=[['sec','SEC EDGAR',1],['ir','Сайт компании (IR)',1],['fed','ФРС / BLS / BEA',1],['reuters','Reuters',0],['bloomberg','Bloomberg',0],['ap','AP',0],['wsj','WSJ',0],['ft','Financial Times',0]];
 const NWK=[['earn','Отчётность'],['guide','Прогноз'],['ins','Инсайдеры'],['rate','Рейтинг'],['law','Суд / регулятор'],['deal','Сделка M&A'],['macro','Ставка / макро']];
@@ -3374,7 +3423,7 @@ function route(){let v=location.hash.slice(1);if(ALIAS[v]){const a=ALIAS[v];if(a
  if(v==='stock'){if(S.sel)openStock(S.sel);else{location.hash='radar';return}}
  if(v==='pos'&&!renderPos()){location.hash='fort';return}
  if(v==='learn')renderLearn();if(v==='folder'&&!renderFolder()){location.hash='learn';return}if(v==='lesson'&&!renderLesson()){location.hash='learn';return}
- if(v==='ins'&&!renderIns()){location.hash='books';return}if(v==='strong')renderStrong();if(v==='habits')renderHabits();if(v==='tasks')renderTasks();if(v==='news')renderNews();if(v==='market')renderMarket();if(v==='money')renderMoney();if(v==='grow')renderGrow();if(v==='scr')renderScr();if(v==='ideas')renderIdeas();if(v==='train')renderTrain();if(v==='settings')renderSettings();if(v==='more')renderMore();if(v==='books')renderBooks();if(v==='book'&&!renderBook()){location.hash='books';return}if(v==='mind')renderMind();if(v==='settings')renderUi();if(v==='calc')renderCalcV();if(v==='jour')renderJour();if(v==='dash')renderDash();if(v==='books'||v==='today')paintRead();
+ if(v==='ins'&&!renderIns()){location.hash='books';return}if(v==='strong')renderStrong();if(v==='habits')renderHabits();if(v==='tasks')renderTasks();if(v==='news'){renderNF();renderNews();loadNF()}if(v==='market')renderMarket();if(v==='money')renderMoney();if(v==='grow')renderGrow();if(v==='scr')renderScr();if(v==='ideas')renderIdeas();if(v==='train')renderTrain();if(v==='settings')renderSettings();if(v==='more')renderMore();if(v==='books')renderBooks();if(v==='book'&&!renderBook()){location.hash='books';return}if(v==='mind')renderMind();if(v==='settings')renderUi();if(v==='calc')renderCalcV();if(v==='jour')renderJour();if(v==='dash')renderDash();if(v==='books'||v==='today')paintRead();
 
  if(cur!==v)window.scrollTo(0,0);cur=v}
 function renderAll(){const v=cur;
@@ -3384,7 +3433,7 @@ function renderAll(){const v=cur;
  renderAcc();$('tValL').textContent=S.pf===ALLPF?'Все счета · стоимость':accOf(S.pf).n+' · стоимость счёта';$('sync').textContent=S.mode==='db'?(S.loaded?'Сохранено':'Загрузка…'):'На этом устройстве';document.querySelectorAll('.curs').forEach(e=>e.textContent=S.cur)}
 window.addEventListener('hashchange',route);
 
-loadLocal();MD=LS.get('mdata',null);route();renderAll();connect();loadMD();loadSC();
+loadLocal();MD=LS.get('mdata',null);route();renderAll();connect();loadMD();loadNF();loadSC();
 }
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&(!window.claude||window.claude.cloud)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
