@@ -674,6 +674,21 @@ h1{font-weight:800}h2{font-weight:800}
 .wc.wadd{background:transparent;border:1.5px dashed rgba(20,32,46,.2);box-shadow:none;color:var(--cob)}
 .wnew{display:flex;gap:8px;margin-top:4px}.wnew .in{flex:1;min-height:40px}.wnew .btn{min-height:40px;padding:0 16px}
 .wnew[hidden]{display:none}
+.wdd{margin:0 0 8px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(28,44,70,.06);overflow:hidden}
+.wddh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;min-height:48px}
+.wddt{font-weight:600;font-size:15px;flex:none}
+.wddn{flex:none;min-width:20px;height:20px;border-radius:99px;background:var(--fill);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.wdds{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--mut);text-align:right}
+.wddh svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2;transition:transform .2s}
+.wdd.open .wddh svg{transform:rotate(180deg)}
+.wddl{border-top:1px solid rgba(20,32,46,.07);padding:4px 6px 8px}
+.wopt{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 8px;font:500 14.5px/1.25 var(--uf),sans-serif;color:var(--ink);cursor:pointer;text-align:left;border-radius:10px}
+.wopt:active{background:rgba(20,32,46,.05)}
+.wopt i{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid rgba(20,32,46,.25);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800;color:#fff}
+.wopt.on i{background:var(--cob);border-color:var(--cob)}
+.wopt.wadd{color:var(--cob)}.wopt.wadd i{border-style:dashed;color:var(--cob);font-size:16px}
+.wddl .wnew{padding:4px 8px 0}
+
 </style>
 <style id="glass">
 @import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap');
@@ -3171,18 +3186,23 @@ function sync(lbl,on){var t=ta();if(!t)return;var v=t.value;
  else{v=v.split(lbl).join('').replace(/,\s*,/g,',').replace(/^\s*,\s*/,'').replace(/,\s*$/,'').trim()}
  t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}))}
 function curGrade(){var b=document.querySelector('#gGrade [aria-pressed=true],#gGrade .on');return b?b.dataset.v:(G()&&G().grade)}
+var OPEN={};
 function paint(){var box=document.getElementById('gWhyC');var g=G();if(!box||!g)return;if(!Array.isArray(g.wt))g.wt=[];
  var cust=LS(),gr=curGrade(),h='';
  WG.forEach(function(grp,gi){var items=grp[1].slice();if(grp[0]==='Сигнал')cust.forEach(function(c,i){items.push(['u'+i,c])});
-  h+='<div class="wgr"><span class="wgl">'+grp[0]+'</span><div class="wch">';
-  items.forEach(function(x){var on=grp[2]==='grade'?gr===x[0]:g.wt.indexOf(x[0])>=0;h+='<button type="button" class="wc'+(grp[2]==='grade'?' wq':'')+(on?' on':'')+'" data-w="'+x[0]+'" data-gi="'+gi+'">'+x[1]+'</button>'});
-  if(grp[0]==='Сигнал')h+='<button type="button" class="wc wadd" data-add="1">+ свой</button>';
-  h+='</div></div>'});
- h+='<div class="wnew"'+(NEW?'':' hidden')+'><input class="in" maxlength="40" placeholder="Например: сигнал от Алмата"><button type="button" class="btn">OK</button></div>';
+  if(grp[2]==='grade'){h+='<div class="wgr"><span class="wgl">'+grp[0]+'</span><div class="wch">';
+   items.forEach(function(x){h+='<button type="button" class="wc wq'+(gr===x[0]?' on':'')+'" data-w="'+x[0]+'" data-gi="'+gi+'">'+x[1]+'</button>'});h+='</div></div>';return}
+  var sel=items.filter(function(x){return g.wt.indexOf(x[0])>=0});
+  h+='<div class="wdd'+(OPEN[gi]?' open':'')+'"><button type="button" class="wddh" data-tg="'+gi+'"><span class="wddt">'+grp[0]+'</span>'+(sel.length?'<span class="wddn">'+sel.length+'</span>':'')+'<span class="wdds">'+(sel.length?sel.map(function(x){return x[1]}).join(', '):'Выберите')+'</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>';
+  if(OPEN[gi]){h+='<div class="wddl">';items.forEach(function(x){var on=g.wt.indexOf(x[0])>=0;h+='<button type="button" class="wopt'+(on?' on':'')+'" data-w="'+x[0]+'" data-gi="'+gi+'"><i>'+(on?'✓':'')+'</i>'+x[1]+'</button>'});
+   if(grp[0]==='Сигнал')h+='<button type="button" class="wopt wadd" data-add="1"><i>+</i>Свой вариант</button>'+'<div class="wnew"'+(NEW?'':' hidden')+'><input class="in" maxlength="40" placeholder="Например: сигнал от Алмата"><button type="button" class="btn">OK</button></div>';
+   h+='</div>'}
+  h+='</div>'});
  box.innerHTML=h}
 function find(gi,k){var grp=WG[gi],c=LS();if(grp[0]==='Сигнал'&&k[0]==='u')return [k,c[+k.slice(1)]];for(var i=0;i<grp[1].length;i++)if(grp[1][i][0]===k)return grp[1][i]}
 function click(e){var b=e.target.closest('button');if(!b)return;var box=document.getElementById('gWhyC'),g=G();if(!g)return;
- if(b.dataset.add){NEW=!NEW;var w=box.querySelector('.wnew');w.hidden=!NEW;if(NEW)w.querySelector('input').focus();return}
+ if(b.dataset.tg!=null){OPEN[b.dataset.tg]=!OPEN[b.dataset.tg];paint();return}
+ if(b.dataset.add){NEW=!NEW;var w=box.querySelector('.wnew');if(w){w.hidden=!NEW;if(NEW)w.querySelector('input').focus()}return}
  if(b.closest('.wnew')){var inp=box.querySelector('.wnew input'),v=inp.value.trim();if(v){var c=LS();if(c.indexOf(v)<0){c.push(v);localStorage.setItem('bc_whyc',JSON.stringify(c))}var k='u'+LS().indexOf(v);if(g.wt.indexOf(k)<0)g.wt.push(k);sync(v,true)}NEW=false;paint();return}
  var k=b.dataset.w,gi=+b.dataset.gi,x=find(gi,k);if(!x)return;
  if(WG[gi][2]==='grade'){var p=document.querySelector('#gGrade [data-v="'+k+'"]');if(p)p.click();setTimeout(paint,30);return}
@@ -3195,6 +3215,7 @@ function mount(){var t=ta();if(!t)return;if(!document.getElementById('gWhyC')){v
 var prev=window.__prePaint;window.__prePaint=function(){prev&&prev();mount()};
 if(document.readyState!='loading')mount();else document.addEventListener('DOMContentLoaded',mount);
 })();
+
 </script>
 </body>
 </html>
