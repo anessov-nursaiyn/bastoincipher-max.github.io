@@ -200,6 +200,15 @@ textarea.in{min-height:84px;resize:vertical}
 .ladder .mk i{width:18px;height:18px;border-radius:50%;border:3px solid var(--card);margin-left:0}
 .ladder .mk em{font-style:normal;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ladder .mk.now em{color:var(--ink);font-weight:800}
+.pch{position:relative;margin:10px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 8px 4px}
+.pch .pchTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 6px 6px}
+.pch .pchTop b{font-size:13px;color:var(--mut);font-weight:600;margin-right:auto}
+.pch .pchR{display:flex;gap:4px}.pch .pchR button{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:9px;padding:4px 10px;font:600 13px var(--uf);cursor:pointer}
+.pch .pchR button[aria-pressed=true]{background:var(--cobd);border-color:var(--cobd);color:#fff}
+.pch svg{display:block;width:100%;height:380px;font:12px var(--uf);user-select:none;touch-action:pan-y}
+.pch .pchTip{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);font-size:12px;border-radius:8px;padding:5px 8px;white-space:nowrap;display:none;z-index:2}
+.pch .pchSrc{font-size:11px;color:var(--mut);padding:2px 6px 4px}
+@media(max-width:640px){.pch svg{height:320px}}
 .mrow{display:grid;grid-template-columns:8em minmax(0,1fr) 5em;gap:8px;align-items:center;padding:6px 0;font-size:14px}
 .track{position:relative;height:24px;background:var(--track);border-radius:7px}
 .track i{position:absolute;top:0;bottom:0;border-radius:7px}
@@ -1280,6 +1289,7 @@ a.t[data-co]{color:inherit;text-decoration:none;border-bottom:1px dashed current
   <a class="back" href="#fort">← Портфель</a>
   <h1 id="pTk"></h1>
   <p class="note" id="pSub" style="margin-top:-6px"></p>
+  <div class="pch" id="pChart" hidden><div class="pchTop"><b>График и ваши уровни</b><div class="pchR" id="pchR"><button type="button" data-r="63">3М</button><button type="button" data-r="126">6М</button><button type="button" data-r="999">1Г</button></div></div><svg id="pchS"></svg><div class="pchTip" id="pchTip"></div><div class="pchSrc" id="pchSrc"></div></div>
   <div class="ladder" id="ladder"></div>
   <p class="note" id="pNote"></p>
   <div class="acts"><button class="btn ghost" type="button" id="pAdd">+ Докупить</button><button class="btn" type="button" id="pSell">Продать</button></div>
@@ -2528,10 +2538,63 @@ function renderPos(){const p=positions().find(x=>x.tk===S.pos);if(!p){return fal
   let lastY=-99;for(const m of mk.sort((a,b)=>b[1]-a[1])){let y=Y(m[1]);if(y-lastY<7)y=lastY+7;lastY=y;
    h+=`<div class="mk${m[3]?' now':''}" style="top:${y}%"><span>${money(m[1])}</span><i style="background:${m[2]}"></i><em>${m[0]}${avg&&m[0]!=='Вход (ср.)'?' · '+pct((m[1]-avg)/avg*100):''}</em></div>`}
   $('ladder').innerHTML=h}
+ pchShow(p,now,avg,L);
  const nt=[];if(now&&L.stop)nt.push(`До стопа ${((now-L.stop)/now*100).toFixed(1)}%`);if(now&&L.target)nt.push(`До TP1 ${((L.target-now)/now*100).toFixed(1)}%`);if(avg&&L.stop&&L.target&&avg>L.stop)nt.push(`Риск : прибыль 1 : ${((L.target-avg)/(avg-L.stop)).toFixed(2)}`);if(!now)nt.push('Введите текущую цену в разделе «Обновить цены» в Портфеле');
  $('pNote').textContent=nt.join(' · ');$('pSell').disabled=!(p.qty>0);
  $('pHist').innerHTML=byDate(T().filter(t=>t.ticker===p.tk)).map(t=>`<article class="tr" tabindex="0" data-id="${esc(t.id)}"><div class="trh"><span class="side ${t.side==='sell'?'sell':''}">${t.side==='sell'?'ПРОДАЖА':'ПОКУПКА'}</span><b>${fdate(t.date)}</b><span class="ret">${money(t.price)} × ${esc(t.qty)}</span></div>${t.why?`<p class="why">${esc(t.why)}</p>`:''}${tShots(t)}${t.broke?`<p class="broke">${esc(t.broke)}</p>`:''}</article>`).join('');
  return true}
+/* position price chart: candles + own levels (data/px/<T>.json from robot) */
+const PXH={};let PCH=null,pchRange=+(localStorage.getItem('bc_pchR')||(innerWidth<560?63:126));const MSH=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+async function pxHist(t){if(t in PXH)return PXH[t];PXH[t]=null;try{const r=await fetch('data/px/'+encodeURIComponent(t)+'.json?t='+Math.floor(Date.now()/36e5),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.c&&j.c.length)PXH[t]=j}}catch(e){}return PXH[t]}
+function pchShow(p,now,avg,L){const tk=p.tk;PCH={p,now,avg,L,tk};
+ const h=PXH[tk];if(h){pchApply(h);return}
+ if(!(tk in PXH)){$('pChart').hidden=true;$('ladder').hidden=false;pxHist(tk).then(j=>{if(PCH&&PCH.tk===tk&&j)pchApply(j)})}else{$('pChart').hidden=true;$('ladder').hidden=false}}
+function pchApply(h){$('pChart').hidden=false;$('ladder').hidden=true;
+ const last=h.c[h.c.length-1];if(!PCH.now){PCH.now=last[4];PCH.auto=true}
+ $('pchSrc').textContent='Свечи: Yahoo Finance, дневные, до '+fdate(h.asOf)+(PCH.auto?' · «Сейчас» = последнее закрытие':'');
+ document.querySelectorAll('#pchR button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===pchRange)));pchDraw()}
+$('pchR').onclick=e=>{const b=e.target.closest('button');if(!b)return;pchRange=+b.dataset.r;try{localStorage.setItem('bc_pchR',pchRange)}catch(e){}document.querySelectorAll('#pchR button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));pchDraw()};
+function pchDraw(){const sv=$('pchS');if(!PCH||$('pChart').hidden)return;const h=PXH[PCH.tk];if(!h)return;
+ const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+ const c=h.c.slice(-pchRange),{now,avg,L}=PCH;
+ const lv=[['TP3',+L.t3,'var(--up)','d'],['TP2',+L.t2,'var(--up)','d'],['TP1',+L.target,'var(--up)','d'],['Вход (ср.)',avg,'var(--mut)','s'],['Стоп',+L.stop,'var(--dn)','d'],['Сейчас',now,'var(--cob)','n']].filter(m=>m[1]>0);
+ let lo=Math.min(...c.map(x=>x[3]),...lv.map(m=>m[1])),hi=Math.max(...c.map(x=>x[2]),...lv.map(m=>m[1]));const pad=(hi-lo)*.06||1;lo-=pad;hi+=pad;
+ const cp=W<560,LW=cp?116:Math.min(190,Math.max(132,W*.26)),Lp=6,R=W-LW,Tp=8,B=24,n=c.length,cw=(R-Lp)/n;
+ const X=i=>Lp+(i+.5)*cw,Y=v=>Tp+(hi-v)/(hi-lo)*(H-Tp-B);
+ let g='';
+ // grid
+ const st=(()=>{const r=(hi-lo)/5,p=Math.pow(10,Math.floor(Math.log10(r))),k=r/p;return (k<1.5?1:k<3.5?2:k<7.5?5:10)*p})();
+ for(let v=Math.ceil(lo/st)*st;v<hi;v+=st)g+=`<line x1="${Lp}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity=".08"/>`;
+ // months
+ let pm='';c.forEach((x,i)=>{const m=x[0].slice(0,7);if(m!==pm){if(pm)g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Tp}" y2="${H-B}" stroke="currentColor" stroke-opacity=".06"/><text x="${X(i)}" y="${H-7}" text-anchor="middle" fill="var(--mut)">${MSH[+x[0].slice(5,7)-1]}</text>`;pm=m}});
+ // zones entry→TP1 / entry→stop
+ if(avg&&+L.target)g+=`<rect x="${Lp}" width="${R-Lp}" y="${Y(Math.max(avg,+L.target))}" height="${Math.abs(Y(avg)-Y(+L.target))}" fill="var(--up)" fill-opacity=".07"/>`;
+ if(avg&&+L.stop)g+=`<rect x="${Lp}" width="${R-Lp}" y="${Y(Math.max(avg,+L.stop))}" height="${Math.abs(Y(avg)-Y(+L.stop))}" fill="var(--dn)" fill-opacity=".07"/>`;
+ // candles
+ const bw=Math.max(1,Math.min(9,cw*.66));
+ c.forEach((x,i)=>{const up=x[4]>=x[1],col=up?'var(--up)':'var(--dn)',yo=Y(x[1]),yc=Y(x[4]);
+  g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(x[2])}" y2="${Y(x[3])}" stroke="${col}" stroke-width="1"/><rect x="${X(i)-bw/2}" width="${bw}" y="${Math.min(yo,yc)}" height="${Math.max(1,Math.abs(yo-yc))}" fill="${col}"/>`});
+ // own trades
+ const di={};c.forEach((x,i)=>di[x[0]]=i);
+ T().filter(t=>t.ticker===PCH.tk&&t.date).forEach(t=>{let i=di[t.date];if(i==null){i=c.findIndex(x=>x[0]>=t.date);if(i<0)return}const b=t.side!=='sell',x=X(i),y=b?Y(c[i][3])+10:Y(c[i][2])-10;
+  g+=b?`<path d="M${x} ${y-6}l6 10h-12z" fill="var(--cob)" stroke="var(--card)" stroke-width="1.5"><title>Покупка ${fdate(t.date)} · ${money(t.price)}</title></path>`:`<path d="M${x} ${y+6}l6 -10h-12z" fill="var(--coral)" stroke="var(--card)" stroke-width="1.5"><title>Продажа ${fdate(t.date)} · ${money(t.price)}</title></path>`});
+ // level lines + labels (labels nudged apart)
+ const tags=lv.map(m=>({m,y:Y(m[1])})).sort((a,b)=>a.y-b.y);const gap=22;
+ for(let i=1;i<tags.length;i++)if(tags[i].y-tags[i-1].y<gap)tags[i].y=tags[i-1].y+gap;
+ const ov=tags.length?tags[tags.length-1].y-(H-B-10):0;if(ov>0)tags.forEach(t=>t.y-=ov);
+ for(const {m,y} of tags){const ly=Y(m[1]),col=m[2],isN=m[3]==='n';
+  g+=`<line x1="${Lp}" x2="${R}" y1="${ly}" y2="${ly}" stroke="${col}" stroke-width="${isN?1.6:1.3}" ${m[3]==='d'?'stroke-dasharray="6 5"':''}/>`;
+  g+=`<path d="M${R} ${ly}L${R+8} ${y}" stroke="${col}" fill="none"/>`;
+  const txt=cp?`${m[0]==='Вход (ср.)'?'Вход':m[0]} ${money(m[1])}`:`${money(m[1])}  ${m[0]}${avg&&m[0]!=='Вход (ср.)'?' '+pct((m[1]-avg)/avg*100):''}`;
+  g+=`<rect x="${R+8}" y="${y-10}" width="${LW-10}" height="20" rx="6" fill="${isN?col:'var(--card)'}" stroke="${col}"/><text x="${R+(cp?13:15)}" y="${y+4}" style="fill:${isN?'#fff':'var(--ink)'};font-weight:${isN?700:600};font-size:${cp?11:12}px">${esc(txt)}</text>`}
+ g+=`<line id="pchX" x1="0" x2="0" y1="${Tp}" y2="${H-B}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>`;
+ sv.style.color='var(--mut)';sv.innerHTML=g;
+ const tip=$('pchTip');sv.onpointermove=e=>{const r=sv.getBoundingClientRect(),mx=e.clientX-r.left;if(mx>R){sv.onpointerleave();return}const i=Math.max(0,Math.min(n-1,Math.floor((mx-Lp)/cw))),x=c[i],ln=$('pchX');
+  ln.setAttribute('x1',X(i));ln.setAttribute('x2',X(i));ln.setAttribute('visibility','visible');
+  tip.style.display='block';tip.innerHTML=`${fdate(x[0])} · О ${money(x[1])} · М ${money(x[2])} · Мин ${money(x[3])} · З <b>${money(x[4])}</b>`;
+  const tw=tip.offsetWidth;tip.style.left=Math.max(4,Math.min(r.width-tw-4,X(i)-tw/2))+8+'px';tip.style.top='44px'};
+ sv.onpointerleave=()=>{tip.style.display='none';const ln=$('pchX');if(ln)ln.setAttribute('visibility','hidden')}}
+new ResizeObserver(()=>pchDraw()).observe($('pchS'));
 $('pHist').addEventListener('click',e=>{const a=e.target.closest('.tr');if(!a)return;const t=T().find(x=>x.id===a.dataset.id);if(t){S.edit=t;S.prefill=null;location.hash='add'}});
 $('pAdd').onclick=()=>{const p=positions().find(x=>x.tk===S.pos);startGate({tk:S.pos,in:PX()[S.pos]||'',stop:p&&p.last&&p.last.stop||''})};
 $('pSell').onclick=()=>{const p=positions().find(x=>x.tk===S.pos);if(!p)return;S.edit=null;S.prefill={side:'sell',ticker:p.tk,qty:+p.qty.toFixed(4),price:PX()[p.tk]??'',date:today()};location.hash='add'};
