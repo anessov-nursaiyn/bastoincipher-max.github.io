@@ -62,14 +62,12 @@ def main():
     for t in etfs:
         src = PROXY[t][0] if t in PROXY else t
         lst = holdings(src)
-        if len(lst) < 8 and src in FALLBACK:
+        if src in FALLBACK:
             have = {h['t'] for h in lst}
-            lst += [{'t': x, 'n': x, 'w': None} for x in FALLBACK[src] if x not in have]
+            lst += [{'t': x, 'n': x, 'w': None, 'fb': 1} for x in FALLBACK[src] if x not in have]
         H[t] = lst
         if t in PROXY:
             NOTE[t] = PROXY[t][1]
-        elif len(lst) and any(h['w'] is None for h in lst):
-            NOTE[t] = 'Yahoo даёт неполный состав этого ETF, поэтому список дополнен главными компаниями темы (без доли).'
     syms = sorted({h['t'] for v in H.values() for h in v} | {'SPY'})
     px = yf.download(syms, period='1y', interval='1d', auto_adjust=True, progress=False, threads=False)['Close']
     if isinstance(px, pd.Series):
@@ -88,19 +86,26 @@ def main():
         stats[s] = {'p': r(c.iloc[-1], 2), 'd1': r(d1), 'w1': r(w1), 'm1': r(m1), 'm3': r(m3),
                     'hi': r((c.iloc[-1] / hi - 1) * 100), 'vs': r(None if m1 is None or s1m is None else m1 - s1m),
                     'sc': r(0.5 * (m3 or 0) + 0.3 * (m1 or 0) + 0.2 * (w1 or 0))}
-    for lst in H.values():
-        for h in lst:
+    out = {}
+    for t, lst in H.items():
+        rows = [{**h, **stats[h['t']]} for h in lst if h['t'] in stats and not h.get('fb')]
+        if len(rows) < 8:
+            extra = [{**h, **stats[h['t']]} for h in lst if h['t'] in stats and h.get('fb')]
+            rows += extra[:10 - len(rows)]
+            if extra and t not in NOTE:
+                NOTE[t] = 'Yahoo даёт неполный состав этого ETF, поэтому список дополнен главными компаниями темы (без доли).'
+        for x in rows:
+            x.pop('fb', None)
+        rows.sort(key=lambda x: -(x['sc'] or -999))
+        if rows:
+            out[t] = rows
+    for rows in out.values():
+        for h in rows:
             if h['n'] == h['t']:
                 try:
                     h['n'] = yf.Ticker(h['t']).info.get('shortName') or h['t']
                 except Exception:  # noqa: BLE001
                     pass
-    out = {}
-    for t, lst in H.items():
-        rows = [{**h, **stats[h['t']]} for h in lst if h['t'] in stats]
-        rows.sort(key=lambda x: -(x['sc'] or -999))
-        if rows:
-            out[t] = rows
     data = {'v': 1, 'asOf': str(spy.index[-1].date()),
             'generatedAt': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
             'source': 'Yahoo Finance · расчёт Bastion Cipher', 'etf': out, 'note': NOTE}
