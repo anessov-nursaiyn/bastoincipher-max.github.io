@@ -1036,7 +1036,7 @@ main .quick a{flex-direction:row!important;min-height:54px!important;gap:10px!im
 </section>
 
 <section class="view" id="v-radar">
-  <div style="display:flex;align-items:center;gap:10px"><h1 style="margin-right:auto">Список</h1><div class="seg" id="rView" style="width:190px"><button type="button" data-v="table">Таблица</button><button type="button" data-v="radar">Радар фаз</button></div></div>
+  <div style="display:flex;align-items:center;gap:10px"><h1 style="margin-right:auto">План</h1><div class="seg" id="rView" style="width:190px"><button type="button" data-v="table">Таблица</button><button type="button" data-v="radar">Радар фаз</button></div></div>
   <div class="filters" id="rFilt"></div>
   <a class="rcard" href="#strong" style="text-decoration:none;color:inherit;margin:8px 0"><div style="flex:1;min-width:0"><b style="display:block">★ Сильные компании месяца</b><span class="note">Дёшево — покупать, дорого — продавать</span></div><span style="font-size:22px;color:var(--mut)">›</span></a>
   <div class="card" id="rLf" hidden style="margin:8px 0"><b id="rLfT">Новый список</b><div class="row2" style="grid-template-columns:minmax(0,1fr) auto auto;align-items:center;margin-top:8px"><input class="in" id="rLfN" maxlength="40" placeholder="Например: На этой неделе"><button class="btn" type="button" id="rLfOk">Сохранить</button><button class="btn ghost" type="button" id="rLfX">Отмена</button></div></div>
@@ -1051,7 +1051,7 @@ main .quick a{flex-direction:row!important;min-height:54px!important;gap:10px!im
 </section>
 
 <section class="view" id="v-stock">
-  <a class="back" href="#radar">← Список</a>
+  <a class="back" href="#radar">← План</a>
   <h1 id="sTk"></h1>
   <p id="sDesc" style="margin-top:-6px"></p>
   <label class="f" for="sName">Полное название компании</label><input class="in" id="sName" autocomplete="off" placeholder="Например, ASML Holding N.V.">
@@ -1254,7 +1254,7 @@ main .quick a{flex-direction:row!important;min-height:54px!important;gap:10px!im
 </section>
 
 <section class="view" id="v-strong">
-  <a class="back" href="#radar">← Список</a>
+  <a class="back" href="#radar">← План</a>
   <h1>Сильные компании месяца</h1>
   <p class="note" style="margin-top:-6px">Каждый месяц записывайте компании с самым сильным фундаменталом. Покупайте, когда дёшево, продавайте, когда дорого.</p>
   <div class="jnav"><button class="rdb" type="button" id="stPrev" aria-label="Предыдущий месяц">‹</button><b id="stMon"></b><button class="rdb" type="button" id="stNext" aria-label="Следующий месяц">›</button></div>
@@ -1473,7 +1473,7 @@ main .quick a{flex-direction:row!important;min-height:54px!important;gap:10px!im
   <h2>5 разделов</h2>
   <ol class="olist">
     <li><div><b>Главная</b>Сводка счёта, рынок, события недели, акции у уровня покупки.</div></li>
-    <li><div><b>Список</b>Таблица акций с фазой сектора, халяль-меткой и расстоянием до уровня.</div></li>
+    <li><div><b>План</b>Таблица акций с фазой сектора, халяль-меткой и расстоянием до уровня.</div></li>
     <li><div><b>Сделка</b>Новая сделка: расчёт объёма по риску, эмоция и сетап, проверка перед входом.</div></li>
     <li><div><b>Портфель</b>Позиции, журнал сделок и аналитика.</div></li>
     <li><div><b>Ещё</b>48 уроков, тренажёр, книги и настройки.</div></li>
@@ -1648,7 +1648,7 @@ main .quick a{flex-direction:row!important;min-height:54px!important;gap:10px!im
 
 <div class="tabs"><nav id="nav">
   <a href="#today" data-v="today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Главная</a>
-  <a href="#radar" data-v="radar"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Список</a>
+  <a href="#radar" data-v="radar"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>План</a>
   <a href="#market" data-v="market" class="dsk"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-9"/></svg>Рынок</a>
   <a href="#gate" data-v="gate" class="gatebtn" aria-label="Новая сделка"><span><svg viewBox="0 0 24 24"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg></span>Сделка</a>
   <a href="#fort" data-v="fort"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg>Портфель</a>
@@ -3359,7 +3359,7 @@ $('nwList').addEventListener('click',e=>{const b=e.target.closest('[data-nwdel]'
 /* ---------- ROUTING ---------- */
 const VIEWS=['grow','today','radar','stock','gate','fort','pos','add','learn','folder','lesson','train','settings','brand','more','books','book','mind','calc','jour','dash','strong','news','ins','habits','tasks','market','money','scr','ideas'];
 const ALIAS={journal:['fort','log'],portfolio:['fort','map'],insights:['fort','mirror'],watch:['radar']};
-const TITLE={grow:'Что растёт',market:'Рынок',money:'Деньги',ins:'Книги',today:'Главная',radar:'Список',stock:'Список',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи',scr:'Скринер',ideas:'Идеи'};
+const TITLE={grow:'Что растёт',market:'Рынок',money:'Деньги',ins:'Книги',today:'Главная',radar:'План',stock:'План',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи',scr:'Скринер',ideas:'Идеи'};
 const NAVOF={grow:'market',market:'market',money:'market',ins:'books',stock:'radar',pos:'fort',add:'fort',learn:'learn',folder:'learn',lesson:'learn',train:'learn',settings:'more',brand:'more',books:'books',book:'books',mind:'books',calc:'gate',jour:'fort',dash:'today',strong:'market',news:'market',tasks:'tasks',scr:'market',ideas:'market'};
 const SUBG=[[['market','Рынок сегодня'],['grow','Что растёт'],['money','Куда идут деньги'],['scr','Скринер'],['ideas','Идеи'],['strong','Сильные компании'],['news','Новости']],[['gate','Сделка'],['calc','Калькулятор позиции']],[['learn','Уроки'],['train','Тренажёр входа']],[['settings','Настройки'],['brand','О приложении']]];
 function subnav(v){document.querySelectorAll('.subnav').forEach(e=>e.remove());const g=SUBG.find(g=>g.some(x=>x[0]===v));if(!g)return;const sec=$('v-'+v);if(!sec)return;const d=document.createElement('div');d.className='subnav';d.innerHTML=g.map(([k,n])=>`<a href="#${k}"${k===v?' aria-current="page"':''}>${n}</a>`).join('');const b=sec.querySelector(':scope > a.back');if(b)b.after(d);else sec.prepend(d)}
