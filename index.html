@@ -1023,6 +1023,12 @@ main .quick a{flex-direction:row!important;min-height:54px!important;gap:10px!im
 .gtb a{color:inherit}
 @media(max-width:699px){.gtb .hx{display:none}}
 </style>
+<style id="mktv">
+.tvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:799px){.tvg{grid-template-columns:1fr}}
+.tvc{height:340px;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line,#E3E8EF)}
+@media(min-width:1000px){header.top{position:fixed!important;top:0;left:0;right:0;background:rgba(236,241,247,.96)!important}body{padding-top:var(--hh,72px)}}
+</style>
 </head>
 <body>
 <header class="top"><div class="topin"><a href="#today" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none" aria-label="Главная"><span id="logoTop"></span><div class="word">Bastion Cipher<small id="vTitle">Главная</small></div></a><button class="acc" type="button" id="accBtn" aria-label="Брокерский счёт"><i>🏦</i><span id="accNm">Основной</span><b>▾</b></button><span class="sync" id="sync">Загрузка…</span><a class="gear" href="#settings" aria-label="Настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></header>
@@ -1553,7 +1559,7 @@ main .quick a{flex-direction:row!important;min-height:54px!important;gap:10px!im
 
 <section class="view" id="v-grow">
   <a class="back" href="#market">← Рынок</a>
-  <h1>Что растёт сейчас</h1>
+  <h1>Maps</h1>
   <p class="note" style="margin-top:-6px">Карта акций S&amp;P 500 и темы рынка за месяц, неделю и день.</p>
   <h2>Карта S&amp;P 500 <small>размер — капитализация, цвет — изменение за день</small></h2>
   <div class="hm" id="grHm"></div>
@@ -1594,7 +1600,7 @@ main .quick a{flex-direction:row!important;min-height:54px!important;gap:10px!im
   <div id="mAdvice"></div>
   <div class="menu">
     <a href="#market"><i>🧭</i><b>Рынок сегодня</b><span id="mMk"></span><i>›</i></a>
-    <a href="#grow"><i>🟩</i><b>Что растёт сейчас</b><span></span><i>›</i></a>
+    <a href="#grow"><i>🟩</i><b>Maps</b><span></span><i>›</i></a>
     <a href="#money"><i>🔄</i><b>Куда идут деньги</b><span id="mMo"></span><i>›</i></a>
     <a href="#scr"><i>🔎</i><b>Скринер</b><span id="mScr"></span><i>›</i></a>
     <a href="#ideas"><i>💡</i><b>Идеи</b><span id="mIdea"></span><i>›</i></a>
@@ -1892,10 +1898,10 @@ function renderMarket(){if(!MD){$('mkBody').innerHTML='<div class="card"><p clas
  const mac=(MD.macro||[]).map(x=>{const ch=x.v!=null&&x.prev!=null?(x.v>x.prev?'▲':x.v<x.prev?'▼':'='):'';return `<a class="mc" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="n">${esc(x.n)}</span><span class="v">${fm(x.v,x.unit)}<small>${x.unit}</small></span><span class="p">${ch} Предыдущее: ${fm(x.prev,x.unit)} ${x.unit} · ${esc(macroPer(x))}</span>${x.core!=null?`<span class="p">Базовый CPI: ${fm(x.core,'%')}% г/г</span>`:''}<span class="hint">${MHINT[x.id]||''}</span><span class="src">FRED ↗</span></a>`}).join('');
  const ch=(MD.charts||[]).map(x=>`<a class="mc" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.tv)}" target="_blank" rel="noopener"><span class="n">${esc(x.n)}</span><span class="v" style="font-size:19px">${x.last==null?'—':x.last.toLocaleString('ru-RU',{maximumFractionDigits:2})}</span><span class="p"><b class="${cls(x.chg)}">${x.chg==null?'':pct(x.chg)}</b> за день · ${x.m1==null?'':pct(x.m1)} за месяц</span>${spark(x.spark)}<span class="src">3 месяца · TradingView ↗</span></a>`).join('');
  $('mkBody').innerHTML=regimeCard(true)+`<h2>Фундаментальный фон <small>последние данные США</small></h2><div class="mgrid">${mac}</div>
- <h2>Индексы, нефть, облигации, Bitcoin</h2><div class="mgrid">${ch}</div>
+ <h2>Индексы, нефть, облигации, Bitcoin <small>выберите период на графике</small></h2><div class="tvg" id="mkTv"></div>
  <a class="rcard" href="#money" style="text-decoration:none;color:inherit"><div style="flex:1"><b style="display:block">🔄 Куда идут деньги</b><span class="note">Секторы и темы против S&amp;P 500</span></div><span style="font-size:22px;color:var(--mut)">›</span></a>
  <details class="card"><summary><b>Как считается режим</b></summary><p class="note">Шесть признаков, по одному баллу: SPY и QQQ выше EMA50; равновзвешенный S&amp;P 500 (RSP) и малые компании (IWM) сильнее SPY за месяц; VIX ниже 20; не меньше 6 из 11 секторов выше EMA50. 5–6 баллов — ON (если SPY выше 200-дневной средней), 3–4 — NEUTRAL, 0–2 — OFF. Лимиты позиций берутся из ваших правил в Калькуляторе.</p></details>
- <p class="mdnote">Сессия ${esc(mdDot(MD.asOf))} · ${esc(MD.source||'')}. Это ориентир, а не рекомендация.</p>`}
+ <p class="mdnote">Сессия ${esc(mdDot(MD.asOf))} · ${esc(MD.source||'')}. Это ориентир, а не рекомендация.</p>`;mkTv()}
 const EST={leader:['Лидер','var(--up)','Сильнее SPY за 3 месяца и за месяц, линия силы выше средней.'],turning:['Разворот вверх','var(--cob)','Был слабее рынка, нашёл дно и загибается вверх.'],pullback:['Лидер на откате','#d08a1e','За 3 месяца сильнее SPY, но последний месяц остывает.'],basing:['Формирует дно','#8a90a3','Новых минимумов нет, разворот ещё не подтверждён.'],lagging:['Отстаёт','var(--dn)','Слабее SPY и обновляет минимумы — пока не трогаем.']};
 let moF='all';
 function rrgSvg(rows){const W=340,H=300,P=26,pts=rows.flatMap(r=>(r.rrg||[]).filter(p=>p[0]!=null&&p[1]!=null));if(!pts.length)return '';
@@ -1963,6 +1969,14 @@ function renderGrow(){grHeat();if(!MD||!MD.themes){$('grBody').innerHTML='<div c
  <p class="note" style="margin-top:-4px">Это список для проверки, а не прогноз. Базу и объём проверяйте на графике.</p>
  <div class="card" style="padding:6px 10px;overflow-x:auto"><table class="gtb"><thead><tr><th>Тема / ETF</th><th>Месяц</th><th>Неделя</th><th>День</th><th class="l hx">Как ведёт себя</th><th class="l">Что проверить</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.n)}</b><small><a href="#grow" data-etf="${esc(x.t)}">${esc(x.t)} · акции →</a></small></td><td class="${cls(x.ret['1M'])}">${f(x.ret['1M'])}</td><td class="${cls(x.ret['5D'])}">${f(x.ret['5D'])}</td><td class="${cls(x.ret['1D'])}">${f(x.ret['1D'])}</td><td class="l hx">${esc(x.b[1])}<small>${esc(x.b[2])}</small></td><td class="l">${esc(x.b[3])}<small><a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.t)}" target="_blank" rel="noopener">График ETF ↗</a></small></td></tr>`).join('')}</tbody></table></div>
  <p class="mdnote">Сессия ${esc(mdDot(MD.asOf))} · ${esc(MD.source||'')} · карта: TradingView. Ориентир для поиска идей, не рекомендация.</p>`}
+
+const MKTV=[['S&P 500','FOREXCOM:SPXUSD'],['Nasdaq 100','FOREXCOM:NSXUSD'],['Dow Jones','FOREXCOM:DJI'],['Нефть WTI','TVC:USOIL'],['Доходность 10Y','TVC:US10Y'],['Bitcoin','BITSTAMP:BTCUSD']];
+function mkTv(){const box=$('mkTv');if(!box)return;const dark=document.documentElement.getAttribute('data-ui')==='dark';
+ box.innerHTML=MKTV.map(()=>'<div class="tvc"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div></div>').join('');
+ box.querySelectorAll('.tradingview-widget-container').forEach((c,i)=>{const [n,sym]=MKTV[i],sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js';sc.async=true;
+ sc.text=JSON.stringify({symbols:[[n,sym+'|3M']],chartOnly:false,width:'100%',height:'100%',locale:'ru',colorTheme:dark?'dark':'light',autosize:true,showVolume:false,showMA:false,hideDateRanges:false,hideMarketStatus:true,hideSymbolLogo:false,scalePosition:'right',scaleMode:'Normal',fontFamily:'-apple-system, BlinkMacSystemFont, sans-serif',fontSize:'10',noTimeScale:false,valuesTracking:'1',changeMode:'price-and-percent',chartType:'area',lineWidth:2,lineType:0,dateRanges:['1d|1','1m|30','3m|60','12m|1D','60m|1W','all|1M']});c.appendChild(sc)})}
+function setHH(){const h=document.querySelector('header.top');if(h)document.body.style.setProperty('--hh',h.offsetHeight+'px')}
+addEventListener('resize',setHH);setTimeout(setHH,0);setTimeout(setHH,1500);
 
 let HD=null;
 async function openEtf(t){const r0=(MD.radar||[]).concat(MD.themes||[]).find(x=>x.t===t)||{t,n:''};$('etfH').textContent=t+(r0.n?' · '+r0.n:'');$('etfS').hidden=false;
@@ -3409,9 +3423,9 @@ $('nwList').addEventListener('click',e=>{const b=e.target.closest('[data-nwdel]'
 /* ---------- ROUTING ---------- */
 const VIEWS=['grow','today','radar','stock','gate','fort','pos','add','learn','folder','lesson','train','settings','brand','more','books','book','mind','calc','jour','dash','strong','news','ins','habits','tasks','market','money','scr','ideas'];
 const ALIAS={journal:['fort','log'],portfolio:['fort','map'],insights:['fort','mirror'],watch:['radar']};
-const TITLE={grow:'Что растёт',market:'Рынок',money:'Деньги',ins:'Книги',today:'Главная',radar:'План',stock:'План',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи',scr:'Скринер',ideas:'Идеи'};
+const TITLE={grow:'Maps',market:'Рынок',money:'Деньги',ins:'Книги',today:'Главная',radar:'План',stock:'План',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи',scr:'Скринер',ideas:'Идеи'};
 const NAVOF={grow:'market',market:'market',money:'market',ins:'books',stock:'radar',pos:'fort',add:'fort',learn:'learn',folder:'learn',lesson:'learn',train:'learn',settings:'more',brand:'more',books:'books',book:'books',mind:'books',calc:'gate',jour:'fort',dash:'today',strong:'market',news:'market',tasks:'tasks',scr:'market',ideas:'market'};
-const SUBG=[[['market','Рынок сегодня'],['grow','Что растёт'],['money','Куда идут деньги'],['scr','Скринер'],['ideas','Идеи'],['strong','Сильные компании'],['news','Новости']],[['gate','Сделка'],['calc','Калькулятор позиции']],[['learn','Уроки'],['train','Тренажёр входа']],[['settings','Настройки'],['brand','О приложении']]];
+const SUBG=[[['market','Рынок сегодня'],['grow','Maps'],['money','Куда идут деньги'],['scr','Скринер'],['ideas','Идеи'],['strong','Сильные компании'],['news','Новости']],[['gate','Сделка'],['calc','Калькулятор позиции']],[['learn','Уроки'],['train','Тренажёр входа']],[['settings','Настройки'],['brand','О приложении']]];
 function subnav(v){document.querySelectorAll('.subnav').forEach(e=>e.remove());const g=SUBG.find(g=>g.some(x=>x[0]===v));if(!g)return;const sec=$('v-'+v);if(!sec)return;const d=document.createElement('div');d.className='subnav';d.innerHTML=g.map(([k,n])=>`<a href="#${k}"${k===v?' aria-current="page"':''}>${n}</a>`).join('');const b=sec.querySelector(':scope > a.back');if(b)b.after(d);else sec.prepend(d)}
 let cur='';
 function route(){let v=location.hash.slice(1);if(ALIAS[v]){const a=ALIAS[v];if(a[1])S.fseg=a[1];history.replaceState(null,'','#'+a[0]);v=a[0]}if(!VIEWS.includes(v))v='today';
