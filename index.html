@@ -42,6 +42,9 @@ a{color:var(--cob)}
 @media(max-width:430px){.acc b{display:none}.acc{padding:6px 10px;gap:5px}.acc i{font-size:14px}}
 #accSet{text-decoration:none;width:100%;justify-content:center;display:flex;align-items:center}
 .accl{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.accw{display:flex;gap:6px;align-items:stretch}.accw .acci{flex:1;min-width:0}
+.acced{flex:none;width:46px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font-size:17px;cursor:pointer}
+.accf{border:1px solid #3056D3;border-radius:14px;padding:12px;background:var(--card)}
 .acci{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;cursor:pointer;font:inherit}
 .acci.on{border-color:#3056D3;box-shadow:0 0 0 2px color-mix(in srgb,#3056D3 22%,transparent)}
 .acci .ab{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font:700 14px/1 var(--uf),sans-serif}
@@ -1617,12 +1620,18 @@ function renderAcc(){const a=S.pf===ALLPF?{n:'Все счета'}:accOf(S.pf);$(
  document.querySelectorAll('.accsel').forEach(sel=>{const v=sel.value||tgtPf();sel.innerHTML=S.pfs.map(p=>`<option value="${esc(p.id)}">${esc(p.n)}${p.b?' — '+esc(p.b):''}</option>`).join('');sel.value=S.pfs.some(p=>p.id===v)?v:tgtPf()});
  const many=S.pfs.length>1;['fAccW','cAccW'].forEach(i=>{const w=$(i);if(w)w.hidden=!many});
  if($('accS').hidden)return;
- const row=(id,n,sub,col,ini)=>{const st=accStats(id);return `<button class="acci${S.pf===id?' on':''}" type="button" data-acc="${esc(id)}"><span class="ab" style="background:${col}">${ini}</span><span class="am"><b>${esc(n)}</b><small>${esc(sub)}${sub?' · ':''}${st.n} ${plN(st.n)}</small></span><span class="av">${money(st.val,0)}<small class="${cls(st.pl)}">${st.inv?pct(st.pl/st.inv*100):'—'}</small></span></button>`};
+ const row=(id,n,sub,col,ini)=>{const st=accStats(id);if(id!==ALLPF&&S.accEd===id){const p=accOf(id),nt=S.trades.filter(t=>pfOf(t)===id).length,canDel=S.pfs.length>1&&!nt;return `<div class="accf"><div class="row2"><div><label class="f" for="aeN">Название счёта</label><input class="in" id="aeN" value="${esc(p.n)}" placeholder="Например: Freedom · Долгосрок"></div><div><label class="f" for="aeB">Брокер</label><input class="in" id="aeB" list="brkL" value="${esc(p.b||'')}" placeholder="Freedom"></div></div><div class="row2"><div><label class="f" for="aeNo">Номер счёта</label><input class="in" id="aeNo" value="${esc(p.no||'')}" placeholder="4 цифры"></div><div></div></div><div class="acts" style="margin-top:6px"><button class="btn" type="button" data-aesave="${esc(id)}">Сохранить</button><button class="btn ghost" type="button" data-aecancel="1">Отмена</button>${canDel?`<button class="btn ghost" type="button" data-aedel="${esc(id)}">Удалить</button>`:''}</div></div>`}
+ return (id===ALLPF?'':'<div class="accw">')+`<button class="acci${S.pf===id?' on':''}" type="button" data-acc="${esc(id)}"><span class="ab" style="background:${col}">${ini}</span><span class="am"><b>${esc(n)}</b><small>${esc(sub)}${sub?' · ':''}${st.n} ${plN(st.n)}</small></span><span class="av">${money(st.val,0)}<small class="${cls(st.pl)}">${st.inv?pct(st.pl/st.inv*100):'—'}</small></span></button>`+(id===ALLPF?'':`<button class="acced" type="button" data-acced="${esc(id)}" aria-label="Переименовать счёт" title="Переименовать">✎</button></div>`)};
  $('accL').innerHTML=(many?row(ALLPF,'Все счета','сводно по '+S.pfs.length+' счетам','#1A2233','∑'):'')+S.pfs.map(p=>row(p.id,p.n,accSub(p),accCol(p.id),esc(String(p.b||p.n||'?').trim().slice(0,1).toUpperCase()))).join('')}
-$('accBtn').onclick=()=>{$('accS').hidden=false;renderAcc()};
+$('accBtn').onclick=()=>{S.accEd=null;$('accS').hidden=false;renderAcc()};
 $('accX').onclick=()=>{$('accS').hidden=true};
-$('accS').addEventListener('click',e=>{if(e.target===$('accS')){$('accS').hidden=true;return}const b=e.target.closest('[data-acc]');if(b){setAcc(b.dataset.acc);$('accS').hidden=true;toast('Счёт: '+(b.dataset.acc===ALLPF?'Все счета':accOf(b.dataset.acc).n))}});
+$('accS').addEventListener('click',e=>{if(e.target===$('accS')){$('accS').hidden=true;return}
+ const ed=e.target.closest('[data-acced]');if(ed){S.accEd=ed.dataset.acced;renderAcc();const i=$('aeN');if(i){i.focus();i.select()}return}
+ if(e.target.closest('[data-aecancel]')){S.accEd=null;renderAcc();return}
+ const sv=e.target.closest('[data-aesave]');if(sv){const p=S.pfs.find(x=>x.id===sv.dataset.aesave);const n=$('aeN').value.trim();if(!n){toast('Введите название счёта');return}if(p){p.n=n;p.b=$('aeB').value.trim();p.no=$('aeNo').value.trim()}S.accEd=null;saveMeta();renderAll();renderAcc();if(location.hash==='#settings')renderSettings();toast('Счёт сохранён');return}
+ const dl=e.target.closest('[data-aedel]');if(dl){const id=dl.dataset.aedel;S.pfs=S.pfs.filter(p=>p.id!==id);S.accEd=null;saveMeta();if(S.pf===id)setAcc(S.pfs[0].id);else renderAcc();toast('Счёт удалён');return}const b=e.target.closest('[data-acc]');if(b){setAcc(b.dataset.acc);$('accS').hidden=true;toast('Счёт: '+(b.dataset.acc===ALLPF?'Все счета':accOf(b.dataset.acc).n))}});
 $('accSet').onclick=()=>{$('accS').hidden=true};
+$('accS').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.accf')){e.preventDefault();const b=document.querySelector('[data-aesave]');if(b)b.click()}});
 $('anAdd').onclick=()=>{const b=$('anB').value.trim(),no=$('anNo').value.trim();let n=$('anN').value.trim()||b;if(!n){toast('Введите название или брокера');return}const id='p'+Date.now().toString(36);S.pfs.push({id,n,b,no});saveMeta();['anN','anB','anNo'].forEach(i=>$(i).value='');$('accNew').open=false;setAcc(id);toast('Счёт добавлен')};
 const PX=()=>S.px;
 const byDate=a=>a.slice().sort((x,y)=>(y.date+(y.ts||'')).localeCompare(x.date+(x.ts||'')));
@@ -2208,7 +2217,7 @@ const tro=new ResizeObserver(()=>{if(TR&&location.hash==='#train')drawTrain()});
 
 /* ---------- SETTINGS ---------- */
 function renderSettings(){$('lang').value=LANG;$('cur').value=S.cur;$('limit').value=S.limit;$('setDep').value=S.depo;$('setRisk').value=S.risk;$('setLim').value=S.plim;
- $('pfList').innerHTML=S.pfs.map(p=>{const n=(real()?S.trades:[]).filter(t=>pfOf(t)===p.id).length;return `<div class="wi" style="cursor:default"><div><b>${esc(p.n)}</b><div class="nm">${p.b||p.no?esc(accSub(p))+' · ':''}${n} записей${p.id===S.pf?' · открыт':''}</div></div><div class="lv">${p.id!==S.pf?`<button class="mini" type="button" data-pfo="${esc(p.id)}">Открыть</button>`:''} ${p.id!=='main'&&!n?`<button class="mini" type="button" data-pfd="${esc(p.id)}">Удалить</button>`:''}</div></div>`}).join('')}
+ $('pfList').innerHTML=S.pfs.map(p=>{const n=(real()?S.trades:[]).filter(t=>pfOf(t)===p.id).length;return `<div class="wi" style="cursor:default"><div><b>${esc(p.n)}</b><div class="nm">${p.b||p.no?esc(accSub(p))+' · ':''}${n} записей${p.id===S.pf?' · открыт':''}</div></div><div class="lv"><button class="mini" type="button" data-pfe="${esc(p.id)}">✎ Изменить</button> ${p.id!==S.pf?`<button class="mini" type="button" data-pfo="${esc(p.id)}">Открыть</button>`:''} ${p.id!=='main'&&!n?`<button class="mini" type="button" data-pfd="${esc(p.id)}">Удалить</button>`:''}</div></div>`}).join('')}
 $('lang').onchange=e=>{try{localStorage.setItem('bc_lang',JSON.stringify(e.target.value))}catch(x){}location.reload()};
 $('cur').onchange=e=>{S.cur=e.target.value;saveMeta();renderAll()};
 $('limit').onchange=e=>{S.limit=e.target.value;saveMeta()};
@@ -2216,7 +2225,7 @@ $('setDep').onchange=e=>{S.depo=num(e.target.value);saveMeta()};
 $('setRisk').onchange=e=>{S.risk=num(e.target.value)||1;saveMeta()};
 $('setLim').onchange=e=>{S.plim=num(e.target.value)||15;saveMeta()};
 $('pfAdd').onclick=()=>{const n=$('pfNew').value.trim();if(!n){toast('Введите название счёта');return}const id='p'+Date.now().toString(36);S.pfs.push({id,n});saveMeta();$('pfNew').value='';toast('Счёт добавлен');setAcc(id);renderSettings()};
-$('pfList').addEventListener('click',e=>{const o=e.target.closest('[data-pfo]');if(o){setAcc(o.dataset.pfo);renderSettings();toast('Счёт переключён');return}
+$('pfList').addEventListener('click',e=>{const pe=e.target.closest('[data-pfe]');if(pe){S.accEd=pe.dataset.pfe;$('accS').hidden=false;renderAcc();const i=$('aeN');if(i){i.focus();i.select()}return}const o=e.target.closest('[data-pfo]');if(o){setAcc(o.dataset.pfo);renderSettings();toast('Счёт переключён');return}
  const d=e.target.closest('[data-pfd]');if(d){S.pfs=S.pfs.filter(p=>p.id!==d.dataset.pfd);saveMeta();if(S.pf===d.dataset.pfd)setAcc(S.pfs[0].id);renderSettings();renderAcc()}});
 $('exp').onclick=async()=>{const H=['date','side','ticker','price','qty','dip','mood','conf','grade','setup','stop','target','t2','t3','broke','pf','why'];
  const csv=[H.join(',')].concat(byDate(ALL()).map(t=>H.map(k=>{const v=k==='mood'?(MM[t.mood]||{}).n||'':k==='setup'?SETN[t.setup]||'':k==='pf'?(S.pfs.find(p=>p.id===pfOf(t))||{}).n||'':t[k]??'';return /[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v}).join(','))).join('\n');
