@@ -48,9 +48,24 @@ def ret(s, n):
 
 def load_prices():
     tickers = sorted(set(BENCH + list(SECTORS) + list(THEMES) + [c[0] for c in CHARTS]))
-    df = yf.download(tickers, period='14mo', interval='1d', auto_adjust=True, progress=False, group_by='column', threads=True)
-    close = df['Close'].dropna(how='all')
-    return close
+    df = yf.download(tickers, period='14mo', interval='1d', auto_adjust=True, progress=False, group_by='column', threads=False)
+    close = df['Close'].copy()
+    # retry tickers that came back empty (Yahoo hiccups), one by one
+    for t in tickers:
+        if t not in close or close[t].dropna().empty:
+            for _ in range(3):
+                try:
+                    one = yf.download(t, period='14mo', interval='1d', auto_adjust=True, progress=False, threads=False)['Close']
+                    one = one.iloc[:, 0] if hasattr(one, 'columns') else one
+                    if not one.dropna().empty:
+                        close[t] = one
+                        break
+                except Exception as e:
+                    print('retry fail', t, e, file=sys.stderr)
+    missing = [t for t in BENCH if t not in close or close[t].dropna().empty]
+    if missing:
+        raise SystemExit(f'benchmarks missing: {missing}; keeping the previous market.json')
+    return close.dropna(how='all')
 
 
 def regime(c, sectors_above):

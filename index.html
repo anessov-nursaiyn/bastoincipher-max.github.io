@@ -747,6 +747,47 @@ h2{font:600 17px/1.25 Onest,sans-serif!important;letter-spacing:-.01em}
 .tkDn{background:rgba(255,255,255,.6)!important;border:1.5px solid rgba(20,32,46,.18)!important;box-shadow:none!important}
 .tkShIn{background:rgba(248,250,253,.95)!important;backdrop-filter:var(--gl-blur)}
 
+
+/* ---- market module ---- */
+.rg{border-radius:18px;padding:16px;margin-bottom:10px;background:light-dark(#15233F,#111A2E);color:#EEF2FA;position:relative;overflow:hidden}
+.rg .k{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#A9B6D3;display:flex;align-items:center;gap:6px}
+.rg .k i{width:8px;height:8px;border-radius:50%;background:var(--rc)}
+.rg .big{font:800 40px/1.05 Manrope,var(--uf),sans-serif;letter-spacing:.01em;color:var(--rc);margin:6px 0 2px}
+.rg .h{font-weight:700;font-size:17px}
+.rg .s{font-size:13.5px;color:#C5CEE0;margin:2px 0 10px}
+.rg .chips{display:flex;flex-wrap:wrap;gap:6px}
+.rg .chips span{font-size:12.5px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.rg .chips span.ok::before{content:'✓ ';color:#5BD69A}.rg .chips span.no::before{content:'✕ ';color:#FF8A80}
+.rg .lim{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);font-size:14px}
+.rg .lim b{color:#fff}
+.rg .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:#9AA7C2}
+.rg .ft a{color:#BFD0FF;font-weight:700;text-decoration:none;font-size:13px}
+.rg .ov{margin-top:8px;font-size:12.5px;color:#F6C76E}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none}
+.mc .n{font-size:12.5px;color:var(--mut);font-weight:600}
+.mc .v{font:800 22px/1.2 var(--uf),sans-serif}
+.mc .v small{font-size:13px;font-weight:600;color:var(--mut);margin-left:3px}
+.mc .p{font-size:12px;color:var(--mut)}
+.mc .hint{font-size:12px;line-height:1.35;margin-top:4px}
+.mc .src{font-size:11.5px;color:var(--cob);font-weight:700;margin-top:auto;padding-top:6px}
+.spk{width:100%;height:38px;display:block;margin:6px 0 2px}
+.etf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:4px 10px;color:inherit;text-decoration:none}
+.etf .t{font-weight:800;font-size:16px}.etf .nm{font-size:13px;color:var(--mut)}
+.etf .st{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;color:#fff;background:var(--sc);margin-left:6px;vertical-align:2px}
+.etf .ex{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;color:var(--mut)}
+.etf .ex b{display:block;font-size:14px;color:var(--ink)}
+.etf .ex b.up{color:var(--up)}.etf .ex b.dn{color:var(--dn)}
+.etf .nt{grid-column:1/-1;font-size:12.5px;color:var(--mut)}
+.rrg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:10px}
+.rrg svg{width:100%;height:auto;display:block}
+.thm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.thm a{border-radius:12px;padding:9px;color:#fff;text-decoration:none;display:flex;flex-direction:column;min-height:74px}
+.thm a b{font-size:13.5px;line-height:1.2}.thm a small{font-size:11px;opacity:.85}
+.thm a span{margin-top:auto;font-weight:800;font-size:15px}
+.focus{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:10px}
+.focus .lab{color:var(--cob)}
+.mdnote{font-size:12px;color:var(--mut);margin:10px 2px}
 </style>
 </head>
 <body>
@@ -763,6 +804,7 @@ h2{font:600 17px/1.25 Onest,sans-serif!important;letter-spacing:-.01em}
     <a href="#calc"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2M16 12v4"/></svg><span>Калькулятор</span></a>
   </nav>
   <div id="tTask"></div>
+  <div id="tRegime"></div>
   <div id="tMarket"></div>
   <div id="tGate"></div>
   <div id="tRead"></div>
@@ -1267,10 +1309,25 @@ h2{font:600 17px/1.25 Onest,sans-serif!important;letter-spacing:-.01em}
   <div id="nwList"></div>
 </section>
 
+<section class="view" id="v-market">
+  <a class="back" href="#today">← Главная</a>
+  <h1>Рынок сегодня</h1>
+  <div id="mkBody"></div>
+</section>
+
+<section class="view" id="v-money">
+  <a class="back" href="#more">← Ещё</a>
+  <h1>Куда идут деньги</h1>
+  <p class="note" style="margin-top:-6px">Секторы и темы против S&amp;P 500: кто лидирует, кто разворачивается со дна.</p>
+  <div id="moBody"></div>
+</section>
+
 <section class="view" id="v-more">
   <h1>Ещё</h1>
   <div id="mAdvice"></div>
   <div class="menu">
+    <a href="#market"><i>🧭</i><b>Рынок сегодня</b><span id="mMk"></span><i>›</i></a>
+    <a href="#money"><i>🔄</i><b>Куда идут деньги</b><span id="mMo"></span><i>›</i></a>
     <a href="#tasks"><i>🗂️</i><b>Задачи</b><span id="mTask"></span><i>›</i></a>
     <a href="#habits"><i>✅</i><b>Привычки</b><span id="mHab"></span><i>›</i></a>
     <a href="#learn"><i>📘</i><b>Обучение</b><span id="mLes"></span><i>›</i></a>
@@ -1503,7 +1560,8 @@ function renderToday(){
  renderTkHome();
  $('demoNote').hidden=true;
  const m=S.market||{};const st=MK[m.s];
- $('tMarket').innerHTML=`<div class="mkt${m.s==='down'||m.s==='corr'?' warnm':''}"><span class="lab">Рынок</span><div class="seg">${Object.entries(MK).map(([k,v])=>`<button type="button" data-mk="${k}" aria-pressed="${m.s===k}">${v[0]}</button>`).join('')}</div></div>${st?`<p class="note mkh">${st[1]}</p>`:''}`;
+ $('tRegime').innerHTML=regimeCard(false);
+ $('tMarket').innerHTML=`<div class="mkt${m.s==='down'||m.s==='corr'?' warnm':''}"><span class="lab">${MD?'Своя оценка':'Рынок'}</span><div class="seg">${Object.entries(MK).map(([k,v])=>`<button type="button" data-mk="${k}" aria-pressed="${m.s===k}">${v[0]}</button>`).join('')}</div></div>${st?`<p class="note mkh">${st[1]}</p>`:''}`;
  const al=[];for(const e of todayEvents())if(e.imp==='high')al.push(`Сегодня: ${esc(e.t)}. Новых позиций не открывать.`);
  const px=PX();for(const p of positions())if(p.qty>0&&p.last&&+p.last.stop&&px[p.tk]){const g=(px[p.tk]-p.last.stop)/px[p.tk]*100;if(g<=3)al.push(`${esc(p.tk)} близко к стопу: ${g<=0?'ниже стопа':'осталось '+g.toFixed(1)+'%'}.`)}
  $('tGate').innerHTML=al.length?`<div class="card alert"><div class="lab">ВНИМАНИЕ</div>${al.map(a=>`<div style="font-weight:700">${a}</div>`).join('')}</div>`:'';
@@ -1531,6 +1589,75 @@ $('eSave').onclick=()=>{const t=$('eTxt').value.trim(),d=$('eDate').value;if(!t|
 $('tNear').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){S.sel=o.dataset.open;location.hash='stock'}});
 $('tRule').addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;if(!b.dataset.fold){location.hash='books';return}S.fold=b.dataset.fold;location.hash='folder'});
 $('tSunday').addEventListener('change',e=>{const c=e.target.closest('[data-sun]');if(!c)return;const k=wkey();const s=new Set(S.sunday[k]||[]);c.checked?s.add(c.dataset.sun):s.delete(c.dataset.sun);S.sunday={[k]:[...s]};saveMeta();renderToday()});
+
+
+/* ---------- MARKET DATA (daily robot: data/market.json) ---------- */
+let MD=null;
+async function loadMD(){try{const r=await fetch('data/market.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.regime)return;MD=j;LS.set('mdata',j);
+ if(cur==='today')renderToday();if(cur==='market')renderMarket();if(cur==='money')renderMoney();if(cur==='more')renderMore()}catch(e){}}
+const RG={on:{n:'ON',h:'Рынок растёт',c:'#5BD69A'},neu:{n:'NEUTRAL',h:'Без явного перевеса',c:'#F6C76E'},off:{n:'OFF',h:'Рынок слабый',c:'#FF8A80'}};
+const mdDate=s=>{const d=pd(s);return d.getDate()+' '+MON[d.getMonth()]};
+const mdDot=s=>{const d=pd(s);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+function regimeCard(full){if(!MD||!MD.regime)return '';const g=MD.regime,R=RG[g.mode]||RG.neu,M=MODES[g.mode]||MODES.neu;
+ const dep=+S.depo,man=(S.market||{}).s,manM=man?{up:'on',corr:'neu',down:'off'}[man]:null;let lim=M.t;
+ try{if(!LS.get('cmode',null)&&!manM&&dep>0){const Rm=modeRoom(dep);if(Rm.m.tot)lim+=` Свободно под покупки: <b>${money(Rm.room||0,0)}</b> (в акциях ${(Rm.inv/dep*100).toFixed(1)}% из ${Rm.m.tot}%).`;else lim+=` Одна позиция: <b>${money(dep*M.min/100,0)}–${money(dep*M.max/100,0)}</b>.`}}catch(e){}
+ const chips=(full?g.signs:g.signs).map(x=>`<span class="${x.ok?'ok':'no'}">${esc(x.t)}</span>`).join('');
+ return `<div class="rg" style="--rc:${R.c}"><div class="k"><i></i>РЕЖИМ РЫНКА · АВТО</div><div class="big">${R.n}</div><div class="h">${R.h}</div>
+ <div class="s">Положительных признаков: ${g.score} из ${g.of}${g.spyBelow200?' · SPY ниже 200-дневной средней':''}</div><div class="chips">${chips}</div>
+ <div class="lim">${lim}</div>${manM&&manM!==g.mode?`<div class="ov">Вы выбрали вручную «${MK[man][0]}» — калькулятор использует вашу оценку.</div>`:''}
+ <div class="ft"><span>${esc(mdDate(MD.asOf))} · обновлено автоматически</span>${full?'':'<a href="#market">Подробно →</a>'}</div></div>`}
+function spark(a,b,up){a=(a||[]).filter(x=>x!=null);if(a.length<2)return '';const W=120,H=36,bb=(b||[]).filter(x=>x!=null),all=a.concat(bb),mn=Math.min(...all),mx=Math.max(...all),k=mx-mn||1;
+ const P=arr=>arr.map((v,i)=>(i/(arr.length-1)*W).toFixed(1)+','+(H-2-(v-mn)/k*(H-4)).toFixed(1)).join(' ');if(up==null)up=a[a.length-1]>=a[0];
+ return `<svg class="spk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${bb.length>1?`<polyline points="${P(bb)}" fill="none" stroke="var(--mut)" stroke-width="1.2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" opacity=".8"/>`:''}<polyline points="${P(a)}" fill="none" stroke="${up?'var(--up)':'var(--dn)'}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+const MHINT={CPIAUCSL:'Инфляция падает — давление на ставку слабеет, плюс для акций роста.',DFEDTARU:'Высокая ставка — дорогие деньги, давление на оценки компаний.',PAYEMS:'Слабые данные по работе повышают шанс снижения ставки, но говорят о замедлении.',UNRATE:'Рост безработицы — сигнал замедления экономики.',ICSA:'Выше 250 тыс. в неделю — тревожный сигнал для экономики.',A191RL1Q225SBEA:'Рост выше 2% годовых — экономика крепкая.'};
+const MDAY={CPIAUCSL:'m',PAYEMS:'m',UNRATE:'m',A191RL1Q225SBEA:'q'};
+function macroPer(x){const d=pd(x.date);if(MDAY[x.id]==='m')return ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][d.getMonth()]+' '+d.getFullYear();if(MDAY[x.id]==='q')return (Math.floor(d.getMonth()/3)+1)+' квартал '+d.getFullYear();return (x.id==='ICSA'?'Неделя до ':'На ')+mdDot(x.date)}
+function renderMarket(){if(!MD){$('mkBody').innerHTML='<div class="card"><p class="note" style="margin:0">Данные рынка ещё не загружены. Они обновляются автоматически каждый торговый день.</p></div>';return}
+ const fm=(v,u)=>v==null?'—':(u==='тыс.'?Math.round(v).toLocaleString('ru-RU'):v.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}));
+ const mac=(MD.macro||[]).map(x=>{const ch=x.v!=null&&x.prev!=null?(x.v>x.prev?'▲':x.v<x.prev?'▼':'='):'';return `<a class="mc" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="n">${esc(x.n)}</span><span class="v">${fm(x.v,x.unit)}<small>${x.unit}</small></span><span class="p">${ch} Предыдущее: ${fm(x.prev,x.unit)} ${x.unit} · ${esc(macroPer(x))}</span>${x.core!=null?`<span class="p">Базовый CPI: ${fm(x.core,'%')}% г/г</span>`:''}<span class="hint">${MHINT[x.id]||''}</span><span class="src">FRED ↗</span></a>`}).join('');
+ const ch=(MD.charts||[]).map(x=>`<a class="mc" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.tv)}" target="_blank" rel="noopener"><span class="n">${esc(x.n)}</span><span class="v" style="font-size:19px">${x.last==null?'—':x.last.toLocaleString('ru-RU',{maximumFractionDigits:2})}</span><span class="p"><b class="${cls(x.chg)}">${x.chg==null?'':pct(x.chg)}</b> за день · ${x.m1==null?'':pct(x.m1)} за месяц</span>${spark(x.spark)}<span class="src">3 месяца · TradingView ↗</span></a>`).join('');
+ $('mkBody').innerHTML=regimeCard(true)+`<h2>Фундаментальный фон <small>последние данные США</small></h2><div class="mgrid">${mac}</div>
+ <h2>Индексы, нефть, облигации, Bitcoin</h2><div class="mgrid">${ch}</div>
+ <a class="rcard" href="#money" style="text-decoration:none;color:inherit"><div style="flex:1"><b style="display:block">🔄 Куда идут деньги</b><span class="note">Секторы и темы против S&amp;P 500</span></div><span style="font-size:22px;color:var(--mut)">›</span></a>
+ <details class="card"><summary><b>Как считается режим</b></summary><p class="note">Шесть признаков, по одному баллу: SPY и QQQ выше EMA50; равновзвешенный S&amp;P 500 (RSP) и малые компании (IWM) сильнее SPY за месяц; VIX ниже 20; не меньше 6 из 11 секторов выше EMA50. 5–6 баллов — ON (если SPY выше 200-дневной средней), 3–4 — NEUTRAL, 0–2 — OFF. Лимиты позиций берутся из ваших правил в Калькуляторе.</p></details>
+ <p class="mdnote">Сессия ${esc(mdDot(MD.asOf))} · ${esc(MD.source||'')}. Это ориентир, а не рекомендация.</p>`}
+const EST={leader:['Лидер','var(--up)','Сильнее SPY за 3 месяца и за месяц, линия силы выше средней.'],turning:['Разворот вверх','var(--cob)','Был слабее рынка, нашёл дно и загибается вверх.'],pullback:['Лидер на откате','#d08a1e','За 3 месяца сильнее SPY, но последний месяц остывает.'],basing:['Формирует дно','#8a90a3','Новых минимумов нет, разворот ещё не подтверждён.'],lagging:['Отстаёт','var(--dn)','Слабее SPY и обновляет минимумы — пока не трогаем.']};
+let moF='all';
+function rrgSvg(rows){const W=340,H=260,P=26,pts=rows.flatMap(r=>(r.rrg||[]).filter(p=>p[0]!=null&&p[1]!=null));if(!pts.length)return '';
+ const dx=Math.max(1.5,...pts.map(p=>Math.abs(p[0]-100)))*1.1,dy=Math.max(1.5,...pts.map(p=>Math.abs(p[1]-100)))*1.1;
+ const X=v=>P+(v-100+dx)/(2*dx)*(W-2*P),Y=v=>H-P-(v-100+dy)/(2*dy)*(H-2*P),cx=X(100),cy=Y(100);
+ const q=(x,y,w,h,c,t,tx,ty,an)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" opacity=".09"/><text x="${tx}" y="${ty}" font-size="10" font-weight="700" fill="${c}" text-anchor="${an}">${t}</text>`;
+ let s=q(cx,P,W-P-cx,cy-P,'#1B7F4E','ЛИДЕРСТВО',W-P-4,P+12,'end')+q(cx,cy,W-P-cx,H-P-cy,'#d08a1e','ОСЛАБЛЕНИЕ',W-P-4,H-P-5,'end')+q(P,cy,cx-P,H-P-cy,'#C62F3A','ОТСТАВАНИЕ',P+4,H-P-5,'start')+q(P,P,cx-P,cy-P,'#3056d3','УЛУЧШЕНИЕ',P+4,P+12,'start');
+ s+=`<line x1="${cx}" y1="${P}" x2="${cx}" y2="${H-P}" stroke="var(--line)"/><line x1="${P}" y1="${cy}" x2="${W-P}" y2="${cy}" stroke="var(--line)"/>`;
+ for(const r of rows){const t=(r.rrg||[]).filter(p=>p[0]!=null&&p[1]!=null).slice(-3);if(!t.length)continue;const c=EST[r.st][1],l=t[t.length-1];
+  s+=`<polyline points="${t.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="1.6" opacity=".45" stroke-linecap="round"/><circle cx="${X(l[0]).toFixed(1)}" cy="${Y(l[1]).toFixed(1)}" r="4" fill="${c}"/><text x="${(X(l[0])+6).toFixed(1)}" y="${(Y(l[1])+3.5).toFixed(1)}" font-size="10" font-weight="700" fill="var(--ink)">${esc(r.t)}</text>`}
+ s+=`<text x="${W/2}" y="${H-6}" font-size="9.5" fill="var(--mut)" text-anchor="middle">сила к SPY →</text><text x="10" y="${H/2}" font-size="9.5" fill="var(--mut)" text-anchor="middle" transform="rotate(-90 10 ${H/2})">ускорение →</text>`;
+ return `<div class="rrg"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Карта ротации секторов">${s}</svg></div>`}
+function renderMoney(){if(!MD||!MD.radar){$('moBody').innerHTML='<div class="card"><p class="note" style="margin:0">Данные ещё не загружены.</p></div>';return}
+ const rows=MD.radar,cnt=k=>rows.filter(r=>r.st===k).length,L=rows.filter(r=>r.st==='leader'),T=rows.filter(r=>r.st==='turning');
+ const F=[['all','Все '+rows.length],['leader','Лидеры '+cnt('leader')],['turning','Разворот '+cnt('turning')],['pullback','На откате '+cnt('pullback')],['basing','Дно '+cnt('basing')],['lagging','Отстают '+cnt('lagging')]];
+ const ord=['leader','turning','pullback','basing','lagging'],vis=rows.filter(r=>moF==='all'||r.st===moF).sort((a,b)=>ord.indexOf(a.st)-ord.indexOf(b.st)||b.score-a.score);
+ const exb=(v,l)=>`<div>${l}<b class="${cls(v)}">${v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+' п.п.'}</b></div>`;
+ const card=r=>`<a class="etf" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(r.t)}" target="_blank" rel="noopener"><div><span class="t">${esc(r.t)}</span><span class="st" style="--sc:${EST[r.st][1]}">${EST[r.st][0]}</span><div class="nm">${esc(r.n)}</div></div><div>${spark(r.spark,r.sparkSpy,(r.ex['3M']||0)>=0)}</div><div class="ex">${exb(r.ex['3M'],'3M к SPY')}${exb(r.ex['1M'],'1M к SPY')}${exb(r.ex['5D'],'5D к SPY')}</div>${r.ext21!=null&&r.ext21>8?`<div class="nt">⚠ Цена на ${r.ext21.toFixed(1)}% выше EMA21 — не догонять, ждать отката.</div>`:''}</a>`;
+ const th=(MD.themes||[]).slice().sort((a,b)=>(b.ret['1M']||0)-(a.ret['1M']||0)),tc=v=>v==null?'#8a90a3':v>=8?'#1B7F4E':v>=3?'#2E9E66':v>=0?'#6FB892':v>-3?'#D98A8A':v>-8?'#C95656':'#A82F3A';
+ const foc=(MD.focus||[]).map(t=>th.find(x=>x.t===t)).filter(Boolean);
+ $('moBody').innerHTML=`<div class="rg" style="--rc:#BFD0FF"><div class="k"><i></i>КУДА ИДУТ ДЕНЬГИ · ${esc(mdDate(MD.asOf))}</div><div class="h" style="margin-top:6px;font-size:19px">${L.length} ${L.length===1?'лидер':L.length<5&&L.length?'лидера':'лидеров'} и ${T.length} с разворотом со дна</div><div class="chips" style="margin-top:10px">${L.concat(T).map(r=>`<span class="${r.st==='leader'?'ok':''}">${esc(r.t)} · ${esc(r.n)}</span>`).join('')||'<span>Явных лидеров нет</span>'}</div></div>
+ <h2>Карта ротации <small>последние 4 недели</small></h2>${rrgSvg(rows)}
+ <div class="filters" id="moF">${F.map(([k,n])=>`<button type="button" class="chip" data-mof="${k}" aria-pressed="${moF===k}">${n}</button>`).join('')}</div>
+ <p class="note" style="margin:6px 2px 10px">${moF==='all'?'Сплошная линия — ETF, пунктир — SPY, за 3 месяца. Нажмите, чтобы открыть график.':EST[moF][2]}</p>
+ ${vis.map(card).join('')}
+ <h2>Темы рынка <small>за месяц</small></h2>
+ ${foc.length?`<div class="focus"><div class="lab">ФОКУС НА НЕДЕЛЮ</div>${foc.map(x=>`<div style="margin-top:4px"><b>${esc(x.n)}</b> <span class="note">${esc(x.t)} · месяц ${pct(x.ret['1M'])}, неделя ${pct(x.ret['5D'])}</span></div>`).join('')}<p class="note" style="margin:6px 0 0">Растут и за месяц, и за неделю. Искать базу у лидеров темы, не догонять цену.</p></div>`:''}
+ <div class="thm">${th.map(x=>`<a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.t)}" target="_blank" rel="noopener" style="background:${tc(x.ret['1M'])}"><b>${esc(x.n)}</b><small>${esc(x.t)} · нед. ${x.ret['5D']==null?'—':pct(x.ret['5D'])}</small><span>${x.ret['1M']==null?'—':pct(x.ret['1M'])}</span></a>`).join('')}</div>
+ <details class="card" style="margin-top:12px"><summary><b>Как считается</b></summary><ul class="note" style="padding-left:18px;margin:8px 0 0">
+ <li>Сравнение с SPY за 3 месяца (63 сессии), месяц (21) и 5 дней: доходность ETF минус доходность SPY, в процентных пунктах.</li>
+ <li><b>Лидер</b>: сильнее SPY за 3M и 1M, линия силы (ETF/SPY) выше своей 50-дневной средней, цена выше EMA21.</li>
+ <li><b>Лидер на откате</b>: за 3M сильнее SPY, но за месяц отстаёт или цена ушла под EMA21.</li>
+ <li><b>Разворот вверх</b>: за 3M слабее SPY, 5+ сессий без нового 3-месячного минимума, за 5 дней сильнее SPY, линия силы растёт 10 сессий, цена выше EMA10.</li>
+ <li><b>Формирует дно</b>: 5+ сессий без нового минимума, разворот не подтверждён. <b>Отстаёт</b>: минимумы обновляются.</li>
+ <li>Карта ротации: по горизонтали — сила к SPY относительно её 50-дневной средней, по вертикали — её ускорение за 10 дней.</li></ul></details>
+ <p class="mdnote">Сессия ${esc(mdDot(MD.asOf))} · ${esc(MD.source||'')}. Ориентир для поиска идей, не рекомендация.</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mof]');if(!b)return;moF=b.dataset.mof;renderMoney()});
 
 /* ---------- RADAR / WATCH ---------- */
 const SECTORS=[
@@ -2056,7 +2183,7 @@ const BCOVER=[[/питера\s+линча|peter lynch/i,'/_blob/3f6b212c7edf7366
 const covUrl=b=>{const u=b.cov&&b.cov.url;if(u&&/^\/_blob\//.test(u))return u;const m=BCOVER.find(([re])=>re.test(b.t||''));return m?m[1]:''};
 const coverHtml=b=>{const u=covUrl(b);return u?`<div class="cover img"><img src="${esc(u)}" alt="Обложка" loading="lazy"></div>`:`<div class="cover" style="background:${bcol(b)}">${esc(String(b.t||'?').split(' ').slice(0,3).join(' '))}</div>`};
 const bcol=b=>BCOL[[...String(b.t||'')].reduce((a,ch)=>a+ch.charCodeAt(0),0)%BCOL.length];
-function renderMore(){try{const n=tkT().filter(t=>t.s!=='done').length;$('mTask').textContent=tkB().length?tkB().length+' доск'+(tkB().length===1?'а':tkB().length<5?'и':'')+' · открыто '+n:''}catch(e){}try{const t=today(),dd=habList().filter(x=>hDue(x,t));$('mHab').textContent='сегодня '+dd.filter(x=>hDone(x,t)).length+' из '+dd.length}catch(e){}try{$('mCalc').textContent='режим '+MODES[modeOf()].n}catch(e){}const tot=KB.reduce((a,f)=>a+f.L.length,0);$('mLes').textContent=READ.size+' из '+tot;
+function renderMore(){try{$('mMk').textContent=MD?'режим '+(RG[MD.regime.mode]||RG.neu).n:'';$('mMo').textContent=MD?MD.radar.filter(r=>r.st==='leader').length+' лидеров':''}catch(e){}try{const n=tkT().filter(t=>t.s!=='done').length;$('mTask').textContent=tkB().length?tkB().length+' доск'+(tkB().length===1?'а':tkB().length<5?'и':'')+' · открыто '+n:''}catch(e){}try{const t=today(),dd=habList().filter(x=>hDue(x,t));$('mHab').textContent='сегодня '+dd.filter(x=>hDone(x,t)).length+' из '+dd.length}catch(e){}try{$('mCalc').textContent='режим '+MODES[modeOf()].n}catch(e){}const tot=KB.reduce((a,f)=>a+f.L.length,0);$('mLes').textContent=READ.size+' из '+tot;
  const rd=S.books.filter(b=>b.st==='reading').length;$('mBooks').textContent=S.books.length?S.books.length+(rd?' · читаю '+rd:''):'';
  const tr=LS.get('train',{n:0});$('mTrain').textContent=tr.n+' из '+TRN;$('mRisk').textContent=(S.risk||1)+'% · лимит '+(S.plim||15)+'%';$('mPfs').textContent=S.pfs.length;
  renderAdvice();$('mAdvice').innerHTML=$('lAdvice').innerHTML}
@@ -2223,7 +2350,7 @@ $('gImpF').addEventListener('change',e=>{const f=e.target.files[0];e.target.valu
 const MODES={on:{n:'ON',min:10,max:15,tot:null,t:'Рынок растёт: одна акция 10–15% депозита.'},neu:{n:'NEUTRAL',min:0,max:5,tot:20,t:'Рынок неясен: одна акция 5% депозита, все акции вместе не больше 20%.'},off:{n:'OFF',min:0,max:1,tot:1,t:'Рынок падает: все акции вместе не больше 1% депозита.'}};
 const invested=()=>positions().filter(p=>p.qty>0.0001).reduce((a,p)=>a+p.qty*(PX()[p.tk]||(p.cost/p.qty)),0);
 function modeRoom(dep){const m=MODES[modeOf()];const inv=invested();if(!m.tot||!(dep>0))return {m,inv,room:null,per:m.max};const room=Math.max(0,dep*m.tot/100-inv);return {m,inv,room,per:Math.min(m.max,room/dep*100)}}
-const modeOf=()=>{const m=LS.get('cmode',null);if(MODES[m])return m;return {up:'on',corr:'neu',down:'off'}[(S.market||{}).s]||'neu'};
+const modeOf=()=>{const m=LS.get('cmode',null);if(MODES[m])return m;const s=(S.market||{}).s;if(s)return {up:'on',corr:'neu',down:'off'}[s]||'neu';if(MD&&MD.regime&&MODES[MD.regime.mode])return MD.regime.mode;return 'neu'};
 const modeLim=()=>{const r=modeRoom(+S.depo);return +r.per.toFixed(2)};
 function winStats(){const buys=T().filter(t=>t.side==='buy');const r=buys.map(retOf).filter(x=>x!==null);if(!r.length)return null;
  const w=r.filter(x=>x>0),l=r.filter(x=>x<=0),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
@@ -2857,10 +2984,10 @@ $('nwFl').addEventListener('click',e=>{const b=e.target.closest('[data-nf]');if(
 $('nwList').addEventListener('click',e=>{const b=e.target.closest('[data-nwdel]');if(b){S.news=nwArr().filter(n=>n.id!==b.dataset.nwdel);saveMeta();renderNews()}});
 
 /* ---------- ROUTING ---------- */
-const VIEWS=['today','radar','stock','gate','fort','pos','add','learn','folder','lesson','train','settings','brand','more','books','book','mind','calc','jour','dash','strong','news','ins','habits','tasks'];
+const VIEWS=['today','radar','stock','gate','fort','pos','add','learn','folder','lesson','train','settings','brand','more','books','book','mind','calc','jour','dash','strong','news','ins','habits','tasks','market','money'];
 const ALIAS={journal:['fort','log'],portfolio:['fort','map'],insights:['fort','mirror'],watch:['radar']};
-const TITLE={ins:'Книги',today:'Главная',radar:'Список',stock:'Список',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи'};
-const NAVOF={ins:'more',stock:'radar',pos:'fort',add:'fort',learn:'more',folder:'more',lesson:'more',train:'more',settings:'more',brand:'more',books:'more',book:'more',mind:'more',calc:'more',jour:'fort',dash:'today',strong:'radar',news:'more',tasks:'more'};
+const TITLE={market:'Рынок',money:'Деньги',ins:'Книги',today:'Главная',radar:'Список',stock:'Список',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи'};
+const NAVOF={market:'today',money:'more',ins:'more',stock:'radar',pos:'fort',add:'fort',learn:'more',folder:'more',lesson:'more',train:'more',settings:'more',brand:'more',books:'more',book:'more',mind:'more',calc:'more',jour:'fort',dash:'today',strong:'radar',news:'more',tasks:'more'};
 let cur='';
 function route(){let v=location.hash.slice(1);if(ALIAS[v]){const a=ALIAS[v];if(a[1])S.fseg=a[1];history.replaceState(null,'','#'+a[0]);v=a[0]}if(!VIEWS.includes(v))v='today';
  VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));$('vTitle').textContent=TITLE[v];
@@ -2871,7 +2998,7 @@ function route(){let v=location.hash.slice(1);if(ALIAS[v]){const a=ALIAS[v];if(a
  if(v==='stock'){if(S.sel)openStock(S.sel);else{location.hash='radar';return}}
  if(v==='pos'&&!renderPos()){location.hash='fort';return}
  if(v==='learn')renderLearn();if(v==='folder'&&!renderFolder()){location.hash='learn';return}if(v==='lesson'&&!renderLesson()){location.hash='learn';return}
- if(v==='ins'&&!renderIns()){location.hash='books';return}if(v==='strong')renderStrong();if(v==='habits')renderHabits();if(v==='tasks')renderTasks();if(v==='news')renderNews();if(v==='train')renderTrain();if(v==='settings')renderSettings();if(v==='more')renderMore();if(v==='books')renderBooks();if(v==='book'&&!renderBook()){location.hash='books';return}if(v==='mind')renderMind();if(v==='settings')renderUi();if(v==='calc')renderCalcV();if(v==='jour')renderJour();if(v==='dash')renderDash();if(v==='books'||v==='today')paintRead();
+ if(v==='ins'&&!renderIns()){location.hash='books';return}if(v==='strong')renderStrong();if(v==='habits')renderHabits();if(v==='tasks')renderTasks();if(v==='news')renderNews();if(v==='market')renderMarket();if(v==='money')renderMoney();if(v==='train')renderTrain();if(v==='settings')renderSettings();if(v==='more')renderMore();if(v==='books')renderBooks();if(v==='book'&&!renderBook()){location.hash='books';return}if(v==='mind')renderMind();if(v==='settings')renderUi();if(v==='calc')renderCalcV();if(v==='jour')renderJour();if(v==='dash')renderDash();if(v==='books'||v==='today')paintRead();
 
  if(cur!==v)window.scrollTo(0,0);cur=v}
 function renderAll(){const v=cur;
@@ -2881,7 +3008,7 @@ function renderAll(){const v=cur;
  renderAcc();$('tValL').textContent=S.pf===ALLPF?'Все счета · стоимость':accOf(S.pf).n+' · стоимость счёта';$('sync').textContent=S.mode==='db'?(S.loaded?'Сохранено':'Загрузка…'):'На этом устройстве';document.querySelectorAll('.curs').forEach(e=>e.textContent=S.cur)}
 window.addEventListener('hashchange',route);
 
-loadLocal();route();renderAll();connect();
+loadLocal();MD=LS.get('mdata',null);route();renderAll();connect();loadMD();
 }
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
