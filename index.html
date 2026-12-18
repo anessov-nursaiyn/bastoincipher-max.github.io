@@ -854,6 +854,15 @@ h2{font:600 17px/1.25 Onest,sans-serif!important;letter-spacing:-.01em}
 .hb{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;color:#fff;background:var(--hc)}
 .scrtop{display:flex;gap:8px;align-items:center;margin:0 0 8px}
 
+.idc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.idc .hd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.idc .hd .t{font-weight:800;font-size:17px}
+.idc .hd .st{margin-left:auto;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--cob)}
+.idc .kv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 4px;font-size:11.5px;color:var(--mut)}
+.idc .kv b{display:block;font-size:14px;color:var(--ink)}
+.idc .why{font-size:13px;margin:4px 0 8px;white-space:pre-wrap}.idc .dt{font-size:11.5px;color:var(--mut)}
+.idc .bt{display:flex;gap:6px;flex-wrap:wrap}
+.idc .bt a.mini,.scr .bt a.mini{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+@media(max-width:520px){.idc .kv{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <style id="brandbig">
 #vTitle,.top .word small{display:none!important}
@@ -1477,6 +1486,21 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
   <div id="scBody"></div>
 </section>
 
+<section class="view" id="v-ideas">
+  <a class="back" href="#more">← Ещё</a>
+  <h1>Идеи</h1>
+  <p class="note" style="margin-top:-6px">Торговые идеи: автоматические из скринера Bastion Cipher и мои собственные.</p>
+  <div class="filters" id="idTabs"></div>
+  <div id="idBody"></div>
+  <div class="card" id="idF" hidden>
+    <b id="idFt">Новая идея</b>
+    <div class="row2"><div><label class="f" for="idT">Тикер</label><input class="in" id="idT" autocomplete="off" autocapitalize="characters" placeholder="NVDA"></div><div><label class="f" for="idSt">Статус</label><select class="in" id="idSt"><option value="watch">Наблюдаю</option><option value="in">Вошёл</option><option value="win">Закрыта в плюс</option><option value="loss">Закрыта в минус</option><option value="off">Отменена</option></select></div></div>
+    <div class="row2" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><label class="f" for="idE">Вход</label><input class="in" id="idE" inputmode="decimal" placeholder="0.00"></div><div><label class="f" for="idS">Стоп</label><input class="in" id="idS" inputmode="decimal" placeholder="0.00"></div><div><label class="f" for="idG">Цель</label><input class="in" id="idG" inputmode="decimal" placeholder="0.00"></div></div>
+    <label class="f" for="idW">Почему эта идея</label><textarea class="in" id="idW" style="min-height:110px" placeholder="Сетап, причина, что должно случиться, когда идея отменяется"></textarea>
+    <div class="acts"><button class="btn ghost" type="button" id="idCancel">Отмена</button><button class="btn" type="button" id="idSave">Сохранить</button></div>
+  </div>
+</section>
+
 <section class="view" id="v-more">
   <h1>Ещё</h1>
   <div id="mAdvice"></div>
@@ -1484,6 +1508,7 @@ main .quick a{font-size:11.5px!important;padding:0 2px!important}
     <a href="#market"><i>🧭</i><b>Рынок сегодня</b><span id="mMk"></span><i>›</i></a>
     <a href="#money"><i>🔄</i><b>Куда идут деньги</b><span id="mMo"></span><i>›</i></a>
     <a href="#scr"><i>🔎</i><b>Скринер</b><span id="mScr"></span><i>›</i></a>
+    <a href="#ideas"><i>💡</i><b>Идеи</b><span id="mIdea"></span><i>›</i></a>
     <a href="#tasks"><i>🗂️</i><b>Задачи</b><span id="mTask"></span><i>›</i></a>
     <a href="#habits"><i>✅</i><b>Привычки</b><span id="mHab"></span><i>›</i></a>
     <a href="#learn"><i>📘</i><b>Обучение</b><span id="mLes"></span><i>›</i></a>
@@ -1836,7 +1861,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-etf]');if(
 
 /* ---------- SCREENER (data/screener.json) ---------- */
 let SC=null,scL='best',scHal=true,scQ='';
-async function loadSC(){try{const r=await fetch('data/screener.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.leaders)return;SC=j;LS.set('sdata',j);if(cur==='scr')renderScr();if(cur==='more')renderMore()}catch(e){}}
+async function loadSC(){try{const r=await fetch('data/screener.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.leaders)return;SC=j;LS.set('sdata',j);if(cur==='scr')renderScr();if(cur==='ideas')renderIdeas();if(cur==='more')renderMore()}catch(e){}}
 const SSEC={'Technology Services':'Технологические услуги','Electronic Technology':'Электроника','Health Technology':'Медтехнологии и фарма','Health Services':'Медицинские услуги','Finance':'Финансы','Retail Trade':'Розница','Consumer Durables':'Товары длительного пользования','Consumer Non-Durables':'Потребительские товары','Consumer Services':'Потребительские услуги','Producer Manufacturing':'Промышленность','Energy Minerals':'Энергоносители','Non-Energy Minerals':'Металлы и сырьё','Process Industries':'Переработка','Industrial Services':'Промышленные услуги','Transportation':'Транспорт','Utilities':'Коммунальные услуги','Communications':'Связь','Commercial Services':'Бизнес-услуги','Distribution Services':'Дистрибуция','Miscellaneous':'Разное'};
 const SSET={HI:'у 52-нед. максимума',PB:'откат к EMA21 / SMA50',TIGHT:'узкая база'};
 const HAL={OK:['Халяль','var(--up)'],NO:['Не халяль','var(--dn)'],DOUBT:['Сомнительно','#d08a1e'],'?':['Не проверено','#8a90a3']};
@@ -1865,9 +1890,53 @@ function renderScr(){if(!SC)SC=LS.get('sdata',null);if(!SC){$('scBody').innerHTM
  <p class="mdnote">Сессия ${esc(mdDot(SC.asOf))} · проверено ${SC.universe} акций · ${esc(SC.source)}. Список для изучения, не рекомендация.</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-scl]');if(b){scL=b.dataset.scl;renderScr();return}
  const a=e.target.closest('[data-scadd]');if(a){const t=a.dataset.scadd,w=S.watch[t];const list=(w&&w.list)||(LISTS.watch?'watch':listArr()[0].id);const buy=+a.dataset.scbuy;
-  saveWatch(Object.assign({t,s:(CO[t]||{}).s||'other'},w||{},{list},w&&w.buy?{}:(buy?{buy:+buy.toFixed(2)}:{})));toast(t+' → '+LISTS[list]);renderScr()}});
+  saveWatch(Object.assign({t,s:(CO[t]||{}).s||'other'},w||{},{list},w&&w.buy?{}:(buy?{buy:+buy.toFixed(2)}:{})));toast(t+' → '+LISTS[list]);if(cur==='ideas')renderIdeas();else renderScr()}});
 document.addEventListener('change',e=>{if(e.target.id==='scHal'){scHal=e.target.checked;renderScr()}});
 document.addEventListener('input',e=>{if(e.target.id==='scQ'){scQ=e.target.value.trim().toLowerCase();const p=e.target.selectionStart;renderScr();const q=$('scQ');q.focus();q.setSelectionRange(p,p)}});
+
+/* ---------- IDEAS: auto (from screener) + mine (S.ideas, synced in meta) ---------- */
+let idTab='auto',idEd=null,idDel='';
+const IST={watch:'Наблюдаю',in:'Вошёл',win:'Закрыта в плюс',loss:'Закрыта в минус',off:'Отменена'};
+const idArr=()=>(S.ideas||[]);
+const idNum=v=>{const n=parseFloat(String(v||'').replace(',','.'));return isFinite(n)&&n>0?n:null};
+function idPlan(x){if(x.k==='F'){const e=x.pivot,st=x.stop;return {e,st,g:+(e*1.2).toFixed(2)}}
+ if(x.k==='D')return {e:x.close,st:x.stop,g:x.target};
+ const r=Math.min(Math.max((x.adr||3)*1.5,5),8);return {e:x.close,st:+(x.close*(1-r/100)).toFixed(2),g:+(x.close*1.2).toFixed(2)}}
+function idWhy(x){if(x.k==='F')return `Флаг у ${x.near}: флагшток +${x.pole}%, откат ${x.depth}% за ${x.bars} дн., объём ${x.vratio}×. Вход на пробое pivot, стоп под флагом.`;
+ if(x.k==='D')return `Откат лидера к ${x.sup}: ниже максимума на ${x.offHi}%, RSI ${x.rsi}. Стоп под опорой, цель у прежнего максимума.`;
+ return `Лидер: RS ${x.rs}, группа RS ${x.grs}, ${String(x.setup||'').split('+').filter(Boolean).map(k=>SSET[k]||k).join(' · ')||'шаблон тренда'}${x.rsHigh?', RS-линия на максимуме':''}. Стоп −${Math.min(Math.max((x.adr||3)*1.5,5),8).toFixed(1)}% (1.5 ADR, не больше 8%), цель +20%.`}
+function idAuto(){const sc=SC||LS.get('sdata',null);if(!sc)return [];SC=sc;return (scLists().best||[]).filter(x=>!scHal||x.halal==='OK').map(x=>Object.assign({},x,idPlan(x),{why:idWhy(x)})).sort((a,b)=>(b.k==='F'?b.fscore:b.conv)-(a.k==='F'?a.fscore:a.conv))}
+function idKv(e,st,g){const risk=e&&st?(e-st)/e*100:null,rr=e&&st&&g&&e>st?(g-e)/(e-st):null;
+ return `<div class="kv"><div>Вход<b>${f2(e)}</b></div><div>Стоп<b>${f2(st)}</b></div><div>Цель<b>${f2(g)}</b></div><div>Риск<b>${risk==null?'—':risk.toFixed(1)+'%'}</b></div><div>Прибыль/риск<b>${rr==null?'—':rr.toFixed(1)}</b></div></div>`}
+function idAutoCard(x){const h=x.halal&&HAL[x.halal],have=idArr().some(i=>i.t===x.t&&i.src===SC.asOf),tv=`https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.t)}`;
+ return `<div class="idc"><div class="hd"><span class="t">${esc(x.t)}</span>${h?`<span class="hb" style="--hc:${h[1]}" title="${esc(x.halalWhy||'')}">${h[0]}</span>`:''}<span class="st">${x.k==='F'?'Флаг':x.k==='D'?'Откат':'Лидер'}</span></div>
+ <div class="nm note" style="margin:2px 0 0">${esc(x.n||'')} · ${esc(SSEC[x.sec]||x.sec||'')}</div>${idKv(x.e,x.st,x.g)}<div class="why">${esc(x.why)}</div>
+ <div class="bt"><button class="mini" type="button" data-idtake="${esc(x.t)}">${have?'✓ В моих идеях':'+ В мои идеи'}</button><button class="mini" type="button" data-scadd="${esc(x.t)}" data-scbuy="${x.e}">${S.watch[x.t]&&S.watch[x.t].list?'✓ В списке':'+ В список'}</button><a class="mini" href="${tv}" target="_blank" rel="noopener">TradingView ↗</a></div></div>`}
+function idMyCard(i){const tv=`https://www.tradingview.com/chart/?symbol=${encodeURIComponent(i.t)}`;
+ return `<div class="idc"><div class="hd"><span class="t">${esc(i.t)}</span><span class="dt">${esc(fmtIdD(i.d))}${i.src?' · из скринера':''}</span><span class="st">${IST[i.s]||IST.watch}</span></div>${idKv(i.e,i.st,i.g)}${i.w?`<div class="why">${esc(i.w)}</div>`:''}
+ <div class="bt"><button class="mini" type="button" data-idedit="${esc(i.id)}">Изменить</button><a class="mini" href="${tv}" target="_blank" rel="noopener">TradingView ↗</a><button class="mini" type="button" data-iddel="${esc(i.id)}" style="color:var(--dn)">${idDel===i.id?'Точно удалить?':'Удалить'}</button></div></div>`}
+const fmtIdD=d=>{if(!d)return '';const [y,m,dd]=d.split('-');return `${dd}.${m}.${y}`};
+function renderIdeas(){const A=idAuto(),M=idArr();
+ $('idTabs').innerHTML=[['auto','Из скринера',A.length],['mine','Мои идеи',M.length]].map(([k,n,c])=>`<button type="button" class="chip" data-idtab="${k}" aria-pressed="${idTab===k}">${n} ${c}</button>`).join('')+(idTab==='mine'?'<button class="btn" type="button" id="idAdd" style="margin-left:auto">+ Идея</button>':'');
+ if(idTab==='auto'){const sc=SC;$('idBody').innerHTML=!sc?'<div class="card"><p class="note" style="margin:0">Скринер ещё не загружен. Идеи появятся после закрытия рынка США.</p></div>':
+  `<div class="scrtop"><label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="idHal" ${scHal?'checked':''}> Только халяль</label><span class="note" style="margin-left:auto">Сессия ${esc(mdDot(sc.asOf))}</span></div>
+  <p class="note" style="margin:0 2px 10px">Каждый торговый день робот берёт лучшие акции скринера (топ лидеров, флаги у pivot, откаты с прибылью/риском от 2) и сам рассчитывает вход, стоп и цель. Сверху самые сильные по оценке скринера.</p>`+
+  (A.length?A.map(idAutoCard).join(''):'<div class="card"><p class="note" style="margin:0">Сегодня идей нет.</p></div>')+'<p class="mdnote">Идеи по правилам, не инвестиционная рекомендация. Проверьте график перед входом.</p>';$('idF').hidden=true}
+ else{const ord={in:0,watch:1,win:2,loss:3,off:4};const L=M.slice().sort((a,b)=>(ord[a.s]??1)-(ord[b.s]??1)||String(b.d).localeCompare(String(a.d)));
+  $('idBody').innerHTML=L.length?L.map(idMyCard).join(''):'<div class="card"><p class="note" style="margin:0">Здесь будут ваши идеи. Нажмите «+ Идея» или добавьте идею из скринера.</p></div>'}}
+function idOpen(i){idEd=i?i.id:null;$('idFt').textContent=i?'Изменить идею':'Новая идея';$('idT').value=i?i.t:'';$('idSt').value=i?i.s||'watch':'watch';$('idE').value=i&&i.e||'';$('idS').value=i&&i.st||'';$('idG').value=i&&i.g||'';$('idW').value=i&&i.w||'';$('idF').hidden=false;$('idF').scrollIntoView({behavior:'smooth',block:'center'});if(!i)$('idT').focus()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-idtab]');if(t){idTab=t.dataset.idtab;idDel='';renderIdeas();return}
+ if(e.target.id==='idAdd'){idOpen(null);return}
+ const k=e.target.closest('[data-idtake]');if(k){const x=idAuto().find(a=>a.t===k.dataset.idtake);if(!x)return;if(idArr().some(i=>i.t===x.t&&i.src===SC.asOf)){toast('Уже в моих идеях');return}
+  S.ideas=[{id:uid8(),t:x.t,d:today(),s:'watch',e:x.e,st:x.st,g:x.g,w:x.why,src:SC.asOf},...idArr()];saveMeta();toast(x.t+' → Мои идеи');renderIdeas();return}
+ const ed=e.target.closest('[data-idedit]');if(ed){idOpen(idArr().find(i=>i.id===ed.dataset.idedit));return}
+ const dl=e.target.closest('[data-iddel]');if(dl){const id=dl.dataset.iddel;if(idDel!==id){idDel=id;renderIdeas();return}S.ideas=idArr().filter(i=>i.id!==id);idDel='';saveMeta();renderIdeas();return}
+ if(e.target.id==='idCancel'){$('idF').hidden=true;idEd=null;return}
+ if(e.target.id==='idSave'){const t=$('idT').value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,'');if(!t){toast('Укажите тикер');$('idT').focus();return}
+  const o={t,s:$('idSt').value,e:idNum($('idE').value),st:idNum($('idS').value),g:idNum($('idG').value),w:$('idW').value.trim()};
+  if(idEd)S.ideas=idArr().map(i=>i.id===idEd?Object.assign({},i,o):i);else S.ideas=[Object.assign({id:uid8(),d:today()},o),...idArr()];
+  saveMeta();$('idF').hidden=true;idEd=null;idTab='mine';toast('Идея сохранена');renderIdeas()}});
+document.addEventListener('change',e=>{if(e.target.id==='idHal'){scHal=e.target.checked;renderIdeas()}});
 
 /* ---------- RADAR / WATCH ---------- */
 const SECTORS=[
@@ -2349,7 +2418,7 @@ $('exp').onclick=async()=>{const H=['date','side','ticker','price','qty','dip','
 /* ---------- STORAGE ---------- */
 let db=null,uid=null,metaRef=null,colRef=null,wq=Promise.resolve();
 const LS={get(k,d){try{const v=localStorage.getItem('bc_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bc_'+k,JSON.stringify(v))}catch(e){}}};
-const MKEYS=['px','cur','limit','depo','risk','plim','pfs','cash','events','market','sunday','myrules','lists','acls','strong','news','habits','hlog','kbb','kbt','hdet','qplan'];
+const MKEYS=['px','cur','limit','depo','risk','plim','pfs','cash','events','market','sunday','myrules','lists','acls','strong','news','habits','hlog','kbb','kbt','hdet','qplan','ideas'];
 function applyMeta(m){if(!m)return;if(m.px)S.px=Object.assign({},m.px);for(const k of MKEYS.slice(1))if(m[k]!==undefined&&m[k]!==null)S[k]=Array.isArray(m[k])?m[k].map(x=>Object.assign({},x)):typeof m[k]==='object'?Object.assign({},m[k]):m[k];
  if(!Array.isArray(S.pfs)||!S.pfs.length)S.pfs=[{id:'main',n:'Основной'}];if(S.pf!==ALLPF&&!S.pfs.some(p=>p.id===S.pf))S.pf=S.pfs[0].id;if(S.pf===ALLPF&&S.pfs.length<2)S.pf=S.pfs[0].id}
 function loadLocal(){S.trades=LS.get('trades',[]);applyMeta(LS.get('meta',{}));S.watch=LS.get('watch',{});S.pf=LS.get('pf','main');if(S.pf!==ALLPF&&!S.pfs.some(p=>p.id===S.pf))S.pf='main';S.fold=LS.get('fold',null);S.les=LS.get('les',0);READ=new Set(LS.get('read',[]));G=LS.get('gdraft',null);S.rview=LS.get('rview','table');S.books=LS.get('books',[])}
@@ -2393,7 +2462,7 @@ const BCOVER=[[/питера\s+линча|peter lynch/i,(window.claude&&window.c
 const covUrl=b=>{const u=b.cov&&b.cov.url;if(u&&/^(https:|\/_blob\/)/.test(u))return u;if(u&&/^covers\//.test(u))return u;const m=BCOVER.find(([re])=>re.test(b.t||''));return m?m[1]:''};
 const coverHtml=b=>{const u=covUrl(b);return u?`<div class="cover img"><img src="${esc(u)}" alt="Обложка" loading="lazy"></div>`:`<div class="cover" style="background:${bcol(b)}">${esc(String(b.t||'?').split(' ').slice(0,3).join(' '))}</div>`};
 const bcol=b=>BCOL[[...String(b.t||'')].reduce((a,ch)=>a+ch.charCodeAt(0),0)%BCOL.length];
-function renderMore(){try{const sc=SC||LS.get('sdata',null);$('mScr').textContent=sc?sc.leaders.length+' лидеров':''}catch(e){}try{$('mMk').textContent=MD?'режим '+(RG[MD.regime.mode]||RG.neu).n:'';$('mMo').textContent=MD?MD.radar.filter(r=>r.st==='leader').length+' лидеров':''}catch(e){}try{const n=tkT().filter(t=>t.s!=='done').length;$('mTask').textContent=tkB().length?tkB().length+' доск'+(tkB().length===1?'а':tkB().length<5?'и':'')+' · открыто '+n:''}catch(e){}try{const t=today(),dd=habList().filter(x=>hDue(x,t));$('mHab').textContent='сегодня '+dd.filter(x=>hDone(x,t)).length+' из '+dd.length}catch(e){}try{$('mCalc').textContent='режим '+MODES[modeOf()].n}catch(e){}const tot=KB.reduce((a,f)=>a+f.L.length,0);$('mLes').textContent=READ.size+' из '+tot;
+function renderMore(){try{const n=idArr().filter(i=>i.s==='watch'||i.s==='in').length;$('mIdea').textContent=n?n+' активных':''}catch(e){}try{const sc=SC||LS.get('sdata',null);$('mScr').textContent=sc?sc.leaders.length+' лидеров':''}catch(e){}try{$('mMk').textContent=MD?'режим '+(RG[MD.regime.mode]||RG.neu).n:'';$('mMo').textContent=MD?MD.radar.filter(r=>r.st==='leader').length+' лидеров':''}catch(e){}try{const n=tkT().filter(t=>t.s!=='done').length;$('mTask').textContent=tkB().length?tkB().length+' доск'+(tkB().length===1?'а':tkB().length<5?'и':'')+' · открыто '+n:''}catch(e){}try{const t=today(),dd=habList().filter(x=>hDue(x,t));$('mHab').textContent='сегодня '+dd.filter(x=>hDone(x,t)).length+' из '+dd.length}catch(e){}try{$('mCalc').textContent='режим '+MODES[modeOf()].n}catch(e){}const tot=KB.reduce((a,f)=>a+f.L.length,0);$('mLes').textContent=READ.size+' из '+tot;
  const rd=S.books.filter(b=>b.st==='reading').length;$('mBooks').textContent=S.books.length?S.books.length+(rd?' · читаю '+rd:''):'';
  const tr=LS.get('train',{n:0});$('mTrain').textContent=tr.n+' из '+TRN;$('mRisk').textContent=(S.risk||1)+'% · лимит '+(S.plim||15)+'%';$('mPfs').textContent=S.pfs.length;
  renderAdvice();$('mAdvice').innerHTML=$('lAdvice').innerHTML}
@@ -3194,11 +3263,11 @@ $('nwFl').addEventListener('click',e=>{const b=e.target.closest('[data-nf]');if(
 $('nwList').addEventListener('click',e=>{const b=e.target.closest('[data-nwdel]');if(b){S.news=nwArr().filter(n=>n.id!==b.dataset.nwdel);saveMeta();renderNews()}});
 
 /* ---------- ROUTING ---------- */
-const VIEWS=['today','radar','stock','gate','fort','pos','add','learn','folder','lesson','train','settings','brand','more','books','book','mind','calc','jour','dash','strong','news','ins','habits','tasks','market','money','scr'];
+const VIEWS=['today','radar','stock','gate','fort','pos','add','learn','folder','lesson','train','settings','brand','more','books','book','mind','calc','jour','dash','strong','news','ins','habits','tasks','market','money','scr','ideas'];
 const ALIAS={journal:['fort','log'],portfolio:['fort','map'],insights:['fort','mirror'],watch:['radar']};
-const TITLE={market:'Рынок',money:'Деньги',ins:'Книги',today:'Главная',radar:'Список',stock:'Список',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи'};
-const NAVOF={market:'market',money:'market',ins:'books',stock:'radar',pos:'fort',add:'fort',learn:'learn',folder:'learn',lesson:'learn',train:'learn',settings:'more',brand:'more',books:'books',book:'books',mind:'books',calc:'gate',jour:'fort',dash:'today',strong:'market',news:'market',tasks:'tasks'};
-const SUBG=[[['market','Рынок сегодня'],['money','Куда идут деньги'],['strong','Сильные компании'],['news','Новости']],[['gate','Сделка'],['calc','Калькулятор позиции']],[['learn','Уроки'],['train','Тренажёр входа']],[['settings','Настройки'],['brand','О приложении']]];
+const TITLE={market:'Рынок',money:'Деньги',ins:'Книги',today:'Главная',radar:'Список',stock:'Список',gate:'Новая сделка',fort:'Портфель',pos:'Портфель',add:'Запись',learn:'Обучение',folder:'Обучение',lesson:'Обучение',train:'Тренажёр',settings:'Настройки',brand:'О приложении',more:'Ещё',books:'Книги',book:'Книги',mind:'Карта мыслей',calc:'Калькулятор',jour:'Журнал',dash:'Дашборд',strong:'Сильные компании',news:'Новости',habits:'Привычки',tasks:'Задачи',scr:'Скринер',ideas:'Идеи'};
+const NAVOF={market:'market',money:'market',ins:'books',stock:'radar',pos:'fort',add:'fort',learn:'learn',folder:'learn',lesson:'learn',train:'learn',settings:'more',brand:'more',books:'books',book:'books',mind:'books',calc:'gate',jour:'fort',dash:'today',strong:'market',news:'market',tasks:'tasks',scr:'market',ideas:'market'};
+const SUBG=[[['market','Рынок сегодня'],['money','Куда идут деньги'],['scr','Скринер'],['ideas','Идеи'],['strong','Сильные компании'],['news','Новости']],[['gate','Сделка'],['calc','Калькулятор позиции']],[['learn','Уроки'],['train','Тренажёр входа']],[['settings','Настройки'],['brand','О приложении']]];
 function subnav(v){document.querySelectorAll('.subnav').forEach(e=>e.remove());const g=SUBG.find(g=>g.some(x=>x[0]===v));if(!g)return;const sec=$('v-'+v);if(!sec)return;const d=document.createElement('div');d.className='subnav';d.innerHTML=g.map(([k,n])=>`<a href="#${k}"${k===v?' aria-current="page"':''}>${n}</a>`).join('');const b=sec.querySelector(':scope > a.back');if(b)b.after(d);else sec.prepend(d)}
 let cur='';
 function route(){let v=location.hash.slice(1);if(ALIAS[v]){const a=ALIAS[v];if(a[1])S.fseg=a[1];history.replaceState(null,'','#'+a[0]);v=a[0]}if(!VIEWS.includes(v))v='today';
@@ -3210,7 +3279,7 @@ function route(){let v=location.hash.slice(1);if(ALIAS[v]){const a=ALIAS[v];if(a
  if(v==='stock'){if(S.sel)openStock(S.sel);else{location.hash='radar';return}}
  if(v==='pos'&&!renderPos()){location.hash='fort';return}
  if(v==='learn')renderLearn();if(v==='folder'&&!renderFolder()){location.hash='learn';return}if(v==='lesson'&&!renderLesson()){location.hash='learn';return}
- if(v==='ins'&&!renderIns()){location.hash='books';return}if(v==='strong')renderStrong();if(v==='habits')renderHabits();if(v==='tasks')renderTasks();if(v==='news')renderNews();if(v==='market')renderMarket();if(v==='money')renderMoney();if(v==='scr')renderScr();if(v==='train')renderTrain();if(v==='settings')renderSettings();if(v==='more')renderMore();if(v==='books')renderBooks();if(v==='book'&&!renderBook()){location.hash='books';return}if(v==='mind')renderMind();if(v==='settings')renderUi();if(v==='calc')renderCalcV();if(v==='jour')renderJour();if(v==='dash')renderDash();if(v==='books'||v==='today')paintRead();
+ if(v==='ins'&&!renderIns()){location.hash='books';return}if(v==='strong')renderStrong();if(v==='habits')renderHabits();if(v==='tasks')renderTasks();if(v==='news')renderNews();if(v==='market')renderMarket();if(v==='money')renderMoney();if(v==='scr')renderScr();if(v==='ideas')renderIdeas();if(v==='train')renderTrain();if(v==='settings')renderSettings();if(v==='more')renderMore();if(v==='books')renderBooks();if(v==='book'&&!renderBook()){location.hash='books';return}if(v==='mind')renderMind();if(v==='settings')renderUi();if(v==='calc')renderCalcV();if(v==='jour')renderJour();if(v==='dash')renderDash();if(v==='books'||v==='today')paintRead();
 
  if(cur!==v)window.scrollTo(0,0);cur=v}
 function renderAll(){const v=cur;
