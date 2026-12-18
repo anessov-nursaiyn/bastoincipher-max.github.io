@@ -19,6 +19,8 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install --quiet yfinance pandas
       - run: python scripts/market.py
+        env:
+          FRED_KEY: ${{ secrets.FRED_KEY }}
       - name: Commit data
         run: |
           git config user.name "bastion-bot"

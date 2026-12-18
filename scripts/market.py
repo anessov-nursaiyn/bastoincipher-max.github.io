@@ -114,14 +114,62 @@ def etf_row(t, name, c, spy):
     }
 
 
+def http(url, timeout=40, ua=None, data=None, headers=None):
+    h = dict(headers or {})
+    if ua:
+        h['User-Agent'] = ua
+    req = urllib.request.Request(url, headers=h, data=data)
+    with urllib.request.urlopen(req, timeout=timeout) as f:
+        return f.read().decode()
+
+
 def fred(series):
-    url = f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}'
-    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-    with urllib.request.urlopen(req, timeout=30) as f:
-        df = pd.read_csv(io.StringIO(f.read().decode()))
-    df.columns = ['date', 'v']
-    df['v'] = pd.to_numeric(df['v'], errors='coerce')
-    return df.dropna()
+    """FRED csv. Cloud runners are sometimes tar-pitted, so try a few variants, then BLS / NY Fed."""
+    start = (dt.date.today() - dt.timedelta(days=900)).isoformat()
+    key = os.environ.get('FRED_KEY')
+    tries = []
+    if key:
+        tries.append(('api', f'https://api.stlouisfed.org/fred/series/observations?series_id={series}&api_key={key}&file_type=json&observation_start={start}'))
+    tries += [('csv', f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}'),
+              ('csv', f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}')]
+    for kind, url in tries:
+        for ua in (None, 'curl/8.5.0'):
+            try:
+                txt = http(url, timeout=25, ua=ua)
+                if kind == 'api':
+                    obs = json.loads(txt)['observations']
+                    df = pd.DataFrame([{'date': o['date'], 'v': o['value']} for o in obs])
+                else:
+                    df = pd.read_csv(io.StringIO(txt))
+                    df.columns = ['date', 'v']
+                df['v'] = pd.to_numeric(df['v'], errors='coerce')
+                df = df.dropna()
+                if len(df):
+                    return df
+            except Exception as e:
+                print('FRED try fail', series, kind, ua, e, file=sys.stderr)
+    return fallback(series)
+
+
+BLS = {'CPIAUCSL': 'CUSR0000SA0', 'CPILFESL': 'CUSR0000SA0L1E', 'PAYEMS': 'CES0000000001', 'UNRATE': 'LNS14000000'}
+
+
+def fallback(series):
+    if series in BLS:
+        y = dt.date.today().year
+        body = json.dumps({'seriesid': [BLS[series]], 'startyear': str(y - 2), 'endyear': str(y)}).encode()
+        j = json.loads(http('https://api.bls.gov/publicAPI/v1/timeseries/data/', data=body, headers={'Content-Type': 'application/json'}))
+        rows = [{'date': f"{d['year']}-{d['period'][1:]}-01", 'v': float(d['value'])} for d in j['Results']['series'][0]['data'] if d['period'].startswith('M') and d['period'] != 'M13']
+        df = pd.DataFrame(rows).sort_values('date').reset_index(drop=True)
+        print('BLS ok', series, len(df), file=sys.stderr)
+        return df
+    if series == 'DFEDTARU':
+        j = json.loads(http('https://markets.newyorkfed.org/api/rates/unsecured/effr/last/250.json'))
+        rows = [{'date': x['effectiveDate'], 'v': float(x['targetRateTo'])} for x in j['refRates'] if x.get('targetRateTo') is not None]
+        df = pd.DataFrame(rows).sort_values('date').reset_index(drop=True)
+        print('NYFed ok', len(df), file=sys.stderr)
+        return df
+    raise RuntimeError('no source for ' + series)
 
 
 def macro():
