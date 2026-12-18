@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script src="vendor/supabase.js"></script>
+<script src="cloud.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bastion Cipher</title>
@@ -768,6 +770,12 @@ h2{font:600 17px/1.25 Onest,sans-serif!important;letter-spacing:-.01em}
 .tkPlus{background:var(--fill)!important;color:#fff!important;box-shadow:0 8px 18px rgba(44,95,219,.3)!important}
 .tkDn{background:rgba(255,255,255,.6)!important;border:1.5px solid rgba(20,32,46,.18)!important;box-shadow:none!important}
 .tkShIn{background:rgba(248,250,253,.95)!important;backdrop-filter:var(--gl-blur)}
+/* fixes 2026-12-18 b: gear to the right, fade under floating tab bar, flat market switch */
+.topin .gear{margin-left:auto!important}
+@media(max-width:999px){body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(56px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,rgba(237,231,222,0),#ECE6DD 45%);z-index:4;pointer-events:none}}
+.mkt .seg{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+
+
 
 
 /* ---- market module ---- */
@@ -810,6 +818,44 @@ h2{font:600 17px/1.25 Onest,sans-serif!important;letter-spacing:-.01em}
 .focus{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:10px}
 .focus .lab{color:var(--cob)}
 .mdnote{font-size:12px;color:var(--mut);margin:10px 2px}
+</style>
+<style id="topnav">
+/* ===== TOP NAV + mobile tidy (2026-12-18) ===== */
+.quick a{font-size:12px!important;letter-spacing:0!important;padding:0 4px!important}
+.quick a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(min-width:1000px){
+ .tabs{position:fixed!important;top:0!important;bottom:auto!important;left:240px!important;right:330px!important;width:auto!important;height:61px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important;z-index:7!important;display:flex!important;align-items:center;justify-content:center;border-radius:0!important;transform:none!important}
+ .tabs nav{display:flex!important;flex-direction:row!important;align-items:center!important;gap:2px!important;max-width:none!important;width:auto!important;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:4px!important;box-shadow:0 6px 20px rgba(20,32,46,.06)}
+ .tabs a,.tabs a.dsk{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:38px!important;height:38px;padding:0 14px!important;margin:0!important;border:0!important;border-radius:999px!important;font-size:14px!important;font-weight:600!important;white-space:nowrap;background:transparent!important;color:var(--mut)!important}
+ .tabs a svg{width:17px!important;height:17px!important}
+ .tabs a:hover{background:rgba(255,255,255,.8)!important;color:var(--ink)!important}
+ .tabs a[aria-current=page]{background:#fff!important;color:var(--ink)!important;box-shadow:0 2px 8px rgba(20,32,46,.08)!important}
+ .tabs a[data-v=dash],.tabs a[data-v=strong],.tabs a[data-v=news],.tabs a[data-v=jour],.tabs a[data-v=calc],.tabs a[data-v=train],.tabs a[data-v=settings]{display:none!important}
+ .tabs a[data-v=more]{order:90;margin:0!important;padding-top:0!important;border-top:0!important}
+ .tabs a.gatebtn{order:99;margin-left:8px!important;background:var(--fill)!important;color:#fff!important;padding:0 18px!important;box-shadow:0 6px 16px rgba(44,95,219,.28)!important}
+ .tabs a.gatebtn span{display:inline-flex!important;width:auto!important;height:auto!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;transform:none!important}
+ .tabs a.gatebtn span svg{transform:none!important}
+ .tabs a.gatebtn:hover,.tabs a.gatebtn[aria-current=page]{background:var(--fill)!important;color:#fff!important;filter:brightness(1.06)}
+ main{margin:0 auto!important;max-width:1120px!important;padding:32px 40px 60px!important}
+ body::after{display:none!important}
+}
+@media(min-width:1000px) and (max-width:1599px){.tabs a:not(.gatebtn) svg{display:none!important}.tabs a,.tabs a.dsk{padding:0 12px!important}}
+@media(min-width:1000px) and (max-width:1250px){.tabs{left:220px!important;right:200px!important}.topin .acc span,.topin .acc b{display:none!important}.tabs a,.tabs a.dsk{padding:0 9px!important;font-size:13.5px!important}}
+main .quick a{font-size:11.5px!important;padding:0 2px!important}
+@media(min-width:1000px){header.top .sync{display:none!important}}
+
+.topin .acc{margin-left:auto!important}.topin .gear{margin-left:0!important}.topin .bcU{margin-left:0}
+@media(max-width:599px){.topin{gap:8px!important}.topin .acc{padding:0!important;width:40px;height:40px;min-height:40px!important;justify-content:center;border-radius:50%!important;flex:none}.topin .acc span,.topin .acc b{display:none!important}.topin .word{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+/* Wide desktop: fill screen, larger type (2026-12-19) */
+@media(min-width:1000px){
+ main{max-width:none!important;width:auto!important;padding:24px 36px 60px!important;zoom:1.14}
+ .tabs a,.tabs a.dsk{font-size:15px!important;height:42px;min-height:42px!important}
+ .tabs{height:68px!important}
+ header.top .word{font-size:18px!important}
+}
+@media(min-width:1700px){main{zoom:1.25}}
+@media(min-width:1000px){main [id^="v-"]{max-width:none!important}}
+
 </style>
 </head>
 <body>
@@ -2205,8 +2251,8 @@ async function connect(){
 const BST={want:['Хочу','#5E6878','var(--track)'],reading:['Читаю','var(--cob)','var(--soft)'],done:['Прочитано','var(--up)','color-mix(in srgb,var(--up) 12%,transparent)']};
 const BCOL=['#3056d3','#1A2233','#1B7F4E','#b7791f','#7c6fd6','#0f8b8d','#C62F3A'];
 let assets=null,bRef=null;
-const BCOVER=[[/питера\s+линча|peter lynch/i,'/_blob/3f6b212c7edf736626b332d4754c8eec']];
-const covUrl=b=>{const u=b.cov&&b.cov.url;if(u&&/^\/_blob\//.test(u))return u;const m=BCOVER.find(([re])=>re.test(b.t||''));return m?m[1]:''};
+const BCOVER=[[/питера\s+линча|peter lynch/i,(window.claude&&window.claude.cloud?'covers/lynch.jpg':'/_blob/3f6b212c7edf736626b332d4754c8eec')]];
+const covUrl=b=>{const u=b.cov&&b.cov.url;if(u&&/^(https:|\/_blob\/)/.test(u))return u;if(u&&/^covers\//.test(u))return u;const m=BCOVER.find(([re])=>re.test(b.t||''));return m?m[1]:''};
 const coverHtml=b=>{const u=covUrl(b);return u?`<div class="cover img"><img src="${esc(u)}" alt="Обложка" loading="lazy"></div>`:`<div class="cover" style="background:${bcol(b)}">${esc(String(b.t||'?').split(' ').slice(0,3).join(' '))}</div>`};
 const bcol=b=>BCOL[[...String(b.t||'')].reduce((a,ch)=>a+ch.charCodeAt(0),0)%BCOL.length];
 function renderMore(){try{$('mMk').textContent=MD?'режим '+(RG[MD.regime.mode]||RG.neu).n:'';$('mMo').textContent=MD?MD.radar.filter(r=>r.st==='leader').length+' лидеров':''}catch(e){}try{const n=tkT().filter(t=>t.s!=='done').length;$('mTask').textContent=tkB().length?tkB().length+' доск'+(tkB().length===1?'а':tkB().length<5?'и':'')+' · открыто '+n:''}catch(e){}try{const t=today(),dd=habList().filter(x=>hDue(x,t));$('mHab').textContent='сегодня '+dd.filter(x=>hDone(x,t)).length+' из '+dd.length}catch(e){}try{$('mCalc').textContent='режим '+MODES[modeOf()].n}catch(e){}const tot=KB.reduce((a,f)=>a+f.L.length,0);$('mLes').textContent=READ.size+' из '+tot;
@@ -2219,7 +2265,7 @@ function putBook(b){const i=S.books.findIndex(x=>x.id===b.id);if(i>=0)S.books[i]
 function renderBooks(){setSeg('bSeg',S.bf);const q=$('bq').value.trim().toLowerCase();
  const list=S.books.filter(b=>(S.bf==='all'||b.st===S.bf)&&(!q||((b.t||'')+' '+(b.a||'')+' '+(b.note||'')).toLowerCase().includes(q))).sort((a,b)=>({reading:0,want:2,done:1}[a.st]-{reading:0,want:2,done:1}[b.st])||String(b.upd||'').localeCompare(String(a.upd||'')));
  $('bList').innerHTML=list.length?list.map(b=>{const st=BST[b.st]||BST.want;const ft=b.file?(String(b.file.name||'').split('.').pop()||'файл').toUpperCase():'';
-  return `<div class="bk" tabindex="0" data-bk="${esc(b.id)}">${coverHtml(b)}<div style="flex:1;min-width:0"><b style="display:block">${esc(b.t||'Без названия')}</b><span class="note">${esc(b.a||'')}</span><div class="meta"><span class="st" style="color:${st[1]};background:${st[2]}">${st[0]}</span>${ft?`<span>${esc(ft)}</span>`:''}${b.r?`<span style="color:#d08a1e">${'★'.repeat(b.r)}</span>`:''}${(b.rules||[]).length?`<span>правил: ${b.rules.length}</span>`:''}${(b.hl||[]).length?`<span>мыслей: ${b.hl.length}</span>`:''}${b.file?`<button class="mini" type="button" data-read="${esc(b.id)}" style="min-height:30px">Читать</button>`:''}</div>${b.st==='reading'?`<div class="prog"><i style="width:${+b.p||0}%"></i></div>`:''}</div>${(()=>{const ph=b.ph||[],l=ph[ph.length-1];return `<button class="bph" type="button" data-bph="${esc(b.id)}" aria-label="Инсайты из книги">${l&&/^\/_blob\//.test(l.url)?`<img src="${esc(l.url)}" alt="">`:'<i>📷</i>'}<span>${ph.length?'Инсайты · '+ph.length:'+ Инсайт'}</span></button>`})()}</div>`}).join(''):`<div class="empty">${S.books.length?'По этому фильтру книг нет.':'Здесь будет ваша библиотека. Добавьте первую книгу.'}</div>`}
+  return `<div class="bk" tabindex="0" data-bk="${esc(b.id)}">${coverHtml(b)}<div style="flex:1;min-width:0"><b style="display:block">${esc(b.t||'Без названия')}</b><span class="note">${esc(b.a||'')}</span><div class="meta"><span class="st" style="color:${st[1]};background:${st[2]}">${st[0]}</span>${ft?`<span>${esc(ft)}</span>`:''}${b.r?`<span style="color:#d08a1e">${'★'.repeat(b.r)}</span>`:''}${(b.rules||[]).length?`<span>правил: ${b.rules.length}</span>`:''}${(b.hl||[]).length?`<span>мыслей: ${b.hl.length}</span>`:''}${b.file?`<button class="mini" type="button" data-read="${esc(b.id)}" style="min-height:30px">Читать</button>`:''}</div>${b.st==='reading'?`<div class="prog"><i style="width:${+b.p||0}%"></i></div>`:''}</div>${(()=>{const ph=b.ph||[],l=ph[ph.length-1];return `<button class="bph" type="button" data-bph="${esc(b.id)}" aria-label="Инсайты из книги">${l&&/^(https:|\/_blob\/)/.test(l.url)?`<img src="${esc(l.url)}" alt="">`:'<i>📷</i>'}<span>${ph.length?'Инсайты · '+ph.length:'+ Инсайт'}</span></button>`})()}</div>`}).join(''):`<div class="empty">${S.books.length?'По этому фильтру книг нет.':'Здесь будет ваша библиотека. Добавьте первую книгу.'}</div>`}
 $('bSeg').onclick=e=>{const b=e.target.closest('button');if(b){S.bf=b.dataset.v;renderBooks()}};
 $('bq').addEventListener('input',renderBooks);
 $('bList').addEventListener('click',e=>{const p=e.target.closest('[data-bph]');if(p){e.stopPropagation();S.book=p.dataset.bph;location.hash='ins';return}const b=e.target.closest('[data-bk]');if(b){S.book=b.dataset.bk;location.hash='book'}});
@@ -2229,7 +2275,7 @@ $('bNew').onclick=()=>{S.book='new';location.hash==='#book'?renderBook():locatio
 const insBook=()=>S.books.find(b=>b.id===S.book);
 function renderIns(){const b=insBook();if(!b)return false;const ph=(b.ph||[]).slice().reverse();
  $('insH').textContent='Инсайты · '+(b.t||'Книга');$('insS').textContent=ph.length?ph.length+' фото. Напишите комментарий и нажмите «Сохранить».':'Фотографируйте важные страницы и пишите под фото, что поняли.';
- $('insL').innerHTML=ph.length?ph.map(p=>`<div class="insc" data-ins="${esc(p.id)}">${/^\/_blob\//.test(p.url)?`<img src="${esc(p.url)}" alt="Фото из книги" data-insv="${esc(p.id)}" loading="lazy">`:''}<div class="b"><div class="insw"><textarea class="in" data-insc="${esc(p.id)}" placeholder="Мой комментарий: что понял, как применю в торговле">${esc(p.c||'')}</textarea><button type="button" class="mic" data-insm="${esc(p.id)}" aria-label="Надиктовать голосом"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><div class="note insp" data-insp="${esc(p.id)}"></div><div class="f2"><span>${esc(fdate(p.d||today()))}</span><span class="insb"><button type="button" class="sv" data-inss="${esc(p.id)}">${p.c?'Сохранено ✓':'Сохранить'}</button><button type="button" data-insd="${esc(p.id)}">Удалить</button></span></div></div></div>`).join(''):'<div class="card"><b>Пока нет фото</b><p class="note" style="margin:6px 0 0">Нажмите «Добавить фото страницы»: можно выбрать несколько сразу или сфотографировать книгу.</p></div>';
+ $('insL').innerHTML=ph.length?ph.map(p=>`<div class="insc" data-ins="${esc(p.id)}">${/^(https:|\/_blob\/)/.test(p.url)?`<img src="${esc(p.url)}" alt="Фото из книги" data-insv="${esc(p.id)}" loading="lazy">`:''}<div class="b"><div class="insw"><textarea class="in" data-insc="${esc(p.id)}" placeholder="Мой комментарий: что понял, как применю в торговле">${esc(p.c||'')}</textarea><button type="button" class="mic" data-insm="${esc(p.id)}" aria-label="Надиктовать голосом"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><div class="note insp" data-insp="${esc(p.id)}"></div><div class="f2"><span>${esc(fdate(p.d||today()))}</span><span class="insb"><button type="button" class="sv" data-inss="${esc(p.id)}">${p.c?'Сохранено ✓':'Сохранить'}</button><button type="button" data-insd="${esc(p.id)}">Удалить</button></span></div></div></div>`).join(''):'<div class="card"><b>Пока нет фото</b><p class="note" style="margin:6px 0 0">Нажмите «Добавить фото страницы»: можно выбрать несколько сразу или сфотографировать книгу.</p></div>';
  return true}
 function shrink(file){return new Promise(res=>{if(!/^image\/(jpeg|png|webp)/.test(file.type)||file.size<700*1024){res(file);return}const u=URL.createObjectURL(file),im=new Image();
  im.onload=()=>{const k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(bl=>res(bl?new File([bl],file.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}):file),'image/jpeg',.85)};
@@ -3037,7 +3083,7 @@ window.addEventListener('hashchange',route);
 loadLocal();MD=LS.get('mdata',null);route();renderAll();connect();loadMD();
 }
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&(!window.claude||window.claude.cloud)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 <script id="glassjs">
 (function(){function g(){var v=document.getElementById('v-today');if(!v)return;var s=v.querySelector('.sum2');if(!s)return;var h=document.getElementById('glHi');
 if(!h){h=document.createElement('div');h.id='glHi';h.className='glhi';v.insertBefore(h,s)}
