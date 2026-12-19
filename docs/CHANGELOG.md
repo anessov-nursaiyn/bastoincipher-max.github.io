@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-20 — Audit fixes (owner said «жүкте»; deployed to main)
+- Dashboard: «NaN%» when no deposit and no positions → 0.0% (`sh=dep>0?inv/dep*100:0`).
+- Главная «Свободно»: negative value now red with hint «Покупки больше пополнений: внесите депозит».
+- Phone header (≤520px): wordmark «BASTION CIPHER» no longer cut; compact header buttons ≤400px.
+- Новости: «Обновить» button no longer overflows on phone. Gate/fundamental checklist circles visible (#9AA5B5 border).
+- Telegram: no `tg_links` request without login (local mode).
+- i18n.js: ~80 new KZ/EN entries (Моя цель, Выберите, Фундаментал проверка list, sectors, screener/ideas setups, dashboard limits).
+- sw `bastion-v43`. Tests: `node --test tests/*.test.js` → 11/11; Playwright 22 views × phone/desktop, 0 page errors, 0 horizontal overflow.
+
 ## 2026-12-19 — V3 adoption + S04 sizing core (branch claude/project-thread-owg442, not deployed)
 - Added V3 instruction system: `CLAUDE.md`, `docs/`, `qa/`, `reference/V2_BASELINE.txt`, `docs/V3_PACKAGE_README.md`.
 - New `core/risk.js`: deterministic position sizing in exact decimals (scaled BigInt), fees/slippage, buying-power cap,

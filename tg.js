@@ -51,7 +51,8 @@ function summary(){var s=$('tgSum');if(!s)return;
  if(st.row&&st.row.chat_id){var n=TOPICS.filter(function(t){return on(t[0])}).length;s.textContent='Подключено'+(st.row.tg_name?': '+st.row.tg_name:'')+' · включено '+n+' из '+TOPICS.length}
  else s.textContent='Не подключено · идеи, дайджест, скринер, стопы и цели'}
 function load(){var c=sb();if(!c)return Promise.resolve();
- return c.from('tg_links').select('chat_id,tg_name,prefs,code').maybeSingle().then(function(r){st.row=r.data||null;st.loaded=!r.error;st.err=r.error?r.error.message:''}).catch(function(e){st.err=String(e)})}
+ return c.auth.getSession().then(function(x){if(!x.data||!x.data.session){st.row=null;st.loaded=true;return}
+  return c.from('tg_links').select('chat_id,tg_name,prefs,code').maybeSingle().then(function(r){st.row=r.data||null;st.loaded=!r.error;st.err=r.error?r.error.message:''})}).catch(function(e){st.err=String(e)})}
 function bot(){if(st.bot)return Promise.resolve(st.bot);
  return fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'info'})}).then(function(r){return r.json()}).then(function(j){st.bot=j.username||null;return st.bot}).catch(function(){return null})}
 function render(){var B=$('tgB');if(!B)return;var r=st.row,h='';
