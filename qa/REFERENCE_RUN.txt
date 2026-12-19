@@ -1,0 +1,23 @@
+test_deposit (__main__.ReferenceChecks.test_deposit) ... ok
+test_dst (__main__.ReferenceChecks.test_dst) ... ok
+test_expectancy (__main__.ReferenceChecks.test_expectancy) ... ok
+test_flow (__main__.ReferenceChecks.test_flow) ... ok
+test_fx (__main__.ReferenceChecks.test_fx) ... ok
+test_heat (__main__.ReferenceChecks.test_heat) ... ok
+test_invalid_stop (__main__.ReferenceChecks.test_invalid_stop) ... ok
+test_partial_exit (__main__.ReferenceChecks.test_partial_exit) ... ok
+test_partial_exit_fees (__main__.ReferenceChecks.test_partial_exit_fees) ... ok
+test_risk_vectors (__main__.ReferenceChecks.test_risk_vectors) ... ok
+test_score (__main__.ReferenceChecks.test_score) ... ok
+test_short (__main__.ReferenceChecks.test_short) ... ok
+test_split (__main__.ReferenceChecks.test_split) ... ok
+test_stars (__main__.ReferenceChecks.test_stars) ... ok
+test_targets (__main__.ReferenceChecks.test_targets) ... ok
+test_ties (__main__.ReferenceChecks.test_ties) ... ok
+test_twr (__main__.ReferenceChecks.test_twr) ... ok
+test_xirr_vector (__main__.ReferenceChecks.test_xirr_vector) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.002s
+
+OK
