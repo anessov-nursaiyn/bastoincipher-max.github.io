@@ -1837,6 +1837,7 @@ a.t[data-co]{color:inherit;text-decoration:none;border-bottom:1px dashed current
   <div class="acts" style="margin-top:8px"><button class="btn danger" type="button" id="hlDel">Удалить</button></div>
 </div></div>
 <div class="zoom" id="zoom" role="dialog" aria-label="Изображение"><button type="button" id="zClose">Закрыть ✕</button><img id="zImg" alt=""></div>
+<script src="core/risk.js"></script>
 <script src="kb.js"></script>
 <script src="kb.ru.js"></script>
 <script>
@@ -2475,8 +2476,12 @@ function calc(){const dep=+G.dep,r=+G.risk,lim=+G.lim,i=+G.in,st=+G.stop;
  if(!(i>0&&st>0))return {ok:false,msg:'Введите цену входа и стоп'};
  if(st>=i)return {ok:false,msg:'Стоп должен быть ниже цены входа'};
  const per=i-st;if(!(dep>0&&r>0))return {ok:false,per,msg:'Введите депозит и риск в %'};
- const ra=dep*r/100,byR=Math.floor(ra/per),byL=lim>0?Math.floor(dep*lim/100/i):Infinity,n=Math.max(0,Math.min(byR,byL));
- return {ok:true,per,ra,byR,byL,n,by:byL<byR?'lim':'risk'}}
+ /* exact decimal sizing: core/risk.js (FINANCIAL_ENGINE v3, tests/risk.test.js) */
+ const z=BCRisk.size({equity:G.dep,riskPct:G.risk,entry:G.in,stop:G.stop,buyingPower:lim>0?capStr(dep*lim/100):null});
+ if(!z.ok)return {ok:false,per,msg:z.errors.includes('RISK_EXCEEDS_EQUITY')?'Риск больше депозита':'Проверьте депозит, риск, вход и стоп'};
+ return {ok:true,per:z.n.perShare,ra:z.n.budget,byR:z.n.byRisk,byL:z.n.byPower,n:z.n.qty,by:z.binding==='power'?'lim':'risk',core:z}}
+/* cash cap computed from % in floats → whole cents, rounded down so the cap is never exceeded */
+function capStr(x){const c=x*100,r=Math.round(c);return ((Math.abs(c-r)<1e-6?r:Math.floor(c))/100).toFixed(2)}
 const gq=()=>G.qtyT&&G.qty!==''?+G.qty:(calc().n||0);
 function gateWarn(){const w=[];for(const e of todayEvents())if(e.imp==='high')w.push(`Главная ${esc(e.t)}. Правило: в день большого события новых позиций нет.`);
  if(S.market.s==='down')w.push('Рынок падает. Эта сделка действительно нужна?');else if(S.market.s==='corr')w.push('Рынок в коррекции: только A+, позиция меньше.');{const R=modeRoom(+(G&&G.dep)||+S.depo);if(R.m.tot&&R.room!=null&&R.room<=0)w.push(`Режим ${R.m.n}: в акциях уже ${(R.inv/(+(G&&G.dep)||+S.depo)*100).toFixed(1)}% депозита, лимит ${R.m.tot}%. Новых покупок нет.`)}
@@ -3051,8 +3056,8 @@ function renderCalcV(){const m=modeOf();setSeg('cMode',m);$('cModeN').textConten
 function paintK(){const m=MODES[modeOf()],dep=+$('kDep').value,i=+$('kIn').value,st=+$('kStop').value,rk=+$('kRisk').value,tps=['kT1','kT2','kT3'].map(id=>+$(id).value).filter(x=>x>0);
  let h='';
  if(!(dep>0&&i>0)){h='<div class="kbig"><div class="s">Введите депозит и цену входа</div></div>'}
- else{const R=modeRoom(dep),cap=dep*R.per/100,byMax=Math.floor(cap/i),byMin=m.min?Math.ceil(dep*m.min/100/i):0;const per=st>0&&st<i?i-st:0;const byRisk=per&&rk>0?Math.floor(dep*rk/100/per):Infinity;
-  const n=Math.max(0,Math.min(byMax,byRisk)),pos=n*i,loss=per*n;
+ else{const R=modeRoom(dep),cap=dep*R.per/100,byMax=BCRisk.maxQty(capStr(cap),i),byMin=m.min?Math.ceil(dep*m.min/100/i):0;const per=st>0&&st<i?i-st:0;const kz=per&&rk>0?BCRisk.size({equity:dep,riskPct:rk,entry:i,stop:st,buyingPower:capStr(cap)}):null;const byRisk=kz&&kz.ok?kz.n.byRisk:Infinity;
+  const n=Math.max(0,Math.min(byMax,byRisk)),pos=n*i,loss=kz&&kz.ok?kz.n.loss:per*n;
   h=`<div class="kbig"><div class="v">${n} ${n%10===1&&n%100!==11?'акция':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'акции':'акций'}</div><div class="s">${money(pos)} · ${(pos/dep*100).toFixed(1)}% депозита · режим ${m.n}</div></div>
   <table class="ktbl"><tr><td>На одну акцию (${m.n})</td><td>${m.min?m.min+'–':'до '}${m.max}%${m.min?' · '+byMin+'–'+Math.floor(dep*m.max/100/i)+' шт.':''}</td></tr>${m.tot?`<tr><td>Все акции вместе</td><td>до ${m.tot}% · ${money(dep*m.tot/100,0)}</td></tr><tr><td>Уже в акциях</td><td>${money(R.inv,0)} · ${(R.inv/dep*100).toFixed(1)}%</td></tr><tr><td>Можно добавить</td><td class="${R.room>0?'up':'dn'}">${money(R.room,0)} · ${byMax} шт.</td></tr>`:''}
   ${per?`<tr><td>По риску ${rk}% (${money(dep*rk/100)})</td><td>${byRisk} шт.</td></tr><tr><td>Риск на акцию</td><td>${money(per)} · ${(per/i*100).toFixed(1)}%</td></tr><tr><td>Убыток на стопе</td><td class="dn">−${money(loss)} · ${(loss/dep*100).toFixed(2)}% депо</td></tr>`:'<tr><td>Стоп</td><td>введите стоп ниже входа</td></tr>'}
