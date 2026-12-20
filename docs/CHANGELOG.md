@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 — Line icons in «Ещё» menu (owner said «жүкте»; deployed to main)
+- «Ещё» menu: 14 emoji icons and 2 account-row icons replaced with line SVG icons in the nav style (stroke, currentColor, tinted tile kept). Account button 🏦 → line bank icon. Logo unchanged.
+- sw `bastion-v46`. Tests: `node --test tests/*.test.js` → 13/13, exit 0. Visual check: headless Chrome phone 390px, «Ещё» before/after.
+
 ## 2026-12-20 — Audit fixes (owner said «жүкте»; deployed to main)
 - Dashboard: «NaN%» when no deposit and no positions → 0.0% (`sh=dep>0?inv/dep*100:0`).
 - Главная «Свободно»: negative value now red with hint «Покупки больше пополнений: внесите депозит».
