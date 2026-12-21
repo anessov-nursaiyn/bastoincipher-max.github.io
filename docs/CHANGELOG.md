@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21 — Line icons across the whole app (branch, not deployed yet)
+- Привычки: habit icons (list, chips, month stats, edit list, icon picker, suggestions, detail sheet, Руханият buttons) now render as line SVG icons. Stored data unchanged: emoji in `h.ic` are mapped to icons at render time (`EMO_LI`/`hIco`), unknown emoji fall back to text.
+- Camera/photo buttons (Finviz screen, broker screen, book page photo, insights, cover), «Куда идут деньги» card, file row in Книги, 📷/💬 markers in habit summaries, 🎉 in progress card, 🏦 in account note → line icons. Toasts lost their emoji (plain text).
+- Shared helper `LI` + `ico(name)` + `.li` CSS. sw `bastion-v47`. Tests: `node --test tests/*.test.js` → 13/13, exit 0. Visual check: headless Chrome 400px (Привычки, habit sheet, icon picker, Новая сделка), no page errors.
+
 ## 2026-12-21 — Line icons in «Ещё» menu (owner said «жүкте»; deployed to main)
 - «Ещё» menu: 14 emoji icons and 2 account-row icons replaced with line SVG icons in the nav style (stroke, currentColor, tinted tile kept). Account button 🏦 → line bank icon. Logo unchanged.
 - sw `bastion-v46`. Tests: `node --test tests/*.test.js` → 13/13, exit 0. Visual check: headless Chrome phone 390px, «Ещё» before/after.
