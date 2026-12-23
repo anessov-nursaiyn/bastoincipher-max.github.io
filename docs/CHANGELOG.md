@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — Habits: colour emoji restored (owner: «Да»; deployed to main)
+- `hIco` shows the habit's own emoji again instead of the line-icon mapping (EMO_LI kept, unused). sw `bastion-v57`.
+
 ## 2026-12-23 — «Ещё» menu: colour emoji icons restored (owner: «С лево стороны правильно»; deployed to main)
 - Reverted the 2026-12-21 line icons in «Ещё», the account button (🏦) and the book «Инсайт» placeholder (📷) back to colour emoji. «Личное» still opens «Ещё».
 - sw `bastion-v56`.
