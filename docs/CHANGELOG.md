@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Phone: «Личное» opens the icon menu (owner said «жүкте»; deployed to main)
+- Mobile tab «Личное» now opens the «Ещё» page with line icons (was: Привычки); tab stays highlighted there.
+- Book «Инсайт» placeholder: 📷 emoji → line camera icon.
+- sw `bastion-v55`. Tests: `node --test tests/*.test.js`.
+
 ## 2026-12-23 — Карта желаний as a wish board (owner said «жүкте»; deployed to main)
 - The 9-cell grid became one board: «Моя мечта» circle in the centre, 8 spheres on rays, up to 4 pinned photos, a handwritten wish and an affirmation note per sphere (ready suggestions for names and affirmations). Portrait layout on phones, whole board on one screen in full-screen mode.
 - Until a sphere has own photos it shows four sample photos on its theme (`wishpics/`, CC0, sources in `wishpics/SOURCES.md`); samples are never saved as user data and follow the sphere name.
