@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — «Ещё» menu: colour emoji icons restored (owner: «С лево стороны правильно»; deployed to main)
+- Reverted the 2026-12-21 line icons in «Ещё», the account button (🏦) and the book «Инсайт» placeholder (📷) back to colour emoji. «Личное» still opens «Ещё».
+- sw `bastion-v56`.
+
 ## 2026-12-23 — Phone: «Личное» opens the icon menu (owner said «жүкте»; deployed to main)
 - Mobile tab «Личное» now opens the «Ещё» page with line icons (was: Привычки); tab stays highlighted there.
 - Book «Инсайт» placeholder: 📷 emoji → line camera icon.
