@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — Вкладка «Мечта» (branch, not deployed yet)
+- Goal board moved from План to its own route `#dream`: first tab before «Главная» (desktop nav and phone bar, now 6 items), coloured coral→magenta, coloured page title. План keeps Таблица / Радар фаз. Home card links to «Мечта». Data keys unchanged. sw `bastion-v51`.
+- Tests: `node --test tests/*.test.js` → 25/25; Playwright: board and tracking flows, nav overlap check 1000–1920 px × RU/KZ/EN with a simulated profile name: none; no page errors.
+
 ## 2026-12-23 — Доска 2027: daily tracking (owner said «жүкте»; deployed to main)
 - Board modes «Писать / Отмечать / Итоги». «Отмечать»: tap a written action to mark it for the day (board on desktop, list on phone), day arrows, day progress, streaks. «Итоги»: month %, calendar, per-sphere and per-action stats, weekday schedule, «Не отслеживать». Samples are never tracked.
 - Главная: card «План 2027 сегодня» (only when there are own actions) → opens «Отмечать».
