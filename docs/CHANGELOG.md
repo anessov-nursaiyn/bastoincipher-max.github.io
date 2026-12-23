@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-23 — Напоминание дня: animal mindset cards (branch, not deployed yet)
+## 2026-12-23 — Напоминание дня: animal mindset cards (owner said «жүкте»; deployed to main)
 - Once a day, on Главная, a sheet shows one of six cards (picture + text) in series order; same card for the day on every device. Never opens over login, forms, other sheets or other screens. Card also stays on Главная; tap to browse all six.
 - «Показывать каждый день при входе» switches the pop-up off (synced meta key `wis`); "seen today" is per device (`bc_wisSeen`).
 - `core/wisdom.js`, `tests/wisdom.test.js`, `wisdom/*.jpg` (cropped from the owner's screenshots of an Instagram post by miletino_money), RU/KZ/EN strings. sw `bastion-v48`.
