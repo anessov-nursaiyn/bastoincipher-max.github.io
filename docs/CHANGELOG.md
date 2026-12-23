@@ -3,8 +3,14 @@
 ## 2026-12-23 — Доска 2027: daily tracking (owner said «жүкте»; deployed to main)
 - Board modes «Писать / Отмечать / Итоги». «Отмечать»: tap a written action to mark it for the day (board on desktop, list on phone), day arrows, day progress, streaks. «Итоги»: month %, calendar, per-sphere and per-action stats, weekday schedule, «Не отслеживать». Samples are never tracked.
 - Главная: card «План 2027 сегодня» (only when there are own actions) → opens «Отмечать».
-- Logic in `core/board.js`; data in meta key `btrk` {log, cfg}. Separate from Привычки. Fix: selected weekday buttons (also in Привычки) were white on white. sw `bastion-v49`.
+- Logic in `core/board.js`; data in meta key `btrk` {log, cfg}. Separate from Привычки. Fix: selected weekday buttons (also in Привычки) were white on white. sw `bastion-v50`.
 - Tests: `node --test tests/*.test.js` → 21/21, exit 0; Playwright local 1440/390 px, no page errors. Cloud sync: NOT VERIFIED live.
+
+## 2026-12-23 — Напоминание дня: animal mindset cards (owner said «жүкте»; deployed to main)
+- Once a day, on Главная, a sheet shows one of six cards (picture + text) in series order; same card for the day on every device. Never opens over login, forms, other sheets or other screens. Card also stays on Главная; tap to browse all six.
+- «Показывать каждый день при входе» switches the pop-up off (synced meta key `wis`); "seen today" is per device (`bc_wisSeen`).
+- `core/wisdom.js`, `tests/wisdom.test.js`, `wisdom/*.jpg` (cropped from the owner's screenshots of an Instagram post by miletino_money), RU/KZ/EN strings. sw `bastion-v49`.
+- Tests: `node --test tests/*.test.js` → 17/17; Playwright phone 390/320 and desktop 1440: once per day, next day, off switch, no page errors.
 
 ## 2026-12-23 — План: «Доска 2027» (owner said «жүкте»; deployed to main)
 - План opens on a 9×9 goal board: main goal → 8 spheres → 8 actions each; every cell is typed by hand. Sample texts (RU/KZ/EN) are grey placeholders only and are never saved as user data; «Примеры» hides them. «На весь экран» = full-screen board.

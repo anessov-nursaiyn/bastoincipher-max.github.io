@@ -828,6 +828,23 @@ html.bdlock{overflow:hidden}
 .goal .gacts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.goal .gacts .btn{min-height:42px;padding:0 18px}.goal .gacts .btn.ghost{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important}
 .goal .gdel{margin-left:auto;border:0;background:none;color:rgba(255,255,255,.65);font:500 12.5px var(--uf),sans-serif;text-decoration:underline;cursor:pointer}
 </style>
+<style id="wisdom">
+.wcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 12px;padding:10px 16px 10px 10px;border:1px solid #E6DCCB;border-radius:22px;background:#F4EDE3;color:#1B1712;cursor:pointer;font:inherit;box-shadow:0 10px 26px rgba(70,54,30,.1)}
+.wcard img{flex:none;width:92px;height:76px;object-fit:cover;border-radius:14px}
+.wcard span{flex:1}.wcard small{display:block;font-size:12px;font-weight:600;color:#75664F}.wcard b{display:block;font:700 16.5px/1.25 var(--hf),sans-serif;margin:2px 0 3px}.wcard em{display:block;font-style:normal;font-size:13.5px;line-height:1.35;color:#4A4034}
+#wisS .shin{background:#F4EDE3!important;color:#14110D;max-width:480px}
+#wisS .wtop{display:flex;align-items:center;justify-content:space-between}#wisS .wl{font-size:13px;font-weight:600;color:#75664F}
+#wisS .rdb{background:rgba(255,255,255,.65);color:#14110D;border-color:#E0D4C0}
+#wisS h2{display:block;font:800 clamp(25px,7.6vw,34px)/1.1 var(--hf),sans-serif!important;letter-spacing:-.025em!important;margin:8px 0 10px;color:#14110D}
+#wisL{margin:0;font-size:18px;font-weight:600;line-height:1.35;min-height:2.7em}#wisL span{display:block}
+#wisS .wpic{margin:6px -16px 0;aspect-ratio:1000/780;max-height:46vh;width:calc(100% + 32px);overflow:hidden}
+#wisI{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 93%,transparent)}
+#wisS .wnav{display:flex;align-items:center;justify-content:space-between;margin:8px 0 12px}
+#wisS .wdots{display:flex;gap:7px}#wisS .wdots i{width:7px;height:7px;border-radius:50%;background:#CDBFA8}#wisS .wdots i.on{background:#14110D}
+#wisOk{width:100%}
+#wisS .wchk{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;margin-top:6px;font-size:14px;color:#4A4034;cursor:pointer}#wisS .wchk input{width:18px;height:18px;accent-color:#2F62E0}
+@media(min-width:900px){#wisS .shin{border-radius:24px;padding:20px 24px}#wisS .wpic{margin:6px -24px 0;width:calc(100% + 48px)}}
+</style>
 <style id="glass">
 @import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap');
 /* ===== GLASS «Стекло» (2026-12-18): misty background, frosted cards, Onest, KPI tiles, floating tab bar ===== */
@@ -1214,6 +1231,7 @@ a.t[data-co]{color:inherit;text-decoration:none;border-bottom:1px dashed current
     <a href="#books"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Книги</span></a>
     <a href="#calc"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2M16 12v4"/></svg><span>Калькулятор</span></a>
   </nav>
+  <div id="tWis"></div>
   <div id="tTask"></div>
   <div id="tBd"></div>
   <div id="tRegime"></div>
@@ -1892,6 +1910,14 @@ a.t[data-co]{color:inherit;text-decoration:none;border-bottom:1px dashed current
 
 <div class="modal" id="modal"><div><p id="mText" style="margin-top:0;font-weight:700"></p><div class="acts"><button class="btn ghost" id="mNo" type="button">Нет</button><button class="btn" id="mYes" type="button" style="background:var(--dn)">Да, удалить</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="sheet" id="wisS" hidden><div class="shin" role="dialog" aria-modal="true" aria-labelledby="wisT">
+  <div class="wtop"><span class="wl">Напоминание дня</span><button class="rdb" type="button" id="wisX" aria-label="Закрыть">×</button></div>
+  <h2 id="wisT"></h2><p id="wisL"></p>
+  <div class="wpic"><img id="wisI" alt=""></div>
+  <div class="wnav"><button class="rdb" type="button" id="wisP" aria-label="Предыдущая карточка">‹</button><div class="wdots" id="wisD" aria-hidden="true"></div><button class="rdb" type="button" id="wisN" aria-label="Следующая карточка">›</button></div>
+  <button class="btn" type="button" id="wisOk">Понятно</button>
+  <label class="wchk"><input type="checkbox" id="wisOn"><span>Показывать каждый день при входе</span></label>
+</div></div>
 <div class="rdr" id="rdr" role="dialog" aria-modal="true" aria-labelledby="rdT">
   <div class="rdtop"><button class="rdb" type="button" id="rdX" aria-label="Закрыть книгу">←</button><b id="rdT"></b>
   <label class="rdpg"><input id="rdI" type="number" min="1" inputmode="numeric" aria-label="Номер страницы"><span id="rdN"></span></label>
@@ -1912,6 +1938,7 @@ a.t[data-co]{color:inherit;text-decoration:none;border-bottom:1px dashed current
 </div></div>
 <div class="zoom" id="zoom" role="dialog" aria-label="Изображение"><button type="button" id="zClose">Закрыть ✕</button><img id="zImg" alt=""></div>
 <script src="core/risk.js"></script>
+<script src="core/wisdom.js"></script>
 <script src="core/board.js"></script>
 <script src="kb.js"></script>
 <script src="kb.ru.js"></script>
@@ -2057,7 +2084,7 @@ function renderToday(){
  const AR=RULES.concat((S.myrules||[]).map(x=>[x.t,x.src?'Из книги «'+x.src+'»':'Ваше правило','']));const r=AR[Math.floor(pd(today())/864e5)%AR.length];
  $('tRule').innerHTML=`<button class="rule rule2" type="button" data-fold="${r[2]}"><span class="rtop"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><span class="lab">Правило дня</span><span class="rn">${AR.indexOf(r)+1} / ${AR.length}</span></span><b>${esc(r[0])}</b>${r[1]?`<span class="rd">${esc(r[1])}</span>`:''}<span class="rgo">Подробнее <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`;
  const tv=totals(),c=cashOf();$('tVal').textContent=money(tv.val+(c&&c>0?c:0),0);$('tChg').innerHTML=`<span class="${cls(tv.pl)}">${money(tv.pl,0)} ${tv.inv?'('+pct(tv.pl/tv.inv*100)+')':''}</span> <span class="note">нереализованный P&L</span>`;
- window.__goal&&window.__goal({S,save:saveMeta,val:tv.val+(c&&c>0?c:0)});{const g=$('tGoal'),r=$('tRule');if(g&&r&&r.parentNode.id!=='gRow'){let w=$('gRow');if(!w){w=document.createElement('div');w.id='gRow'}g.parentNode.insertBefore(w,g);w.append(g,r)}}$('tKpi').innerHTML=`<div><span>В позициях</span><b>${money(tv.val,0)}</b></div><div><span>Свободно</span><b class="${c!=null&&c<0?'dn':''}">${c==null?'—':money(c,0)}</b>${c!=null&&c<0?'<small class="note" style="display:block">Покупки больше пополнений: внесите депозит</small>':''}</div><div><span>Реализовано</span><b class="${cls(tv.rl)}">${money(tv.rl,0)}</b></div>`;
+ window.__goal&&window.__goal({S,save:saveMeta,val:tv.val+(c&&c>0?c:0)});{const g=$('tGoal'),r=$('tRule');if(g&&r&&r.parentNode.id!=='gRow'){let w=$('gRow');if(!w){w=document.createElement('div');w.id='gRow'}g.parentNode.insertBefore(w,g);w.append(g,r)}}paintWis();$('tKpi').innerHTML=`<div><span>В позициях</span><b>${money(tv.val,0)}</b></div><div><span>Свободно</span><b class="${c!=null&&c<0?'dn':''}">${c==null?'—':money(c,0)}</b>${c!=null&&c<0?'<small class="note" style="display:block">Покупки больше пополнений: внесите депозит</small>':''}</div><div><span>Реализовано</span><b class="${cls(tv.rl)}">${money(tv.rl,0)}</b></div>`;
  const dow=new Date().getDay();
  if(dow===0||dow===6){const k=wkey(),done=S.sunday[k]||[];const items=[['ev','Записал события следующей недели'],['ph','Обновил фазы в Списке'],['px','Обновил цены открытых позиций'],['mi','Посмотрел аналитику и сделал один вывод']];
   $('tSunday').innerHTML=`<h2>Обзор недели <small>${done.length}/4</small></h2><div class="check">${items.map(([k2,n])=>`<label><input type="checkbox" data-sun="${k2}" ${done.includes(k2)?'checked':''}> ${n}</label>`).join('')}</div>`}
@@ -2994,7 +3021,7 @@ $('exp').onclick=async()=>{const H=['date','side','ticker','price','qty','dip','
 /* ---------- STORAGE ---------- */
 let db=null,uid=null,metaRef=null,colRef=null,wq=Promise.resolve();
 const LS={get(k,d){try{const v=localStorage.getItem('bc_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bc_'+k,JSON.stringify(v))}catch(e){}}};
-const MKEYS=['px','cur','limit','depo','risk','plim','pfs','cash','events','market','sunday','myrules','lists','acls','strong','news','habits','hlog','kbb','kbt','kbc','hdet','qplan','ideas','goal','board','btrk'];
+const MKEYS=['px','cur','limit','depo','risk','plim','pfs','cash','events','market','sunday','myrules','lists','acls','strong','news','habits','hlog','kbb','kbt','kbc','hdet','qplan','ideas','goal','board','btrk','wis'];
 function applyMeta(m){if(!m)return;if(m.px)S.px=Object.assign({},m.px);for(const k of MKEYS.slice(1))if(m[k]!==undefined&&m[k]!==null)S[k]=Array.isArray(m[k])?m[k].map(x=>Object.assign({},x)):typeof m[k]==='object'?Object.assign({},m[k]):m[k];
  if(!Array.isArray(S.pfs)||!S.pfs.length)S.pfs=[{id:'main',n:'Основной'}];if(S.pf!==ALLPF&&!S.pfs.some(p=>p.id===S.pf))S.pf=S.pfs[0].id;if(S.pf===ALLPF&&S.pfs.length<2)S.pf=S.pfs[0].id}
 function loadLocal(){S.trades=LS.get('trades',[]);applyMeta(LS.get('meta',{}));S.watch=LS.get('watch',{});S.pf=LS.get('pf','main');if(S.pf!==ALLPF&&!S.pfs.some(p=>p.id===S.pf))S.pf='main';S.fold=LS.get('fold',null);S.les=LS.get('les',0);READ=new Set(LS.get('read',[]));G=LS.get('gdraft',null);S.rview=LS.get('rview2','board');S.bdEx=LS.get('bdex',true);S.bdM=LS.get('bdm','edit');S.books=LS.get('books',[])}
@@ -3931,6 +3958,24 @@ function renderAll(){const v=cur;
  if(v==='today'||!v){renderToday();renderFort()}if(v==='radar')renderWatch();if(v==='fort')renderFort();if(v==='pos')renderPos();if(v==='learn')renderLearn();if(v==='books')renderBooks();if(v==='more')renderMore();if(v==='gate'&&G&&G.step===1){$('gWarn').innerHTML=gateWarn();renderCalc()}
  renderAcc();$('tValL').textContent=S.pf===ALLPF?'Все счета · стоимость':accOf(S.pf).n+' · стоимость счёта';$('sync').textContent=S.mode==='db'?(S.loaded?'Сохранено':'Загрузка…'):'На этом устройстве';document.querySelectorAll('.curs').forEach(e=>e.textContent=S.cur)}
 window.addEventListener('hashchange',route);
+/* ---------- НАПОМИНАНИЕ ДНЯ ---------- */
+let wisAt=0;
+const wisHtml=c=>c.l.map(x=>`<span>${x}</span>`).join('');
+function paintWis(){const c=BCWisdom.CARDS[BCWisdom.indexFor(new Date())],b=$('tWis');if(b.dataset.c===c.id)return;b.dataset.c=c.id;
+ b.innerHTML=`<button class="wcard" type="button"><img src="wisdom/${c.id}.jpg" alt=""><span><small>Напоминание дня</small><b>${c.t}</b>${c.l.map(x=>`<em>${x}</em>`).join('')}</span></button>`}
+function showWis(i){const n=BCWisdom.CARDS.length;wisAt=(i+n)%n;const c=BCWisdom.CARDS[wisAt];$('wisT').textContent=c.t;$('wisL').innerHTML=wisHtml(c);$('wisI').src='wisdom/'+c.id+'.jpg';
+ $('wisD').innerHTML=BCWisdom.CARDS.map((x,k)=>`<i${k===wisAt?' class="on"':''}></i>`).join('')}
+function openWis(){showWis(BCWisdom.indexFor(new Date()));$('wisOn').checked=!(S.wis&&S.wis.off);$('wisS').hidden=false;LS.set('wisSeen',BCWisdom.dayKey(new Date()));$('wisOk').focus({preventScroll:true})}
+/* всплывает раз в день и только на Главной: не перебивает сделку, чтение, форму или вход в аккаунт */
+function popWis(){if(document.hidden||cur!=='today'||!S.loaded||$('bcGate')||document.querySelector('.sheet:not([hidden])')||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))return;
+ if(BCWisdom.shouldPop({now:new Date(),seen:LS.get('wisSeen',null),off:!!(S.wis&&S.wis.off)}))openWis()}
+$('tWis').onclick=e=>{if(e.target.closest('.wcard'))openWis()};
+$('wisS').onclick=e=>{if(e.target===$('wisS')||e.target.closest('#wisX,#wisOk'))$('wisS').hidden=true};
+$('wisP').onclick=()=>showWis(wisAt-1);$('wisN').onclick=()=>showWis(wisAt+1);
+$('wisOn').onchange=e=>{S.wis={off:!e.target.checked};saveMeta()};
+document.addEventListener('keydown',e=>{if($('wisS').hidden)return;if(e.key==='Escape')$('wisS').hidden=true;else if(e.key==='ArrowLeft')showWis(wisAt-1);else if(e.key==='ArrowRight')showWis(wisAt+1)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur==='today')paintWis()});
+setInterval(popWis,1500);
 
 loadLocal();MD=LS.get('mdata',null);route();renderAll();connect();loadMD();loadNF();loadSC();
 }
