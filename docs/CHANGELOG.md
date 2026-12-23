@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Доска 2027: daily tracking (branch, not deployed yet)
+- Board modes «Писать / Отмечать / Итоги». «Отмечать»: tap a written action to mark it for the day (board on desktop, list on phone), day arrows, day progress, streaks. «Итоги»: month %, calendar, per-sphere and per-action stats, weekday schedule, «Не отслеживать». Samples are never tracked.
+- Главная: card «План 2027 сегодня» (only when there are own actions) → opens «Отмечать».
+- Logic in `core/board.js`; data in meta key `btrk` {log, cfg}. Separate from Привычки. Fix: selected weekday buttons (also in Привычки) were white on white. sw `bastion-v49`.
+- Tests: `node --test tests/*.test.js` → 21/21, exit 0; Playwright local 1440/390 px, no page errors. Cloud sync: NOT VERIFIED live.
+
 ## 2026-12-23 — План: «Доска 2027» (owner said «жүкте»; deployed to main)
 - План opens on a 9×9 goal board: main goal → 8 spheres → 8 actions each; every cell is typed by hand. Sample texts (RU/KZ/EN) are grey placeholders only and are never saved as user data; «Примеры» hides them. «На весь экран» = full-screen board.
 - Phone (<1000px): 3×3 overview with n/8 counters, tap a sphere → its own 3×3. Таблица and Радар фаз unchanged, one tap away; the chosen tab is remembered (`bc_rview2`).
