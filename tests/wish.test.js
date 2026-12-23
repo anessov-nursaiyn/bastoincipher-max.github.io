@@ -38,3 +38,53 @@ test('filled counts cells with a photo or a wish, not a renamed empty cell', () 
   w = W.addPhoto(W.text(w, 1, '', 'Цель'), 4, ph(1));
   assert.equal(W.filled(w), 2);
 });
+
+test('affirmation is kept by old-style text edits and photos; suggestions fit the limits', () => {
+  let w = W.text({}, 2, '', 'Семья', ' Я рядом\nс близкими ');
+  assert.equal(W.get(w, 2).a, 'Я рядом с близкими');
+  w = W.addPhoto(W.text(w, 2, 'Н', 'т'), 2, ph(1));
+  assert.equal(W.get(w, 2).a, 'Я рядом с близкими');
+  assert.equal(W.get(W.text(w, 2, '', '', ''), 2).a, '');
+  for (const l of ['ru', 'kk', 'en']) {
+    assert.equal(W.NAMES[l].length, 8); assert.equal(W.AFF[l].length, 9);
+    for (const a of W.AFF[l].flat()) assert.ok(a && a.length <= W.MAX_A);
+  }
+  assert.deepEqual(W.RING.slice().sort(), [0, 1, 2, 3, 5, 6, 7, 8]);
+});
+
+test('data saved by the first version reads unchanged', () => {
+  const old = { 5: { n: 'Дом', t: 'Дом у гор', ph: [ph(1)] } };
+  assert.deepEqual(W.get(old, 5), { n: 'Дом', t: 'Дом у гор', a: '', ph: [ph(1)] });
+});
+
+test('wheel: 1..10, same value clears, no score is null', () => {
+  const a = {}, T = W.setScore(a, 0, 7);
+  assert.deepEqual(a, {}); assert.equal(W.score(T, 0), 7); assert.equal(W.score(T, 1), null);
+  assert.equal(W.score(W.setScore(T, 0, 7), 0), null);
+  assert.equal(W.score(W.setScore(T, 0, 11), 0), null);
+  assert.deepEqual(W.setScore({}, 4, 5), {});
+});
+
+test('habit days: toggle, per month, no future or missing days', () => {
+  let T = W.habitName({}, 'Бег');
+  T = W.habitDay(T, '2027-02', 3, '2027-02-10');
+  T = W.habitDay(T, '2027-02', 1, '2027-02-10');
+  assert.deepEqual(W.habit(T, '2027-02'), { n: 'Бег', days: [1, 3] });
+  assert.deepEqual(W.habit(T, '2027-03').days, []);
+  assert.deepEqual(W.habit(W.habitDay(T, '2027-02', 11, '2027-02-10'), '2027-02').days, [1, 3]);
+  assert.deepEqual(W.habit(W.habitDay(T, '2027-02', 29, '2027-12-31'), '2027-02').days, [1, 3]);
+  assert.deepEqual(W.habit(W.habitDay(T, '2027-02', 3, '2027-02-10'), '2027-02').days, [1]);
+});
+
+test('lines: now is shared, goals are per month, an empty line cannot be done', () => {
+  let T = W.setLine({}, 'now', '', 1, { t: 'Отчёт' });
+  T = W.setLine(T, 'now', '', 1, { d: 1 });
+  assert.deepEqual(W.lines(T, 'now')[1], { t: 'Отчёт', d: 1 });
+  assert.equal(W.lines(W.setLine(T, 'now', '', 0, { d: 1 }), 'now')[0].d, 0);
+  assert.equal(W.lines(W.setLine(T, 'now', '', 1, { t: '' }), 'now')[1].d, 0);
+  T = W.setLine(T, 'goals', '2027-01', 0, { t: 'Цель' });
+  assert.equal(W.lines(T, 'goals', '2027-01')[0].t, 'Цель');
+  assert.equal(W.lines(T, 'goals', '2027-02')[0].t, '');
+  assert.deepEqual(W.setLine(T, 'goals', '2027-01', 0, { t: '' }).goals, {});
+  assert.deepEqual(W.setLine({}, 'goals', 'x', 0, { t: 'a' }), {});
+});
