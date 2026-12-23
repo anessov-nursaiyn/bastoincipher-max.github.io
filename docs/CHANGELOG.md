@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Напоминание дня: animal mindset cards (branch, not deployed yet)
+- Once a day, on Главная, a sheet shows one of six cards (picture + text) in series order; same card for the day on every device. Never opens over login, forms, other sheets or other screens. Card also stays on Главная; tap to browse all six.
+- «Показывать каждый день при входе» switches the pop-up off (synced meta key `wis`); "seen today" is per device (`bc_wisSeen`).
+- `core/wisdom.js`, `tests/wisdom.test.js`, `wisdom/*.jpg` (cropped from the owner's screenshots of an Instagram post by miletino_money), RU/KZ/EN strings. sw `bastion-v48`.
+- Tests: `node --test tests/*.test.js` → 17/17; Playwright phone 390/320 and desktop 1440: once per day, next day, off switch, no page errors.
+
 ## 2026-12-21 — Line icons across the whole app (branch, not deployed yet)
 - Привычки: habit icons (list, chips, month stats, edit list, icon picker, suggestions, detail sheet, Руханият buttons) now render as line SVG icons. Stored data unchanged: emoji in `h.ic` are mapped to icons at render time (`EMO_LI`/`hIco`), unknown emoji fall back to text.
 - Camera/photo buttons (Finviz screen, broker screen, book page photo, insights, cover), «Куда идут деньги» card, file row in Книги, 📷/💬 markers in habit summaries, 🎉 in progress card, 🏦 in account note → line icons. Toasts lost their emoji (plain text).
