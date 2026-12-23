@@ -88,3 +88,17 @@ test('lines: now is shared, goals are per month, an empty line cannot be done', 
   assert.deepEqual(W.setLine(T, 'goals', '2027-01', 0, { t: '' }).goals, {});
   assert.deepEqual(W.setLine({}, 'goals', 'x', 0, { t: 'a' }), {});
 });
+
+test('sample photos: match the sphere name, disappear with own photos, every file exists', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  assert.equal(W.theme({}, 0), 'money');
+  assert.equal(W.theme(W.text({}, 5, 'Спорт', ''), 5), 'sport');
+  assert.equal(W.theme(W.text({}, 5, 'қарым-қатынас', ''), 5), 'love');
+  assert.equal(W.theme(W.text({}, 5, 'Семья', ''), 5), 'family');
+  assert.equal(W.theme(W.text({}, 5, 'Моё название', ''), 5), null);
+  assert.equal(W.theme(W.text({}, 4, 'Моя цель', ''), 4), 'me');
+  assert.equal(W.theme(W.addPhoto({}, 0, ph(1)), 0), null);
+  const dir = path.join(__dirname, '..', 'wishpics');
+  for (const t of new Set([...W.ICONS, ...W.THEMES])) for (let k = 0; k < (t === 'me' ? 1 : W.MAX_PH); k++)
+    assert.ok(fs.existsSync(path.join(dir, `${t}-${k}.jpg`)), `${t}-${k}`);
+});

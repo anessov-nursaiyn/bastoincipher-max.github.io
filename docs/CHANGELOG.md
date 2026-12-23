@@ -1,10 +1,11 @@
 # Changelog
 
-## 2026-12-23 — Карта желаний as a wish board (on branch, NOT deployed: waits for «жүкте»)
+## 2026-12-23 — Карта желаний as a wish board (owner said «жүкте»; deployed to main)
 - The 9-cell grid became one board: «Моя мечта» circle in the centre, 8 spheres on rays, up to 4 pinned photos, a handwritten wish and an affirmation note per sphere (ready suggestions for names and affirmations). Portrait layout on phones, whole board on one screen in full-screen mode.
+- Until a sphere has own photos it shows four sample photos on its theme (`wishpics/`, CC0, sources in `wishpics/SOURCES.md`); samples are never saved as user data and follow the sphere name.
 - Under it: Колесо жизни (1–10 per sphere), Новая привычка (days of the month), Важно сейчас and Цели на месяц (5 lines each). Separate from Привычки.
 - `wish` data is read unchanged (new optional field `a`); tools are saved in the new meta key `wtool`. Layout idea from the owner's shop screenshots; no seller brand, photos or texts used. sw `bastion-v53`.
-- Tests: `node --test tests/*.test.js` → 34/34; Playwright 390, 768, 1024, 1366, 1440, 1920 px with a simulated cloud, data of the previous version included. Real account: NOT VERIFIED.
+- Tests: `node --test tests/*.test.js` → 35/35; Playwright 390, 768, 1024, 1366, 1440, 1920 px with a simulated cloud, data of the previous version included. Real account: NOT VERIFIED.
 
 ## 2026-12-23 — «Мечта»: wish map first, Big Dream 2027, sphere colours (owner said «жүкте»; deployed to main)
 - «Мечта» opens on «1. Карта желаний»: 9 cells, each with up to 4 own photos, a wish and an editable name; full-screen view; «Дальше» leads to the plan. Писать / Отмечать / Итоги moved under «2. План 2027». The home card still opens the plan directly.

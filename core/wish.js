@@ -30,6 +30,19 @@
     return { n: c.n || '', t: c.t || '', a: c.a || '', ph: Array.isArray(c.ph) ? c.ph : [] };
   }
   function example(lang, i) { const x = (EX[lang] || EX.ru)[i]; return { n: x[0], t: x[1] }; }
+  /* тема фото-примеров (wishpics/<тема>-<0..3>.jpg, у центра одно). Нет своих фото и название известно = тема, иначе null */
+  const THEMES = ['family', 'health', 'trip', 'hobby', 'love', 'work', 'gift', 'sport'];
+  function theme(w, i) {
+    const c = get(w, i);
+    if (!valid(i) || c.ph.length) return null;
+    if (!c.n || i === C) return ICONS[i];
+    const n = c.n.toLowerCase();
+    for (const l of Object.keys(NAMES)) {
+      const k = NAMES[l].findIndex(x => x.toLowerCase() === n); if (k >= 0) return THEMES[k];
+      const e = EX[l].findIndex(x => x[0].toLowerCase() === n); if (e >= 0) return ICONS[e];
+    }
+    return null;
+  }
   function put(w, i, cell) {
     const out = Object.assign({}, w), c = {};
     if (!valid(i)) return out;
@@ -81,7 +94,7 @@
     return Object.assign(copy(T), { goals: g });
   }
 
-  const api = { MAX_A, LINES, MAX_L, RING, NAMES, AFF, daysIn, score, setScore, habit, habitName, habitDay, lines, setLine, C, MAX_PH, MAX_N, MAX_T, ICONS, get, example, text, addPhoto, dropPhoto, filled, _EX: EX };
+  const api = { theme, THEMES, MAX_A, LINES, MAX_L, RING, NAMES, AFF, daysIn, score, setScore, habit, habitName, habitDay, lines, setLine, C, MAX_PH, MAX_N, MAX_T, ICONS, get, example, text, addPhoto, dropPhoto, filled, _EX: EX };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.BCWish = api;
 })(typeof self !== 'undefined' ? self : this);
