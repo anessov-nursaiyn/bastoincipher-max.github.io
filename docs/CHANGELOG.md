@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — «Мечта»: wish map first, Big Dream 2027, sphere colours (on branch, NOT deployed: waits for «жүкте»)
+- «Мечта» opens on «1. Карта желаний»: 9 cells, each with up to 4 own photos, a wish and an editable name; full-screen view; «Дальше» leads to the plan. Писать / Отмечать / Итоги moved under «2. План 2027». The home card still opens the plan directly.
+- Logic in `core/wish.js`; synced meta key `wish`. Photos go to the user's private storage and need a login.
+- Board centre shows a decorative «Big Dream 2027» until the owner types an own goal. Each of the 8 spheres has its own colour (name, pale cells, done actions), also on phone and in Итоги. sw `bastion-v52`.
+- Tests: `node --test tests/*.test.js` → 29/29; Playwright 1440/390 px with a simulated cloud: map, board and tracking flows. Upload to the real account: NOT VERIFIED.
+
 ## 2026-12-23 — Вкладка «Мечта» (owner said «жүкте»; deployed to main)
 - Goal board moved from План to its own route `#dream`: first tab before «Главная» (desktop nav and phone bar, now 6 items), coloured coral→magenta, coloured page title. План keeps Таблица / Радар фаз. Home card links to «Мечта». Data keys unchanged. sw `bastion-v51`.
 - Tests: `node --test tests/*.test.js` → 25/25; Playwright: board and tracking flows, nav overlap check 1000–1920 px × RU/KZ/EN with a simulated profile name: none; no page errors.

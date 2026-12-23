@@ -768,7 +768,7 @@ h1{font-weight:800}h2{font-weight:800}
 #bd{margin-top:10px}.bdword{margin:0}.bdword span{display:inline-block;background:var(--dream);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:2px}
 .bdbar{display:flex;align-items:center;gap:8px;margin:0 0 10px}.bdbar .note{flex:1;margin:0}.bdbar b{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bdbar .mini{white-space:nowrap}#bdEx[aria-pressed=true]{color:var(--cob)}#bdEx[aria-pressed=false]{opacity:.6}#bdBack{display:none}
-.bdg{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:2px;background:#22345C;border:2px solid #22345C;border-radius:14px;overflow:hidden;height:max(560px,calc((100vh - 232px)/.9))}
+.bdg{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:2px;background:#22345C;border:2px solid #22345C;border-radius:14px;overflow:hidden;height:max(560px,calc((100vh - 240px)/.9))}
 .bdb{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));min-width:0;min-height:0;position:relative}
 .bdc{display:grid;align-content:center;background:#FBFCFE;padding:2px 6px;min-width:0;min-height:0;overflow:hidden;cursor:text;font:500 15px/1.22 Onest,sans-serif;color:#14202E;text-align:center}
 .bdb:nth-child(even) .bdc{background:#F1F5FA}
@@ -788,7 +788,7 @@ h1{font-weight:800}h2{font-weight:800}
 .bdb .bdc.tk.on,.bdb:nth-child(even) .bdc.tk.on{background:#D3F0E1;color:#0B5A3C;font-weight:600}.bdtg .tk .li{width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:4px;stroke-width:3;stroke:currentColor;fill:none}
 .bdtg .tk i{position:absolute;right:5px;top:3px;font:600 11px/1.3 Onest,sans-serif;color:#9A5B0F}.bdtg .sph small,.bdtg .mid small{display:block;font-size:.8em;font-weight:600;opacity:.85;margin-top:2px;letter-spacing:0}
 .bdp{font-weight:700;font-size:18px}.bdl{display:none}.bdempty{max-width:560px}.bdempty .btn{padding:0 24px}
-#bd[data-m=day] .bdg{height:max(560px,calc((100vh - 298px)/.9))}
+#bd[data-m=day] .bdg{height:max(560px,calc((100vh - 306px)/.9))}
 .hwd button.on{background:linear-gradient(180deg,#4F86F7 0%,#2C5FDB 100%)!important;color:#fff!important}
 .bdlh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:14px 2px 8px}.bdlh span{color:var(--mut);font-size:13px;font-weight:600}.bdmc .bdlh{margin-top:0}
 .bdr{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;margin:0 0 8px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:500 15px/1.25 Onest,sans-serif;text-align:left;cursor:pointer}
@@ -809,7 +809,43 @@ html.bdlock{overflow:hidden}
  #bd.bdz .bdc,#bd.fs.bdz .bdc{font-size:16px;padding:2px 5px}
  #bdMode{flex:1 1 100%}#bd:not([data-m=edit]) #bdFs{display:none}#bd.fs #bdFs{display:block!important}.bdtop{grid-template-columns:minmax(0,1fr)}
  .bdtg{display:none!important}.bdl{display:block}#bd.fs #bdD{overflow:auto;display:block!important}}
-@media(min-width:1700px){.bdg{height:max(600px,calc(100vh - 238px))}}
+@media(min-width:1700px){.bdg{height:max(600px,calc(100vh - 246px))}}
+</style>
+<style id="wishmap">
+#wm[hidden],#bd[hidden]{display:none!important}#wm{margin-top:10px}
+.wmg{display:grid;gap:10px;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));height:max(540px,calc((100vh - 292px)/.9))}
+.wmc{--a:#DCE7FB;--b:#C3D5F7;--c:#1C3F94;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:0;padding:14px;border:0;border-radius:22px;overflow:hidden;isolation:isolate;background:linear-gradient(150deg,var(--a),var(--b));color:var(--c);font-family:Onest,sans-serif;text-align:center;cursor:pointer;box-shadow:0 8px 22px rgba(28,44,70,.10)}
+.wmc:focus-visible{outline:3px solid #2F62E0;outline-offset:2px}.wmc:hover .wmp img{filter:brightness(1.05)}
+.w0{--a:#DDF3E7;--b:#BFE6D1;--c:#0B5A3C}.w1{--a:#DEE8FB;--b:#C2D3F6;--c:#1C3F94}.w2{--a:#FBE3E0;--b:#F6C9C6;--c:#8C2B2B}.w3{--a:#DDF1F3;--b:#BEE2E7;--c:#0E5560}.w5{--a:#FCEBD3;--b:#F7D6A8;--c:#7A4708}.w6{--a:#E8E4FA;--b:#D1C9F4;--c:#43349B}.w7{--a:#DCEFFB;--b:#B9DEF6;--c:#0F4F7D}.w8{--a:#F3E8D9;--b:#E6D2B5;--c:#66491C}
+.w4{--a:#D9481F;--b:#B92C78;--c:#fff}
+.wmi{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wmt{max-width:100%;min-width:0}.wmt b{display:block;font-size:19px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.wmt small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font-size:14.5px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}.wmt small.ex{font-style:italic;opacity:.85}
+.wmp{display:none}.has .wmp{position:absolute;inset:0;z-index:-1;display:grid;gap:3px}.wmp img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;object-position:50% 18%;display:block}
+.wmp.p2{grid-template-columns:1fr 1fr}.wmp.p3{grid-template:1fr 1fr/1.5fr 1fr}.wmp.p3 img:first-child{grid-row:1/3}.wmp.p4{grid-template:1fr 1fr/1fr 1fr}
+.wmc.has{justify-content:flex-end;align-items:stretch;padding:0;color:#fff;text-align:left}.has .wmt{padding:44px 16px 14px;background:linear-gradient(to top,rgba(10,16,30,.82),rgba(10,16,30,.55) 55%,transparent)}
+.wmnext{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:10px 20px;min-height:56px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-family:Onest,sans-serif;text-align:left;cursor:pointer}.wmnext span{flex:1}.wmnext b{display:block;font-size:15.5px}.wmnext small{color:var(--mut);font-size:13.5px}.wmnext i{font-style:normal;font-size:22px;color:#B92C5E}
+#wmPh span{position:relative}.wmfile{position:absolute;width:1px;height:1px;opacity:0}.hphu:focus-within{outline:2px solid #2F62E0}
+#wm.fs{position:fixed;inset:0;z-index:200;margin:0;padding:14px 18px 18px;box-sizing:border-box;background:#101A30;display:flex;flex-direction:column}#wm.fs .wmg{flex:1;height:auto;min-height:0}#wm.fs .wmc{cursor:default}#wm.fs .wmnext,#wm.fs #wmHint,#wm.fs #wmCnt{display:none}#wm.fs .bdbar{justify-content:flex-end}#wm.fs .wmt b{font-size:clamp(18px,1.7vw,34px)}#wm.fs .wmt small{font-size:clamp(14px,1.1vw,22px)}
+@media(min-width:1700px){.wmg{height:max(540px,calc(100vh - 305px))}}
+@media(max-width:999px){#wm .bdbar .note{flex:1 1 100%}.wmg{height:auto;grid-template:none/repeat(2,minmax(0,1fr))}.wmc{aspect-ratio:1/1.05}.wmc.w4{grid-column:1/-1;order:-1;aspect-ratio:16/10}.wmt b{font-size:17px}.wmt small{font-size:13.5px}#wm.fs{overflow:auto;display:block}#wmNext{margin-top:14px}}
+</style>
+<style id="spheres">
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap');
+/* восемь сфер: --sc название, --sf выполнено, --st фон клеток */
+.sc0{--sc:#0B6B45;--sf:#1A8258;--st:#E6F6EE}.sc1{--sc:#1D4FBF;--sf:#386FDC;--st:#E7EFFD}.sc2{--sc:#5A36B0;--sf:#7C58D3;--st:#EFEAFC}.sc3{--sc:#475467;--sf:#66758A;--st:#EEF1F5}
+.sc5{--sc:#A34607;--sf:#BC5A12;--st:#FEF0E3}.sc6{--sc:#755400;--sf:#94700F;--st:#FBF3D6}.sc7{--sc:#A82564;--sf:#C43F80;--st:#FDE9F2}.sc8{--sc:#A32222;--sf:#C94040;--st:#FDEAE8}
+#bd .bdb:not(.mid) .bdc,#bd .bdb:not(.mid) .bdo{background:var(--st);border-color:color-mix(in srgb,var(--sc) 24%,#fff)}#bd .bdc textarea::placeholder{color:#5F6A7D}#bd .bdtg .bdc.off{color:#5F6A7D}
+#bd .bdb:not(.mid) .bdc.sph{background:var(--sc);color:#fff}#bd .bdb:not(.mid) .bdc.sph textarea::placeholder{color:#fff}
+#bd .bdb:not(.mid) .bdc.tk.on{background:var(--sf);color:#fff}#bd .bdtg .tk.on i{color:#fff}#bd .bdo b,#bd .bdo.ex b{color:var(--sc);font-weight:700}
+.bdls .bdlh b,.bdmc .bdlh b{color:var(--sc)}.bdls .bdr.on{background:var(--st)}.bdls .bdr.on .ck2{background:var(--sf);border-color:var(--sf)}.bdmc .hbar i{background:var(--sf)!important}
+/* центр: Big Dream 2027 */
+#bd .bdb.mid{position:relative;container-type:size;overflow:hidden;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 84% 16%,#FFE3A3,transparent),radial-gradient(1px 1px at 70% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 22% 78%,#FFE3A3,transparent),radial-gradient(1px 1px at 38% 12%,#fff,transparent),radial-gradient(1px 1px at 92% 62%,#fff,transparent),radial-gradient(1px 1px at 6% 54%,#fff,transparent),radial-gradient(70% 80% at 50% 45%,rgba(120,140,255,.38),transparent 70%),linear-gradient(150deg,#121C38 0%,#23356A 60%,#3A2F78 100%)}
+#bd .bdb.mid .bdc{background:none;color:#FFE9B8}
+.bdbig{display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;color:#F7CF7A;line-height:1.1}
+#bdG .bdbig{position:absolute;inset:0;transition:opacity .15s}#bdG .mid.own .bdbig{display:none}#bdG .mid:focus-within .bdbig{opacity:.28}
+.bdbig b{font:italic 700 min(15cqw,34cqh)/1.15 "Playfair Display",Georgia,serif;letter-spacing:-.01em;white-space:nowrap;padding:0 .12em;background:linear-gradient(100deg,#FFF1CC,#F5BE55 55%,#FFE6A8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bdbig i{font:600 min(6cqw,14cqh)/1.2 Onest,sans-serif;letter-spacing:.42em;margin:.25em -.42em 0 0;color:#FFE9B8}
+#bd .bdtg .mid small{font:600 min(4.5cqw,11cqh)/1.2 Onest,sans-serif;margin-top:.7em;color:#fff}
 </style>
 <style id="goal">
 .goal{position:relative;margin:0 0 12px;padding:16px 18px;border-radius:24px;background:linear-gradient(150deg,#1C2B4A 0%,#2A3F6E 60%,#35508A 100%);color:#fff;box-shadow:0 14px 30px rgba(28,44,90,.25);overflow:hidden}
@@ -1250,8 +1286,13 @@ a.t[data-co]{color:inherit;text-decoration:none;border-bottom:1px dashed current
 </section>
 
 <section class="view" id="v-dream">
-  <h1 class="bdword"><span>Мечта</span></h1>
-  <div id="bd">
+  <div class="bdh"><h1 class="bdword"><span>Мечта</span></h1><div class="seg" id="drSeg"><button type="button" data-v="map">1. Карта желаний</button><button type="button" data-v="plan">2. План 2027</button></div></div>
+  <div id="wm">
+    <div class="bdbar"><span class="note" id="wmHint">Нажмите на клетку: добавьте фото мечты и напишите желание.</span><b id="wmCnt"></b><button class="mini" type="button" id="wmFs">На весь экран</button></div>
+    <div class="wmg" id="wmG" data-noi18n></div>
+    <button type="button" class="wmnext" id="wmNext"><span><b>Дальше: план 2027</b><small>Разложите мечту на действия и отмечайте их каждый день</small></span><i aria-hidden="true">→</i></button>
+  </div>
+  <div id="bd" hidden>
     <div class="bdbar"><div class="seg" id="bdMode"><button type="button" data-v="edit">Писать</button><button type="button" data-v="day">Отмечать</button><button type="button" data-v="month">Итоги</button></div><button class="mini" type="button" id="bdBack">← Вся доска</button><span class="note" id="bdHint">Нажмите на клетку и пишите. Серый текст — пример, он исчезнет.</span><b id="bdCnt"></b><button class="mini" type="button" id="bdEx" aria-pressed="true">Примеры</button><button class="mini" type="button" id="bdFs">На весь экран</button></div>
     <div class="bdg" id="bdG" data-noi18n></div>
     <div id="bdD" hidden></div>
@@ -1532,6 +1573,13 @@ a.t[data-co]{color:inherit;text-decoration:none;border-bottom:1px dashed current
     </div>
   </div>
 </section>
+<div class="sheet" id="wmS" hidden><div class="shin" role="dialog" aria-modal="true" aria-labelledby="wmH">
+  <div style="display:flex;align-items:center;gap:8px"><b id="wmH" style="flex:1;font-size:18px" data-noi18n></b><button class="rdb" type="button" id="wmX" aria-label="Закрыть">×</button></div>
+  <label class="f">Фото мечты</label><div class="hph" id="wmPh"></div><p class="note" id="wmPn" style="margin:4px 0 0"></p>
+  <label class="f" for="wmT">Моё желание</label><textarea class="in" id="wmT" maxlength="140" rows="3" data-noi18n></textarea>
+  <label class="f" for="wmN">Название сферы</label><input class="in" id="wmN" maxlength="40" data-noi18n>
+  <div class="acts"><button class="btn" type="button" id="wmOk">Готово</button></div>
+</div></div>
 <div class="sheet" id="etfS" hidden><div class="shin" role="dialog" aria-modal="true" aria-labelledby="etfH"><div style="display:flex;align-items:center;gap:8px"><b id="etfH" style="flex:1;font-size:18px"></b><button class="rdb" type="button" id="etfX" aria-label="Закрыть">×</button></div><div id="etfB"></div></div></div>
 <div class="sheet" id="coS" hidden><div class="shin" role="dialog" aria-modal="true" aria-labelledby="coN"><div class="coTop"><div style="flex:1;min-width:0"><b id="coN" style="font-size:19px;display:block"></b><small id="coSub" class="note"></small></div><div class="px" id="coPx"></div><button class="rdb" type="button" id="coX" aria-label="Закрыть">×</button></div><div id="coB"></div></div></div>
 <div class="sheet" id="accS" hidden><div class="shin" role="dialog" aria-modal="true" aria-labelledby="accH">
@@ -1944,6 +1992,7 @@ a.t[data-co]{color:inherit;text-decoration:none;border-bottom:1px dashed current
 <script src="core/risk.js"></script>
 <script src="core/wisdom.js"></script>
 <script src="core/board.js"></script>
+<script src="core/wish.js"></script>
 <script src="kb.js"></script>
 <script src="kb.ru.js"></script>
 <script src="kb.mentor.js"></script>
@@ -2512,13 +2561,14 @@ const bdLang=()=>window.BC_LANG||'ru',bdVal=p=>p in bdPend?bdPend[p]:BCBoard.get
 function bdFlush(){clearTimeout(bdT);if(!Object.keys(bdPend).length)return;for(const [p,v] of Object.entries(bdPend))S.board=BCBoard.set(S.board,p,v);bdPend={};S.btrk=BCBoard.sync(S.board,S.btrk,today());saveMeta()}
 function bdNow(){let b=S.board;for(const [p,v] of Object.entries(bdPend))b=BCBoard.set(b,p,v);return b}
 function bdCell(p,cls){return `<label class="bdc ${cls||''}"><span class="m"></span><textarea rows="1" maxlength="${BCBoard.MAX}" data-b="${p}" lang="${bdLang()}" enterkeyhint="next"></textarea></label>`}
-function bdBuild(){$('bdG').innerHTML=Array.from({length:9},(_,b)=>b===BCBoard.C?`<div class="bdb mid" data-k="4">${bdCell('g')}</div>`
- :`<div class="bdb" data-k="${b}"><button type="button" class="bdo" data-z="${b}"><b></b><small></small></button>${Array.from({length:9},(_,c)=>bdCell(b+'.'+c,c===BCBoard.C?'sph':'')).join('')}</div>`).join('')}
+const bdBig='<span class="bdbig" aria-hidden="true"><b>Big Dream</b><i>2027</i></span>';
+function bdBuild(){$('bdG').innerHTML=Array.from({length:9},(_,b)=>b===BCBoard.C?`<div class="bdb mid" data-k="4">${bdCell('g')}${bdBig}</div>`
+ :`<div class="bdb sc${b}" data-k="${b}"><button type="button" class="bdo" data-z="${b}"><b></b><small></small></button>${Array.from({length:9},(_,c)=>bdCell(b+'.'+c,c===BCBoard.C?'sph':'')).join('')}</div>`).join('')}
 /* текст клетки: зеркало задаёт высоту, шрифт уменьшается, пока текст не поместится */
 function bdFit(ts){const bs=ts.map(t=>{const c=t.classList.contains('bdc')?t:t.parentNode,m=c.firstChild;c.style.fontSize='';c.classList.remove('brk');return {c,m}});
  for(let st=0;st<14;st++){const big=bs.filter(({c,m})=>c.clientWidth&&(m.offsetHeight>c.clientHeight-4||m.scrollWidth>m.clientWidth));if(!big.length)return;
   const fs=big.map(({c})=>parseFloat(getComputedStyle(c).fontSize));big.forEach(({c},i)=>{if(fs[i]>9.5)c.style.fontSize=(fs[i]-1)+'px';else c.classList.add('brk')})}}
-function bdText(t){const p=t.dataset.b,ex=S.bdEx?BCBoard.example(bdLang(),p):'',v=t.value;t.placeholder=ex;t.parentNode.firstChild.textContent=(v||ex||' ')+(v.endsWith('\n')?' ':'')}
+function bdText(t){const p=t.dataset.b,ex=p==='g'?'':S.bdEx?BCBoard.example(bdLang(),p):'',v=t.value;t.placeholder=ex;if(p==='g')t.closest('.bdb').classList.toggle('own',!!v.trim());t.parentNode.firstChild.textContent=(v||ex||' ')+(v.endsWith('\n')?' ':'')}
 function bdStat(){const b=bdNow();$('bdCnt').textContent=(bdZ<0?BCBoard.filled(b)+' / 64':BCBoard.filled(b,bdZ)+' / 8');
  document.querySelectorAll('#bdG .bdo').forEach(o=>{const k=+o.dataset.z,n=BCBoard.get(b,k+'.4'),ex=S.bdEx?BCBoard.example(bdLang(),k+'.4'):'';o.firstChild.textContent=n||ex||'+';o.classList.toggle('ex',!n);o.lastChild.textContent=BCBoard.filled(b,k)+' / 8'})}
 function bdMode(){const m=S.bdM;setSeg('bdMode',m);$('bdG').hidden=m!=='edit';$('bdD').hidden=m!=='day';$('bdM').hidden=m!=='month';$('bd').dataset.m=m;
@@ -2534,12 +2584,12 @@ function bdRenderDay(){const T=bdTrk(),t=today(),P=BCBoard.tracked(S.board,T);if
  const cell=(b,c)=>{const p=b+'.'+c,x=BCBoard.get(S.board,p).trim();if(c===BCBoard.C){const q=BCBoard.dayStat(T,P.filter(y=>y[0]===String(b)),s);return `<div class="bdc sph"><span>${esc(bdName(b))}${q.due?`<small>${q.done} / ${q.due}</small>`:''}</span></div>`}
   if(!x||!BCBoard.due(T,p,s))return `<div class="bdc off"><span>${esc(x)}</span></div>`;const on=BCBoard.done(T,p,s),k=BCBoard.streak(T,p,t);
   return `<button type="button" class="bdc tk${on?' on':''}" data-bt="${p}" aria-pressed="${on}"><span>${bdMark(on)}${esc(x)}</span>${k>1?`<i title="${k}">${k}</i>`:''}</button>`};
- const goal=BCBoard.get(S.board,'g')||BCBoard.example(bdLang(),'g');
+ const goal=BCBoard.get(S.board,'g');
  $('bdD').innerHTML=`<div class="bdtop"><div class="hday"><button class="rdb" type="button" data-bdd="-1" aria-label="Предыдущий день"${s<=first?' disabled':''}>‹</button><b>${s===t?'Сегодня, '+nm:s===BCBoard.addDays(t,-1)?'Вчера, '+nm:WDF[d.getDay()]+', '+nm}</b><button class="rdb" type="button" data-bdd="1" aria-label="Следующий день"${s>=t?' disabled':''}>›</button></div>
  <div class="hcard bdprog"><div class="hh"><b>${st.due?(st.done===st.due?'Всё выполнено':'Выполнено '+st.done+' из '+st.due):'На этот день ничего нет'}</b>${st.due?`<span class="bdp">${st.pct}%</span>`:''}</div><div class="hbar"><i style="width:${st.pct||0}%"></i></div></div></div>
- <div class="bdg bdtg" data-noi18n>${Array.from({length:9},(_,b)=>b===BCBoard.C?`<div class="bdb mid"><div class="bdc"><span>${esc(goal)}<small>${st.done} / ${st.due}</small></span></div></div>`:`<div class="bdb"><i hidden></i>${Array.from({length:9},(_,c)=>cell(b,c)).join('')}</div>`).join('')}</div>
+ <div class="bdg bdtg" data-noi18n>${Array.from({length:9},(_,b)=>b===BCBoard.C?`<div class="bdb mid${goal?' own':''}"><div class="bdc"><span>${goal?esc(goal):bdBig}<small>${st.done} / ${st.due}</small></span></div></div>`:`<div class="bdb sc${b}"><i hidden></i>${Array.from({length:9},(_,c)=>cell(b,c)).join('')}</div>`).join('')}</div>
  <div class="bdl">${Array.from({length:9},(_,b)=>{const L=P.filter(p=>p[0]===String(b)&&BCBoard.due(T,p,s));if(!L.length)return '';const q=BCBoard.dayStat(T,L,s);
-  return `<div class="bdlh"><b data-noi18n>${esc(bdName(b))}</b><span>${q.done} / ${q.due}</span></div>`+L.map(p=>{const on=BCBoard.done(T,p,s),k=BCBoard.streak(T,p,t);return `<button type="button" class="bdr${on?' on':''}" data-bt="${p}" aria-pressed="${on}"><span class="ck2">${bdMark(on)}</span><span class="tx"><b data-noi18n>${esc(BCBoard.get(S.board,p))}</b>${k?`<small>серия ${k} ${dWord(k)}</small>`:''}</span></button>`}).join('')}).join('')}</div>`;
+  return `<div class="bdls sc${b}"><div class="bdlh"><b data-noi18n>${esc(bdName(b))}</b><span>${q.done} / ${q.due}</span></div>`+L.map(p=>{const on=BCBoard.done(T,p,s),k=BCBoard.streak(T,p,t);return `<button type="button" class="bdr${on?' on':''}" data-bt="${p}" aria-pressed="${on}"><span class="ck2">${bdMark(on)}</span><span class="tx"><b data-noi18n>${esc(BCBoard.get(S.board,p))}</b>${k?`<small>серия ${k} ${dWord(k)}</small>`:''}</span></button>`}).join('')+'</div>'}).join('')}</div>`;
  bdFit([...document.querySelectorAll('#bdD .bdtg .bdc')])}
 /* итоги месяца + расписание каждого действия */
 function bdRenderMonth(){const T=bdTrk(),t=today(),W=BCBoard.ACTIONS.filter(p=>BCBoard.get(S.board,p).trim());if(!W.length){$('bdM').innerHTML=bdEmpty;return}
@@ -2551,7 +2601,7 @@ function bdRenderMonth(){const T=bdTrk(),t=today(),W=BCBoard.ACTIONS.filter(p=>B
  <div class="hcal">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(w=>`<span>${w}</span>`).join('')}${'<span></span>'.repeat(off)}${cal.map(([c,d])=>`<i class="${c}">${d}</i>`).join('')}</div>
  <p class="note">Нажмите на действие, чтобы выбрать дни недели или не отслеживать его.</p>
  <div class="bdmg">${Array.from({length:9},(_,b)=>{const L=W.filter(p=>p[0]===String(b));if(!L.length)return '';let a=0,z=0;L.forEach(p=>{a+=R[p].done;z+=R[p].miss});const q=pc(a,z);
-  return `<div class="card bdmc"><div class="bdlh"><b data-noi18n>${esc(bdName(b))}</b><span>${q===null?'—':q+'%'}</span></div><div class="hbar"><i style="width:${q||0}%"></i></div>${L.map(p=>{const c=BCBoard.cfgOf(T,p),r=R[p],k=BCBoard.streak(T,p,t),op=bdOpen===p;
+  return `<div class="card bdmc sc${b}"><div class="bdlh"><b data-noi18n>${esc(bdName(b))}</b><span>${q===null?'—':q+'%'}</span></div><div class="hbar"><i style="width:${q||0}%"></i></div>${L.map(p=>{const c=BCBoard.cfgOf(T,p),r=R[p],k=BCBoard.streak(T,p,t),op=bdOpen===p;
    return `<div class="bdmr${c.off?' off':''}"><button type="button" class="bdmt" data-bo="${p}" aria-expanded="${op}"><b data-noi18n>${esc(BCBoard.get(S.board,p))}</b><span>${c.off?'не отслеживается':r.pct===null?'—':r.pct+'%'}</span></button>${c.off?'':`<div class="hdots">${r.cells.map(x=>`<i class="${x}"></i>`).join('')}</div><small>${hDays(c)}${k?` · серия ${k} ${dWord(k)}`:''}</small>`}
    ${op?`<div class="hwd">${H_WD.map(([w,n])=>`<button type="button" class="${!c.off&&(!c.d||!c.d.length||c.d.includes(w))?'on':''}" data-bw="${w}">${n}</button>`).join('')}</div><button type="button" class="mini" data-bx>${c.off?'Отслеживать':'Не отслеживать'}</button>`:''}</div>`}).join('')}</div>`}).join('')}</div>`}
 const bdSave=T=>{S.btrk=T;saveMeta()};
@@ -2566,7 +2616,37 @@ $('bdM').addEventListener('click',e=>{const y=e.target.closest('[data-bdy]');if(
  if(e.target.closest('[data-bx]')){bdSave(BCBoard.config(S.btrk,bdOpen,{off:c.off?0:1}));bdRenderMonth()}});
 function bdHome(){const T=S.btrk,P=BCBoard.tracked(S.board,T);if(!P.length)return '';const q=BCBoard.dayStat(T,P,today());if(!q.due)return '';
  return `<a class="hcard bdhome" href="#dream" data-bdh><div class="hh"><b>Мечта сегодня · ${q.done} из ${q.due}</b><span>Отметить ›</span></div><div class="hbar"><i style="width:${q.pct}%"></i></div></a>`}
-$('tBd').addEventListener('click',e=>{if(e.target.closest('[data-bdh]')){S.bdM='day';LS.set('bdm','day');bdDay=null}});
+$('tBd').addEventListener('click',e=>{if(e.target.closest('[data-bdh]')){drNext='plan';S.bdM='day';LS.set('bdm','day');bdDay=null}});
+/* ---------- КАРТА ЖЕЛАНИЙ (core/wish.js) ---------- */
+let drTab='map',drNext='',wmI=-1,wmBusy=0;
+const WM_IC={money:'<path d="M4 19V9M10 19V5M16 19v-8M3 19h18M20 7l-4-4-4 4"/>',work:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',family:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20c.6-4 2.7-6 5.5-6s4.900 2 5.500 6M15 14.500c3 0 5 1.800 5.500 5.500"/>',health:'<path d="M12 20s-8-4.800-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.200 12 20 12 20z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.500-4 4.500-6 8-6s6.500 2 8 6"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',study:'<path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c0 1.500 2.700 3 6 3s6-1.500 6-3v-5"/>',trip:'<path d="M21 3L3 10.500l6.500 3L12.500 20z"/><path d="M21 3L9.500 13.500"/>',soul:'<path d="M20 14.500A8.500 8.500 0 1 1 10.500 4a6.800 6.800 0 0 0 9.500 10.500z"/>'};
+const wmIco=i=>`<svg class="wmi" viewBox="0 0 24 24" aria-hidden="true">${WM_IC[BCWish.ICONS[i]]}</svg>`;
+function renderWish(){const L=bdLang();$('wmCnt').textContent=BCWish.filled(S.wish)+' / 9';
+ $('wmG').innerHTML=Array.from({length:9},(_,i)=>{const c=BCWish.get(S.wish,i),x=BCWish.example(L,i),n=c.n||x.n;
+  return `<button type="button" class="wmc w${i}${c.ph.length?' has':''}" data-wm="${i}"><span class="wmp p${c.ph.length}">${c.ph.map(p=>`<img src="${esc(p.url)}" alt="" loading="lazy">`).join('')}</span>${c.ph.length?'':wmIco(i)}<span class="wmt"><b>${esc(n)}</b>${c.t||!c.ph.length?`<small class="${c.t?'':'ex'}">${esc(c.t||x.t)}</small>`:''}</span></button>`}).join('')}
+function renderDream(){setSeg('drSeg',drTab);$('wm').hidden=drTab!=='map';$('bd').hidden=drTab!=='plan';if(drTab==='map')renderWish();else renderBoard()}
+function drGo(t){bdFlush();drTab=t;renderDream();window.scrollTo(0,0)}
+$('drSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)drGo(b.dataset.v)});
+$('wmNext').onclick=()=>drGo('plan');
+function wmFull(on){const el=$('wm');if(on===el.classList.contains('fs'))return;el.classList.toggle('fs',on);document.documentElement.classList.toggle('bdlock',on);if(on)document.body.appendChild(el);else $('bd').before(el);
+ $('wmFs').textContent=on?'Закрыть':'На весь экран';if(on&&el.requestFullscreen)el.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+$('wmFs').onclick=()=>wmFull(!$('wm').classList.contains('fs'));
+$('wmG').addEventListener('click',e=>{const b=e.target.closest('[data-wm]');if(b&&!$('wm').classList.contains('fs'))wmOpen(+b.dataset.wm)});
+function wmOpen(i){wmI=i;const c=BCWish.get(S.wish,i),x=BCWish.example(bdLang(),i);$('wmH').textContent=c.n||x.n;$('wmT').value=c.t;$('wmT').placeholder=x.t;$('wmN').value=c.n;$('wmN').placeholder=x.n;wmPaint();$('wmS').hidden=false;$('wmX').focus({preventScroll:true})}
+function wmPaint(){if(wmI<0)return;const ph=BCWish.get(S.wish,wmI).ph,full=ph.length>=BCWish.MAX_PH;
+ $('wmPh').innerHTML=ph.map(p=>`<span><img src="${esc(p.url)}" alt="Фото"><button type="button" data-wmx="${esc(p.id)}" aria-label="Убрать фото">×</button></span>`).join('')+(assets&&!full&&!wmBusy?'<label class="hphu">+ Фото<input type="file" accept="image/*" id="wmUp" class="wmfile" multiple></label>':'');
+ $('wmPn').textContent=wmBusy?'Фото загружается…':!assets?'Чтобы добавить фото, войдите в аккаунт.':full?'В одной клетке до 4 фото. Уберите одно, чтобы добавить другое.':'До 4 фото. Они хранятся в вашем аккаунте.'}
+function wmSaveText(){if(wmI<0)return;const c=BCWish.get(S.wish,wmI),n=$('wmN').value,t=$('wmT').value,w=BCWish.text(S.wish,wmI,n,t),d=BCWish.get(w,wmI);if(d.n!==c.n||d.t!==c.t){S.wish=w;saveMeta();if(cur==='dream'&&drTab==='map')renderWish()}}
+function wmClose(){if(wmI<0)return;wmSaveText();const i=wmI;wmI=-1;$('wmS').hidden=true;const b=document.querySelector(`#wmG [data-wm="${i}"]`);if(b)b.focus({preventScroll:true})}
+$('wmX').onclick=wmClose;$('wmOk').onclick=wmClose;$('wmS').addEventListener('click',e=>{if(e.target===$('wmS'))wmClose()});
+$('wmT').addEventListener('change',wmSaveText);$('wmN').addEventListener('change',wmSaveText);
+$('wmPh').addEventListener('click',e=>{const b=e.target.closest('[data-wmx]');if(!b)return;S.wish=BCWish.dropPhoto(S.wish,wmI,b.dataset.wmx);saveMeta();wmPaint();renderWish()});
+$('wmPh').addEventListener('change',async e=>{if(e.target.id!=='wmUp'||!assets)return;const i=wmI,room=BCWish.MAX_PH-BCWish.get(S.wish,i).ph.length,all=[...e.target.files],fs=all.slice(0,room);wmBusy++;wmPaint();let bad=0;
+ for(const f of fs){if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)){bad++;continue}try{const r=await assets.upload(await shrink(f));S.wish=BCWish.addPhoto(S.wish,i,r);saveMeta();if(cur==='dream'&&drTab==='map')renderWish()}catch(err){bad++}}
+ wmBusy--;wmPaint();if(bad)toast('Не удалось загрузить фото: подходят JPG, PNG и WEBP');else if(all.length>room)toast('В одной клетке до 4 фото')});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(wmI>=0)wmClose();else if($('wm').classList.contains('fs'))wmFull(false)});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)wmFull(false)});
+window.addEventListener('hashchange',()=>{wmClose();wmFull(false)});window.addEventListener('pagehide',wmSaveText);
 function renderBoard(){bdMode();if(S.bdM==='day'){bdRenderDay();return}if(S.bdM==='month'){bdRenderMonth();return}if(!$('bdG').firstChild)bdBuild();const ts=[...document.querySelectorAll('#bdG textarea')];
  $('bd').classList.toggle('bdz',bdZ>=0);document.querySelectorAll('#bdG .bdb').forEach(x=>x.classList.toggle('on',+x.dataset.k===bdZ));$('bdEx').setAttribute('aria-pressed',String(S.bdEx));
  ts.forEach(t=>{const p=t.dataset.b;if(t!==document.activeElement){const v=bdVal(p);if(t.value!==v)t.value=v}
@@ -3025,7 +3105,7 @@ $('exp').onclick=async()=>{const H=['date','side','ticker','price','qty','dip','
 /* ---------- STORAGE ---------- */
 let db=null,uid=null,metaRef=null,colRef=null,wq=Promise.resolve();
 const LS={get(k,d){try{const v=localStorage.getItem('bc_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bc_'+k,JSON.stringify(v))}catch(e){}}};
-const MKEYS=['px','cur','limit','depo','risk','plim','pfs','cash','events','market','sunday','myrules','lists','acls','strong','news','habits','hlog','kbb','kbt','kbc','hdet','qplan','ideas','goal','board','btrk','wis'];
+const MKEYS=['px','cur','limit','depo','risk','plim','pfs','cash','events','market','sunday','myrules','lists','acls','strong','news','habits','hlog','kbb','kbt','kbc','hdet','qplan','ideas','goal','board','btrk','wish','wis'];
 function applyMeta(m){if(!m)return;if(m.px)S.px=Object.assign({},m.px);for(const k of MKEYS.slice(1))if(m[k]!==undefined&&m[k]!==null)S[k]=Array.isArray(m[k])?m[k].map(x=>Object.assign({},x)):typeof m[k]==='object'?Object.assign({},m[k]):m[k];
  if(!Array.isArray(S.pfs)||!S.pfs.length)S.pfs=[{id:'main',n:'Основной'}];if(S.pf!==ALLPF&&!S.pfs.some(p=>p.id===S.pf))S.pf=S.pfs[0].id;if(S.pf===ALLPF&&S.pfs.length<2)S.pf=S.pfs[0].id}
 function loadLocal(){S.trades=LS.get('trades',[]);applyMeta(LS.get('meta',{}));S.watch=LS.get('watch',{});S.pf=LS.get('pf','main');if(S.pf!==ALLPF&&!S.pfs.some(p=>p.id===S.pf))S.pf='main';S.fold=LS.get('fold',null);S.les=LS.get('les',0);READ=new Set(LS.get('read',[]));G=LS.get('gdraft',null);S.rview=LS.get('rview2','table');if(S.rview==='board')S.rview='table';S.bdEx=LS.get('bdex',true);S.bdM=LS.get('bdm','edit');S.books=LS.get('books',[])}
@@ -3049,7 +3129,7 @@ async function connect(){
    S.loaded=true}
   if(S.loaded||remote.length){S.trades=remote;LS.set('trades',remote)}renderAll()},
   e=>{clearTimeout(timer);S.loaded=true;$('sync').textContent='Только на устройстве';colRef=null;metaRef=null});
- c.use('assets').then(x=>{assets=x;if(cur==='book'&&BK)renderBookFile()}).catch(()=>{});
+ c.use('assets').then(x=>{assets=x;wmPaint();if(cur==='book'&&BK)renderBookFile()}).catch(()=>{});
  bRef=metaRef.collection('books');let bmig=false;
  bRef.onSnapshot(snap=>{const r=snap.docs.map(d=>Object.assign({},d.data())).filter(b=>b&&b.id);
   if(!snap.metadata.fromCache&&!bmig){bmig=true;const ids=new Set(r.map(b=>b.id));for(const b of LS.get('books',[]))if(!ids.has(b.id)){r.push(b);bRef.doc(b.id).set(b).catch(()=>{})}seedBooks(r,bRef)}
@@ -3949,7 +4029,7 @@ function route(){let v=location.hash.slice(1);if(ALIAS[v]){const a=ALIAS[v];if(a
  {const gi=SUBG.findIndex(g=>g.some(x=>x[0]===(SUBB[v]||v)));document.querySelectorAll('#nav a.mob').forEach(a=>a.dataset.v===MOBG[gi]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(gi>=0)document.querySelectorAll('#nav a[data-v=today],#nav a[data-v=gate]').forEach(a=>a.removeAttribute('aria-current'))}
  if(v!=='add'){S.edit=null;S.prefill=null}
  if(v==='add')openForm();
- if(v==='today'){renderToday();renderFort();if(S.fseg==='mirror')drawScatter()}if(v==='dream')renderBoard();if(v==='radar')renderWatch();if(v==='gate')renderGate();if(v==='fort'){renderFort();if(S.fseg==='mirror')drawScatter()}
+ if(v==='today'){renderToday();renderFort();if(S.fseg==='mirror')drawScatter()}if(v==='dream'){drTab=drNext||'map';drNext='';renderDream()}if(v==='radar')renderWatch();if(v==='gate')renderGate();if(v==='fort'){renderFort();if(S.fseg==='mirror')drawScatter()}
  if(v==='stock'){if(S.sel)openStock(S.sel);else{location.hash='radar';return}}
  if(v==='pos'&&!renderPos()){location.hash='fort';return}
  if(v==='learn')renderLearn();if(v==='folder'&&!renderFolder()){location.hash='learn';return}if(v==='lesson'&&!renderLesson()){location.hash='learn';return}
@@ -3959,7 +4039,7 @@ function route(){let v=location.hash.slice(1);if(ALIAS[v]){const a=ALIAS[v];if(a
 function renderAll(){const v=cur;
  if(v==='tasks'&&$('tkSh').hidden)renderTasks();
  if(v==='habits')renderHabits();
- if(v==='today'||!v){renderToday();renderFort()}if(v==='dream')renderBoard();if(v==='radar')renderWatch();if(v==='fort')renderFort();if(v==='pos')renderPos();if(v==='learn')renderLearn();if(v==='books')renderBooks();if(v==='more')renderMore();if(v==='gate'&&G&&G.step===1){$('gWarn').innerHTML=gateWarn();renderCalc()}
+ if(v==='today'||!v){renderToday();renderFort()}if(v==='dream')renderDream();if(v==='radar')renderWatch();if(v==='fort')renderFort();if(v==='pos')renderPos();if(v==='learn')renderLearn();if(v==='books')renderBooks();if(v==='more')renderMore();if(v==='gate'&&G&&G.step===1){$('gWarn').innerHTML=gateWarn();renderCalc()}
  renderAcc();$('tValL').textContent=S.pf===ALLPF?'Все счета · стоимость':accOf(S.pf).n+' · стоимость счёта';$('sync').textContent=S.mode==='db'?(S.loaded?'Сохранено':'Загрузка…'):'На этом устройстве';document.querySelectorAll('.curs').forEach(e=>e.textContent=S.cur)}
 window.addEventListener('hashchange',route);
 /* ---------- НАПОМИНАНИЕ ДНЯ ---------- */
