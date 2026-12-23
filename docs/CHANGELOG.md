@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-23 — Доска 2027: daily tracking (branch, not deployed yet)
+## 2026-12-23 — Доска 2027: daily tracking (owner said «жүкте»; deployed to main)
 - Board modes «Писать / Отмечать / Итоги». «Отмечать»: tap a written action to mark it for the day (board on desktop, list on phone), day arrows, day progress, streaks. «Итоги»: month %, calendar, per-sphere and per-action stats, weekday schedule, «Не отслеживать». Samples are never tracked.
 - Главная: card «План 2027 сегодня» (only when there are own actions) → opens «Отмечать».
 - Logic in `core/board.js`; data in meta key `btrk` {log, cfg}. Separate from Привычки. Fix: selected weekday buttons (also in Привычки) were white on white. sw `bastion-v49`.
