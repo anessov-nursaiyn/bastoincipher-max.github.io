@@ -32,10 +32,10 @@ var X={kk:{m:['қаңтар','ақпан','наурыз','сәуір','мамы�
 function cap(a,b){return /^[А-ЯЁ]/.test(a)?b.charAt(0).toUpperCase()+b.slice(1):b}
 function dates(s){var x=X[L],o=s;
  s=s.replace(/(\d{1,2})\s(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(\s\d{4})?/g,function(m,d,mo,y){var n=MG.indexOf(mo);return L==='en'?x.m[n]+' '+d+(y?','+y:''):(y?y.trim()+' ж. ':'')+d+' '+x.m[n]});
- s=s.replace(/(^|[^А-Яа-яЁё])(январ[ья]|феврал[ья]|марта?|апрел[ья]|ма[йя]|июн[ья]|июл[ья]|августа?|сентябр[ья]|октябр[ья]|ноябр[ья]|декабр[ья])(?![А-Яа-яЁё])/gi,function(m,p,w){var lw=w.toLowerCase(),n=MN.findIndex(function(z){return lw.slice(0,3)===z.slice(0,3)});return n<0?m:p+cap(w,x.m[n])});
- s=s.replace(/(^|[^А-Яа-яЁё])(воскресенье|понедельник|вторник|среда|четверг|пятница|суббота)(?![А-Яа-яЁё])/gi,function(m,p,w){return p+cap(w,x.w[WD.indexOf(w.toLowerCase())])});
- s=s.replace(/(^|[^А-Яа-яЁё])(янв|фев|мар|апр|июн|июл|авг|сен|окт|ноя|дек)(\.?)(?![А-Яа-яЁё])/gi,function(m,p,w,dot){return p+cap(w,x.ms[MS.indexOf(w.toLowerCase())])});
- s=s.replace(/(^|[^А-Яа-яЁё])(вс|пн|вт|ср|чт|пт|сб)(?![А-Яа-яЁё])/gi,function(m,p,w){return p+cap(w,x.ws[WS.indexOf(w.toLowerCase())])});
+ s=s.replace(/(^|[^А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі])(январ[ья]|феврал[ья]|марта?|апрел[ья]|ма[йя]|июн[ья]|июл[ья]|августа?|сентябр[ья]|октябр[ья]|ноябр[ья]|декабр[ья])(?![А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі])/gi,function(m,p,w){var lw=w.toLowerCase(),n=MN.findIndex(function(z){return lw.slice(0,3)===z.slice(0,3)});return n<0?m:p+cap(w,x.m[n])});
+ s=s.replace(/(^|[^А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі])(воскресенье|понедельник|вторник|среда|четверг|пятница|суббота)(?![А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі])/gi,function(m,p,w){return p+cap(w,x.w[WD.indexOf(w.toLowerCase())])});
+ s=s.replace(/(^|[^А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі])(янв|фев|мар|апр|июн|июл|авг|сен|окт|ноя|дек)(\.?)(?![А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі])/gi,function(m,p,w,dot){return p+cap(w,x.ms[MS.indexOf(w.toLowerCase())])});
+ s=s.replace(/(^|[^А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі])(вс|пн|вт|ср|чт|пт|сб)(?![А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі])/gi,function(m,p,w){return p+cap(w,x.ws[WS.indexOf(w.toLowerCase())])});
  return s===o?null:s}
 function fill(t,vals){var i=0;return t.replace(/\{(\*|#|\d)\}/g,function(m,c){var v=c==='*'||c==='#'?vals[i++]:vals[+c-1];return v==null?'':v})}
 var PRE=/^([←→+−✓✎★⚠▲▼●◐☀☾🔄📷🖼🎤✕×•·\-–—*№#()«»"„“:;,.!?…\s\u00a0]+)/,SUF=/([→↗›‹✓✕×•·\-–—*()«»"“:;,.!?…\s\u00a0🎉]+)$/;
