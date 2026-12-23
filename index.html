@@ -853,7 +853,7 @@ html.bdlock{overflow:hidden}
 .wmbo{padding:8px;border-radius:18px}.wst,#wm.fs .wst{aspect-ratio:100/180;width:min(100%,560px)}.wry .de{display:none}.wry .mo{display:inline}
 .wph,.wtx{left:var(--mx);top:var(--my)}.wph{width:14.5%;height:9.44%;border-width:2px}.wnt{display:none}
 .wtx{width:var(--mw);height:var(--mh);gap:3px}.wtx.sA.U{justify-content:flex-start}.wtx.sA.U .wlb{order:0}.wtx.sA.D{justify-content:flex-end}.wtx.sA.D .wlb{order:2}
-.wlb{font-size:max(11.5px,3.2cqw);padding:4px 7px}.wwi{font-size:max(15px,4.6cqw)}.wtx.sB .wwi{-webkit-line-clamp:1}.wtx.sA .wwi{-webkit-line-clamp:3}
+.wlb{font-size:max(11.5px,3.2cqw);padding:4px 7px}.wwi{font-size:max(15px,4.6cqw)}.wtx.sB{gap:2px}.wtx.sB .wwi{font-size:max(14px,4.1cqw)}.wtx.sA .wwi{-webkit-line-clamp:3}
 .wce{height:auto;width:26%}.wce b{font-size:max(11px,3.3cqw)}.wce small{font-size:max(12px,3.6cqw)}.wce.has b{font-size:max(10px,2.7cqw)}.wce:not(.has) small{-webkit-line-clamp:2}
 .waf{display:flex;gap:10px;overflow-x:auto;margin-top:10px;padding:4px 2px 10px}.waf:empty{display:none}.waf button{flex:0 0 150px;border:0;background:var(--b);color:#1D2B33;padding:12px;font:500 13.5px/1.3 Onest,sans-serif;text-align:left;box-shadow:0 4px 9px rgba(20,34,52,.14)}
 .wtl{grid-template-columns:minmax(0,1fr);gap:22px;padding:16px 6px 8px}.wdy{max-width:none;gap:7px}.wwh{grid-template-columns:minmax(0,46%) minmax(0,1fr)}.wwl button{padding:4px;font-size:13px}.wsc button{height:36px}.wln input{font-size:22px;padding:8px 2px}.wln button{width:28px;height:28px}.wmo button{width:38px;height:38px}
@@ -2654,7 +2654,7 @@ $('tBd').addEventListener('click',e=>{if(e.target.closest('[data-bdh]')){drNext=
 let drTab='map',drNext='',wmI=-1,wmBusy=0;
 /* места на доске: A = у вертикального луча, B = у горизонтального; остальные четверти зеркальны. [x,y] в единицах 190×100 и 100×180 (телефон) */
 const WM_P={A:{d:[[98,4],[113.5,4],[129,4],[144.5,4]],m:[[51.5,1],[67.5,1],[51.5,19],[67.5,19]],n:[161,3],t:[98,22,29],mt:[51.5,37.5,30,22]},
- B:{d:[[143.5,32.5],[159.5,32.5],[175.5,32.5],[175.5,15]],m:[[68,57],[84,57],[84,39],[84,21]],n:[158.5,19.5],t:[117,36,25],mt:[65,74.5,34.5,14.6]}};
+ B:{d:[[143.5,32.5],[159.5,32.5],[175.5,32.5],[175.5,15]],m:[[68,55.5],[84,55.5],[84,37.5],[84,19.5]],n:[158.5,19.5],t:[117,36,25],mt:[65,73,34.5,16.3]}};
 const wmPos=(p,w,h,W,H,l,d)=>[(l?W-p[0]-w:p[0])/W*100,(d?H-p[1]-h:p[1])/H*100].map(v=>v.toFixed(2)+'%');
 const wmName=i=>BCWish.get(S.wish,i).n||BCWish.example(bdLang(),i).n;
 function renderWish(){const L=bdLang(),af=[];$('wmCnt').textContent=BCWish.filled(S.wish)+' / 9';
