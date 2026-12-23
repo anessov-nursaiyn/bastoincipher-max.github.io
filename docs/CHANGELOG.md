@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-23 — Вкладка «Мечта» (branch, not deployed yet)
+## 2026-12-23 — Вкладка «Мечта» (owner said «жүкте»; deployed to main)
 - Goal board moved from План to its own route `#dream`: first tab before «Главная» (desktop nav and phone bar, now 6 items), coloured coral→magenta, coloured page title. План keeps Таблица / Радар фаз. Home card links to «Мечта». Data keys unchanged. sw `bastion-v51`.
 - Tests: `node --test tests/*.test.js` → 25/25; Playwright: board and tracking flows, nav overlap check 1000–1920 px × RU/KZ/EN with a simulated profile name: none; no page errors.
 
