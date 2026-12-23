@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — План: «Доска 2027» (branch, not deployed yet)
+- План opens on a 9×9 goal board: main goal → 8 spheres → 8 actions each; every cell is typed by hand. Sample texts (RU/KZ/EN) are grey placeholders only and are never saved as user data; «Примеры» hides them. «На весь экран» = full-screen board.
+- Phone (<1000px): 3×3 overview with n/8 counters, tap a sphere → its own 3×3. Таблица and Радар фаз unchanged, one tap away; the chosen tab is remembered (`bc_rview2`).
+- New `core/board.js` (pure logic) + `tests/board.test.js`; data in meta key `board` (local + cloud sync). sw `bastion-v48`.
+- Tests: `node --test tests/*.test.js` → 17/17, exit 0. Playwright local: 1440/1920/1024/390 px, edit → reload, full screen, no page errors, no clipped cells. Cloud sync of the new key: NOT VERIFIED live.
+
 ## 2026-12-21 — Line icons across the whole app (branch, not deployed yet)
 - Привычки: habit icons (list, chips, month stats, edit list, icon picker, suggestions, detail sheet, Руханият buttons) now render as line SVG icons. Stored data unchanged: emoji in `h.ic` are mapped to icons at render time (`EMO_LI`/`hIco`), unknown emoji fall back to text.
 - Camera/photo buttons (Finviz screen, broker screen, book page photo, insights, cover), «Куда идут деньги» card, file row in Книги, 📷/💬 markers in habit summaries, 🎉 in progress card, 🏦 in account note → line icons. Toasts lost their emoji (plain text).
