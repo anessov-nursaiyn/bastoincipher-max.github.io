@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-23 — План: «Доска 2027» (branch, not deployed yet)
+## 2026-12-23 — План: «Доска 2027» (owner said «жүкте»; deployed to main)
 - План opens on a 9×9 goal board: main goal → 8 spheres → 8 actions each; every cell is typed by hand. Sample texts (RU/KZ/EN) are grey placeholders only and are never saved as user data; «Примеры» hides them. «На весь экран» = full-screen board.
 - Phone (<1000px): 3×3 overview with n/8 counters, tap a sphere → its own 3×3. Таблица and Радар фаз unchanged, one tap away; the chosen tab is remembered (`bc_rview2`).
 - New `core/board.js` (pure logic) + `tests/board.test.js`; i18n.js: Kazakh words starting like a Russian month/weekday (e.g. «сенім») are no longer turned into a month; data in meta key `board` (local + cloud sync). sw `bastion-v48`.
